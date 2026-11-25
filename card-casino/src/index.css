@@ -713,3 +713,5 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .card-appearance-controls label { display: flex; flex-direction: column; gap: 6px; }
 .card-appearance-controls select { font: inherit; padding: 8px; max-width: 100%; }
 .card-appearance-preview { margin-top: 16px; }
+.player-update { overflow-wrap: anywhere; }
+.player-update .abuse-message { min-width: 0; }

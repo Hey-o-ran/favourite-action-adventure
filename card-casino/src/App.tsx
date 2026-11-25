@@ -25,6 +25,7 @@ import { WalletBalance, WalletStatement } from './components/WalletStatement';
 import { OpenPlayerProfile, PlayerName, PlayerProfile, type ProfileTarget } from './components/PlayerProfile';
 import { Leaderboard } from './components/Leaderboard';
 import { AnnouncementBar } from './components/AnnouncementBar';
+import { PlayerUpdateBanner } from './components/PlayerUpdateBanner';
 import { SaveStatus } from './components/SaveStatus';
 import { DailyBonus } from './components/DailyBonus';
 import { GameScope, usePlaytime } from './statsRecorder';
@@ -336,6 +337,7 @@ export function App() {
       {profileTarget && <PlayerProfile key={profileTarget.kind + ':' + profileTarget.id} target={profileTarget} onBack={() => setProfileTarget(null)} />}
       <div className="app" hidden={profileTarget !== null}>
       <AnnouncementBar />
+      <PlayerUpdateBanner />
       <header>
         <h1>{t('header.title')}</h1>
         <div className="header-actions">
