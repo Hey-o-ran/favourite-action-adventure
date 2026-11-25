@@ -484,3 +484,10 @@ export async function getWalletStatement(token: string, wallet: Wallet, before?:
   }
   return page;
 }
+
+/** The update awaiting this player's acknowledgement, if any. */
+export interface PlayerUpdate { version: string; message: string }
+export const getPlayerUpdate = async (token: string) =>
+  (await request<{ update: PlayerUpdate | null }>('GET', '/v1/me/update', undefined, token))!;
+export const dismissPlayerUpdate = async (token: string, version: string) =>
+  request<void>('POST', `/v1/me/update/${encodeURIComponent(version)}/dismiss`, undefined, token);
