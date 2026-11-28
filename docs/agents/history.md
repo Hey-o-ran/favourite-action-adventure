@@ -16,6 +16,16 @@ A running log of what each AI agent has done in this repo, so the next agent can
 - 2026-11-25 · Codex (GPT-6) · #83 part 2 · Handed off the display-name screen pending phone-width and App test checks.
 
 - 2026-11-25 · Codex (GPT-6) · #83 part 1 · Added display-name API and session support with serialized wallet charge handling.
+- 2026-11-27 · Claude Code (Sonnet 5.5) · leave-404 · Leaving a private blackjack room now goes back to the lobby when the server answers 404, so players are no longer stuck while the backend leave route is not deployed.
+- 2026-11-26 · Claude Code (Sonnet 5.5) · blackjack-stakes (backend #52) · Private blackjack now uses `awaiting` and `claimableAt` from the room and has a "Check the room" button that previews an invite's stake before joining (needs backend PR #58 deployed).
+- 2026-11-25 · Claude Code (Sonnet 5.5) · blackjack-stakes · Added the stake picker, leave warning, claim button and balance reload to private blackjack (backend issue #52), and fixed the lobby text that lost its characters (English `?`, Chinese `?????`).
+
+- 2026-11-24 ? Codex (GPT-6) ? private-blackjack ? Added the authenticated private blackjack lobby, match controls and reconnect flow.
+- 2026-11-25 · Claude Code (Sonnet 5.5) · repo housekeeping · Deleted the leftover branches blackjack-room-handoff, shengji-bots, landlord-screen and login-and-admin-panel (all merged or superseded) and two finished worktrees.
+
+- 2026-11-24 · Claude Code (Sonnet 5.5) · followups-rules-log · Added a frontend.md task for a phone-width check of the new rules tables, and ticked the update log task done in #78.
+
+- 2026-11-25 · Claude Code (Sonnet 5.5) · rules-tables-2 · Added tables to the Landlord (plays, multiplier and score) and Shengji (trump order, levels, payouts) rules pages, English and Chinese; replaces closed #87.
 
 - 2026-11-24 · Claude Code (Sonnet 5.5) · rules-landlord-shengji · Expanded the Landlord and Shengji rules pages (more "How to play" steps plus Tips, English and Chinese).
 - 2026-11-24 · Claude Code (Opus 5.5) · backend-tasks-name-change · Ticked the JSON audit and change-username items in `docs/tasks/backend.md` (backend PR #47), added the name-change price decision, and opened #83 for the name-change screen.
