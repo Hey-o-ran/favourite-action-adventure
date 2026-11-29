@@ -11,6 +11,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-11-29 · Codex (GPT-6) · #83 part 2 · Took over the display-name screen and verified the 360 px confirmation in both languages using mocked API responses.
+
 - 2026-11-25 · Codex (GPT-6) · #83 part 2 · Verified the production build and recorded the phone-width and App test blockers.
 
 - 2026-11-25 · Codex (GPT-6) · #83 part 2 · Handed off the display-name screen pending phone-width and App test checks.

@@ -11,7 +11,8 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 - [ ] Issue #79: Show and dismiss the signed-in update banner with bilingual text and tests.
 
-- [ ] Issue #83: Verify the display-name confirmation at 360 px in English and Chinese with a 20-character name. Two headless Edge runs could not complete the check. Recheck the App tests before opening the screen PR.
+- [x] Issue #83: Checked the display-name confirmation at 360 px in English and Chinese with a 20-character name in a headless Chrome component harness.
+- [ ] Issue #83: Smoke-test the display-name change in the signed-in app against the deployed API, including the confirmation and resulting wallet balance.
 
 - [ ] Verify the deployed update log and Shengji picker in both languages when live access is available.
 
