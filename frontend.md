@@ -48,21 +48,22 @@ Owner decision D6 in issue #105 says cosmetics only, so nothing here changes odd
 
 ## Venues and travel (issue #105)
 
-The full split is in issue #105, with decisions D1 to D7 for the owner, then frontend parts F1 to F13 and backend parts B1 to B5. Frontend parts in brief:
+The full split is in issue #105, with open decisions D1, D4, D5, D6 and D7 for the owner, then frontend parts F1 to F12 and backend parts B1 to B5. Frontend parts in brief:
 
-- [ ] F1 Venue data (`venues.ts`) with names, games, theme and currency. Needs D1, D2, D4.
+Owner answers: English only for now, no currency per venue, travel is free. Travel lasts until the destination loads (minimum 1 second), with a small line "Loading may take some time." that becomes a more formal line after 3 seconds.
+
+- [ ] F1 Venue data (`venues.ts`) with English names, games and theme. Needs D1 (names), D4.
 - [ ] F2 Venue picker after login. Needs F1.
 - [ ] F3 Game list limited to the current venue. Needs F1, F2.
 - [ ] F4 Theme switching per venue (colours and font), reset on leaving. Needs F1, D4.
-- [ ] F5 Venue currency in the wallet. Needs D2, F1.
-- [ ] F6 Map button and travel map pop-up. Needs F1.
-- [ ] F7 "Travelling..." then "Destination reached" screens. Needs F6, D3.
-- [ ] F8 Leaving a venue during a game is warned or blocked. Needs F6, B1.
-- [ ] F9 Avatar picker. Needs D7, B2.
-- [ ] F10 Shop screen replacing the "Shop (coming soon)" placeholder. Needs D6, B3.
-- [ ] F11 Locked venues and games show the level they need. Needs D5, B4.
-- [ ] F12 Bilingual strings and What's new entries for each shipped part.
-- [ ] F13 320 px and 390 px check of each new screen in both languages.
+- [ ] F5 Map button and travel map pop-up. Needs F1.
+- [ ] F6 "Travelling..." screen (minimum 1 second, ends when the destination loads), then "Destination reached". Needs F5.
+- [ ] F7 Leaving a venue during a game is warned or blocked (owner to choose). Needs F5, B1.
+- [ ] F8 Avatar picker. Needs D7, B2.
+- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder. Needs D6, B3.
+- [ ] F10 Locked venues and games show the level they need. Needs D5, B4.
+- [ ] F11 English strings and What's new entries for each shipped part.
+- [ ] F12 320 px and 390 px check of each new screen.
 
 ## Real-life feature ideas (UI side)
 
