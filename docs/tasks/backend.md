@@ -12,7 +12,7 @@ Format: `- [ ] <task>, found while working on #<issue>`
 
 Venues, avatars, shop and levels. Found while working on #105 (frontend side). Open a backend issue in `battle-bricks-backliners` for these parts, and add its number here. Owner decisions D2, D3, D5, D6 and D7 in #105 come first.
 
-- [ ] B1 Current venue: store each player's venue. Travel is free and the client waits for the destination to load, so no server-timed arrival is needed. Refuse travel during an active game unless the owner picks warn-only (#105, F7). Found while working on #105.
+- [ ] B1 Current venue: store each player's venue. Travel is free and the client waits for the destination to load, so no server-timed arrival is needed. Travel during an active game follows the warn rule in #105, F7 (owner decision: warn, not block). Found while working on #105.
 - [ ] B2 Avatars: catalogue, the player's owned avatars, and set-avatar on the profile. Needs D7, found while working on #105.
 - [ ] B3 Shop: catalogue, purchases and server-side ownership. Purchases must be idempotent. Needs D6, found while working on #105.
 - [ ] B4 Levels: XP and level stored on the server, with unlocked venues and games in the API response. Needs D5, found while working on #105.

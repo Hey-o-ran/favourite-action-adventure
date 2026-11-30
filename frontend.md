@@ -58,7 +58,7 @@ Owner answers: English only for now, no currency per venue, travel is free. Trav
 - [ ] F4 Theme switching per venue (colours and font), reset on leaving. Needs F1, D4.
 - [ ] F5 Map button and travel map pop-up. Needs F1.
 - [ ] F6 "Travelling..." screen (minimum 1 second, ends when the destination loads), then "Destination reached". Needs F5.
-- [ ] F7 Leaving a venue during a game is warned or blocked (owner to choose). Needs F5, B1.
+- [ ] F7 Leaving a venue during a game shows a warning (owner decision: warn, not block). Needs F5, B1.
 - [ ] F8 Avatar picker. Needs D7, B2.
 - [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder. Needs D6, B3.
 - [ ] F10 Locked venues and games show the level they need. Needs D5, B4.
