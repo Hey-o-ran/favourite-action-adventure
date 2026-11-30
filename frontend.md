@@ -23,7 +23,7 @@ This is a working list of frontend ideas, not a commitment to implement every it
 - [ ] Broader mobile and accessibility pass across individual game tables, including overflow, touch targets, focus order, and reduced motion.
 
 - [ ] Personal statistics dashboard: build on existing per-game records with trends, favourite games, personal bests and play time. Explain which results are browser-reported and avoid presenting them as verified.
-- [ ] Locations and travel: post-login venue picker, a map to travel between venues, per-venue themes and currency. Split into parts in issue #105 (see "Venues and travel" below).
+- [ ] Locations and travel: post-login venue picker, a map to travel between venues, per-venue themes. Split into parts in issue #105 (see "Venues and travel" below).
 - [ ] Friends and sharing: explore a friends list and ways to invite or share with friends. Coordinate account, privacy and backend requirements before designing flows.
 - [ ] Card cosmetics: card-front and card-back preferences shipped in #103. Still open: unlocks through the shop (issue #105, part F10) and a phone check of the saved styles (see the card-appearance item under "Current work").
 - [ ] Currency presentation: explore the planned Blibbucks, Bintar and Gigglebucks denominations. Confirm their relationship to existing practice and ranked balances before displaying or converting them.
@@ -40,7 +40,7 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 ## Shop ideas
 
-Owner decision D6 in issue #105 says cosmetics only, so nothing here changes odds or payouts.
+Owner decision in issue #105 says cosmetics only, so nothing here changes odds or payouts.
 
 - [ ] Card styles in the shop (part F10). Preferences shipped in #103; unlocks come from the shop.
 - [ ] Table themes: felt colours or backgrounds for game tables.
@@ -48,7 +48,7 @@ Owner decision D6 in issue #105 says cosmetics only, so nothing here changes odd
 
 ## Venues and travel (issue #105)
 
-The full split is in issue #105, with open decisions D1, D4, D5, D6 and D7 for the owner, then frontend parts F1 to F12 and backend parts B1 to B5. Frontend parts in brief:
+The full split is in issue #105, with open decisions D1 and D4b for the owner, then frontend parts F1 to F12 and backend parts B1 to B5. Frontend parts in brief:
 
 Owner answers: English only for now, no currency per venue, travel is free. Travel lasts until the destination loads (minimum 1 second), with a small line "Loading may take some time." that becomes a more formal line after 3 seconds.
 
@@ -59,8 +59,8 @@ Owner answers: English only for now, no currency per venue, travel is free. Trav
 - [ ] F5 Map button and travel map pop-up. Needs F1.
 - [ ] F6 "Travelling..." screen (minimum 1 second, ends when the destination loads), then "Destination reached". Needs F5.
 - [ ] F7 Leaving a venue during a game shows a warning (owner decision: warn, not block). Needs F5, B1.
-- [ ] F8 Avatar picker: simple circle icons, some free, others locked by level and currency. Needs B2.
-- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder: card styles and table themes. Needs B3, D6b (which currency prices what).
+- [ ] F8 Avatar picker: simple circle icons, some free, others locked by level (currency parked). Needs B2.
+- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder: card styles and table themes. Needs B3. No prices until currency is decided.
 - [ ] F10 Locked venues, games and cosmetics show the level they need, each game has its own level (confirmed). Needs B4.
 - [ ] F11 English strings and What's new entries for each shipped part.
 - [ ] F12 320 px and 390 px check of each new screen.
