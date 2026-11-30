@@ -60,8 +60,8 @@ Owner answers: English only for now, no currency per venue, travel is free. Trav
 - [ ] F6 "Travelling..." screen (minimum 1 second, ends when the destination loads), then "Destination reached". Needs F5.
 - [ ] F7 Leaving a venue during a game shows a warning (owner decision: warn, not block). Needs F5, B1.
 - [ ] F8 Avatar picker: simple circle icons, some free, others locked by level and currency. Needs B2.
-- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder: card styles and table themes. Needs D6a, B3.
-- [ ] F10 Locked venues, games and cosmetics show the level they need, per game if D5b confirms it. Needs D5a, D5b, B4.
+- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder: card styles and table themes. Needs B3, D6b (which currency prices what).
+- [ ] F10 Locked venues, games and cosmetics show the level they need, each game has its own level (confirmed). Needs B4.
 - [ ] F11 English strings and What's new entries for each shipped part.
 - [ ] F12 320 px and 390 px check of each new screen.
 
