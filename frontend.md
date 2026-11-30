@@ -52,16 +52,16 @@ The full split is in issue #105, with open decisions D1, D4, D5, D6 and D7 for t
 
 Owner answers: English only for now, no currency per venue, travel is free. Travel lasts until the destination loads (minimum 1 second), with a small line "Loading may take some time." that becomes a more formal line after 3 seconds.
 
-- [ ] F1 Venue data (`venues.ts`) with English names, games and theme. Needs D1 (names), D4.
+- [ ] F1 Venue data (`venues.ts`) with English names, games and theme. Arcazo's area is dark blue (Arcazo is a Gazo subspecies on Glagglepedia). Needs D1 (names), D4b for the other venues.
 - [ ] F2 Venue picker after login. Needs F1.
 - [ ] F3 Game list limited to the current venue. Needs F1, F2.
-- [ ] F4 Theme switching per venue (colours and font), reset on leaving. Needs F1, D4.
+- [ ] F4 Theme switching per venue (colours and font), reset on leaving. Needs F1.
 - [ ] F5 Map button and travel map pop-up. Needs F1.
 - [ ] F6 "Travelling..." screen (minimum 1 second, ends when the destination loads), then "Destination reached". Needs F5.
 - [ ] F7 Leaving a venue during a game shows a warning (owner decision: warn, not block). Needs F5, B1.
-- [ ] F8 Avatar picker. Needs D7, B2.
-- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder. Needs D6, B3.
-- [ ] F10 Locked venues and games show the level they need. Needs D5, B4.
+- [ ] F8 Avatar picker: simple circle icons, some free, others locked by level and currency. Needs B2.
+- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder: card styles and table themes. Needs D6a, B3.
+- [ ] F10 Locked venues, games and cosmetics show the level they need, per game if D5b confirms it. Needs D5a, D5b, B4.
 - [ ] F11 English strings and What's new entries for each shipped part.
 - [ ] F12 320 px and 390 px check of each new screen.
 

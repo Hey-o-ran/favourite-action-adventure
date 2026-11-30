@@ -13,7 +13,7 @@ Format: `- [ ] <task>, found while working on #<issue>`
 Venues, avatars, shop and levels. Found while working on #105 (frontend side). Open a backend issue in `battle-bricks-backliners` for these parts, and add its number here. Owner decisions D2, D3, D5, D6 and D7 in #105 come first.
 
 - [ ] B1 Current venue: store each player's venue. Travel is free and the client waits for the destination to load, so no server-timed arrival is needed. Travel during an active game follows the warn rule in #105, F7 (owner decision: warn, not block). Found while working on #105.
-- [ ] B2 Avatars: catalogue, the player's owned avatars, and set-avatar on the profile. Needs D7, found while working on #105.
-- [ ] B3 Shop: catalogue, purchases and server-side ownership. Purchases must be idempotent. Needs D6, found while working on #105.
-- [ ] B4 Levels: XP and level stored on the server, with unlocked venues and games in the API response. Needs D5, found while working on #105.
+- [ ] B2 Avatars: catalogue of simple circle icons, some free and others locked by level and currency, the player's owned icons, and set-avatar on the profile. Needs D6a for the currency, found while working on #105.
+- [ ] B3 Shop: catalogue of card styles and table themes, purchases and server-side ownership. Purchases must be idempotent. Needs D6a, found while working on #105.
+- [ ] B4 XP and levels: XP per game played, a win gives 2.5 times the XP of a loss, exponential level thresholds (per game if D5b confirms it), stored on the server, with unlocked venues, games and cosmetics in the API response. Needs D5a and D5b, found while working on #105.
 - [ ] B5 Stored data plan: new fields on the player record, with a migration note in the PR (`AGENTS.md`, "Saved data needs a plan"). Found while working on #105.
