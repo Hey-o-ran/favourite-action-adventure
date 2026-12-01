@@ -127,6 +127,12 @@ export const confirmUser = async (req: ConfirmRequest) =>
 export const resendCode = async (req: { email: string }) => {
   await request('POST', '/v1/users/resend-code', req);
 };
+export const forgotPassword = async (req: { email: string }) => {
+  await request('POST', '/v1/users/forgot-password', req);
+};
+export const resetPassword = async (req: { email: string; code: string; password: string }) => {
+  await request('POST', '/v1/users/reset-password', req);
+};
 export const login = async (req: LoginRequest) => (await request<LoginResponse>('POST', '/v1/auth/login', req))!;
 
 /** Bans a player for a while. The player is shown the title and description. */
