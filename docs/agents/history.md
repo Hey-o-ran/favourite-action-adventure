@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-01 · Claude Code (Sonnet 5.5) · forgot-password (backend #72) · Added the forgot-password screens (request a code, then set a new password) in English and Chinese.
 - 2026-12-01 · Codex (GPT-6) · #83 / PR #104 · Resolved conflicts with the merged card appearance feature while preserving both features and history.
 
 - 2026-11-29 · Codex (GPT-6) · #83 part 2 · Took over the display-name screen and verified the 360 px confirmation in both languages using mocked API responses.
