@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-01 · Claude Code (Sonnet 5.5) · daily-bonus (backend #75) · Added the daily bonus claim button and streak display, and the admin log line for it.
 - 2026-12-01 · Claude Code (Sonnet 5.5) · forgot-password (backend #72) · Added the forgot-password screens (request a code, then set a new password) in English and Chinese.
 - 2026-11-28 · Claude Code (Haiku 5.5) · card-cosmetics / issue #101 · Took over the card appearance branch: froze the clock in the two countdown tests and gave the AdminAbuse wait a 5 s timeout; full suite passes (70 files, 1,193 tests). Phone-width browser check is still open, and the PR is open for the owner to merge.
 

@@ -546,6 +546,10 @@ button.primary {
 
 .save-status { color: var(--gold); font-size: 0.85rem; margin: 0 0 8px; }
 
+.daily-bonus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0; padding: 10px 14px; border: 1px solid #ffffff22; border-radius: 12px; background: #0004; }
+.daily-bonus h2 { margin: 0; font-size: 1rem; color: var(--gold); }
+.daily-bonus p { margin: 0; }
+
 button.all-in { background: linear-gradient(135deg, #f43f5e, #a855f7); border-color: transparent; font-weight: 700; }
 button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-weight: inherit; }
 

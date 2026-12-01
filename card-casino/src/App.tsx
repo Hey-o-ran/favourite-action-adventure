@@ -23,6 +23,7 @@ import { AdminGate } from './components/AdminGate';
 import { Leaderboard } from './components/Leaderboard';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { SaveStatus } from './components/SaveStatus';
+import { DailyBonus } from './components/DailyBonus';
 import { GameScope, usePlaytime } from './statsRecorder';
 import { HeaderMenu, type MenuItem } from './components/HeaderMenu';
 import { useSession } from './session';
@@ -357,6 +358,7 @@ export function App() {
 
       {/* The game view stays mounted (just hidden) while rules show, so an unfinished hand isn't lost. */}
       <div hidden={showRules}>
+        <DailyBonus />
         <section className="personal-games" aria-label={t('dashboard.title')}>
           <h2>{t('dashboard.title')}</h2>
           {([['dashboard.favourites', favourites], ['dashboard.recent', recent]] as const).map(([label, ids]) => (
