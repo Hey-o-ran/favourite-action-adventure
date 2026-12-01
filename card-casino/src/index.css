@@ -273,6 +273,7 @@ button.primary {
   font: inherit;
 }
 .login-error { color: var(--loss); margin: 0; font-size: 0.9rem; }
+.login-card .login-link { align-self: flex-end; background: none; border: 0; padding: 4px 0; color: var(--muted); text-decoration: underline; }
 
 /* The admin password page covers the casino, without closing it, so an unfinished game isn't lost. */
 .admin-gate {
