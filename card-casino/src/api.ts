@@ -224,6 +224,17 @@ export interface RankedSpin extends BalanceResponse {
   bet: number;
   returned: number;
 }
+export interface DailyBonusStatus {
+  claimedToday: boolean;
+  streak: number;
+  /** The coins the next claim pays. */
+  nextReward: number;
+  /** When the next claim opens, as an ISO time. */
+  nextClaimAt: string;
+}
+export const getDailyBonus = async (token: string) => (await request<DailyBonusStatus>('GET', '/v1/me/daily-bonus', undefined, token))!;
+export const claimDailyBonus = async (token: string) =>
+  (await request<DailyBonusStatus & { amount: number; balance: number; version: number }>('POST', '/v1/me/daily-bonus/claim', undefined, token))!;
 export const getRankedBalance = async (token: string) =>
   (await request<BalanceResponse>('GET', '/v1/me/ranked-balance', undefined, token))!;
 export const spinRankedSlots = async (token: string, spin: { bet: number; spinId: string }) =>
@@ -261,7 +272,7 @@ export interface LeaderboardResponse {
 // ---- The admin's player log, and big wins
 
 /** What a log entry is about. */
-export type LogType = 'balance' | 'login' | 'adminCoins' | 'account' | 'event' | 'win';
+export type LogType = 'balance' | 'login' | 'adminCoins' | 'account' | 'event' | 'win' | 'dailyBonus';
 export interface LogEntry {
   logId: string;
   type: LogType;
