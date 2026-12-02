@@ -1,4 +1,4 @@
-﻿# Frontend priorities and handoff
+# Frontend priorities and handoff
 
 This is a working list of frontend ideas, not a commitment to implement every item. Check open GitHub issues and claims before starting work.
 
@@ -13,6 +13,13 @@ This is a working list of frontend ideas, not a commitment to implement every it
 - [x] Improve narrow-screen game finder filters and shortcut touch targets (issue #60). The filters use a two-column layout on small screens; game shortcuts and controls have larger touch targets.
 - [x] Landlord, favourites, recent games, a Blackjack guide, and server-settled ranked Slots are present on main.
 - [ ] Verify the mobile game finder in a real browser at narrow widths, including long translated labels and keyboard navigation. The current change has not been visually checked in a browser.
+
+- [ ] Issue #79: Show and dismiss the signed-in update banner with bilingual text and tests.
+
+- [x] Issue #83: Checked the display-name confirmation at 360 px in English and Chinese with a 20-character name in a headless Chrome component harness.
+- [ ] Issue #83: Smoke-test the display-name change in the signed-in app against the deployed API, including the confirmation and resulting wallet balance.
+
+- [ ] Verify the deployed update log and Shengji picker in both languages when live access is available.
 
 ## Candidate next features
 
@@ -29,7 +36,7 @@ This is a working list of frontend ideas, not a commitment to implement every it
 - [ ] Currency presentation: explore the planned Blibbucks, Bintar and Gigglebucks denominations. Confirm their relationship to existing practice and ranked balances before displaying or converting them.
 - [ ] Expand the game catalogue with well-known board, card or arcade games; agree the first game and its rules before implementation.
 - [ ] Competitive events or tournaments: only consider these after server-authoritative game results and wallet settlement are available for the relevant games. Clearly distinguish ranked standings from practice statistics.
-- [ ] Change username: a name field on the profile or settings screen, messages for invalid and taken names in English and Chinese, and a confirmation step. Build after the backend endpoint in `docs/tasks/backend.md` exists. Idea source: `FEATURE-CHECKLIST.md`, "Account and profile".
+- [ ] Issue #83: Finish the display-name screen, confirmation, translations, and narrow-width checks using the API and wallet foundation. Change username: a name field on the profile or settings screen, messages for invalid and taken names in English and Chinese, and a confirmation step. Build after the backend endpoint in `docs/tasks/backend.md` exists. Idea source: `FEATURE-CHECKLIST.md`, "Account and profile".
 
 ## Real-life feature ideas (UI side)
 
@@ -61,3 +68,4 @@ The first change is scoped to game navigation CSS, not individual game tables. S
 - [ ] Once backend PR #58 (battle-bricks-backliners) is deployed, try the "Check the room" button and the claim countdown that starts straight away (`awaiting`/`claimableAt`) against the real API with two accounts. The join form with the new button row and the longest preview text was rendered at 320 px in both languages with no overflow (static markup and the built CSS, not the running app). Until then the claim button falls back to the board and the `TOO_EARLY` reply, and "Check the room" shows "Room unavailable" because the route does not exist yet. Then the fallback can be removed (PR #97).
 - [ ] If the backend puts the idle deadline on the room response (`claimableAt`, now only in the `TOO_EARLY` error), start the claim countdown without needing one failed claim first (battle-bricks-backliners #52).
 - [ ] Once the password reset routes (battle-bricks-backliners PR #71) are deployed, reset a real account's password in English and Chinese: the email arrives, a wrong and an expired code show their messages, and the new password logs in (battle-bricks-backliners #72).
+- [ ] Once battle-bricks-backliners PR #74 is deployed, claim the daily bonus on the live site in English and Chinese: the balance goes up, the streak shows, and the admin log lists the claim (battle-bricks-backliners #75).

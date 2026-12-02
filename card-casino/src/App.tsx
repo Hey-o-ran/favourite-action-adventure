@@ -18,12 +18,14 @@ import { Slots } from './games/Slots';
 import { GameNav } from './components/GameNav';
 import { Rules } from './components/Rules';
 import { UpdateLog } from './components/UpdateLog';
+import { DisplayName } from './components/DisplayName';
 import { AdminPanel } from './components/AdminPanel';
 import { AdminGate } from './components/AdminGate';
 import { OpenPlayerProfile, PlayerName, PlayerProfile, type ProfileTarget } from './components/PlayerProfile';
 import { Leaderboard } from './components/Leaderboard';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { SaveStatus } from './components/SaveStatus';
+import { DailyBonus } from './components/DailyBonus';
 import { GameScope, usePlaytime } from './statsRecorder';
 import { HeaderMenu, type MenuItem } from './components/HeaderMenu';
 import { useSession } from './session';
@@ -281,7 +283,7 @@ export function App() {
   };
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<SortOrder>('default');
-  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'appearance'>('game');
+  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
   usePlaytime(activeId, view === 'game' && !profileTarget);
@@ -289,7 +291,7 @@ export function App() {
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
   /** Clicking the button for the page you're already on takes you back to the games. */
-  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'appearance') => setView((v) => (v === target ? 'game' : target));
+  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance') => setView((v) => (v === target ? 'game' : target));
   /** The games with their names, blurbs and history in the chosen language. The facts stay as they are: filters match on them. */
   const games = GAMES.map((g) => ({
     ...g,
@@ -300,7 +302,7 @@ export function App() {
   const active = games.find((g) => g.id === activeId)!;
 
   /** Everything that used to sit along the top of the screen. The page you're on turns into "Back to game". */
-  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'appearance', label: string): MenuItem => ({
+  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance', label: string): MenuItem => ({
     id: target,
     label: view === target ? t('menu.back') : label,
     current: view === target,
@@ -312,6 +314,7 @@ export function App() {
     // A placeholder for now: the shop isn't built yet.
     { id: 'shop', label: t('menu.shop'), disabled: true, onSelect: () => {} },
     page('rules', t('menu.rules')),
+    page('display-name', t('nameChange.title')),
     page('appearance', t('appearance.title')),
     ...(session.user.isAdmin ? [page('admin', t('menu.admin'))] : []),
     ...LANGUAGES.map(
@@ -356,12 +359,14 @@ export function App() {
         />
       )}
       {view === 'updates' && <UpdateLog />}
+      {view === 'display-name' && <DisplayName />}
       <CardAppearance visible={view === 'appearance'} />
       {view === 'leaderboard' && <Leaderboard />}
       {view === 'admin' && session.user.isAdmin && (adminUnlocked ? <AdminPanel /> : <AdminGate onUnlock={() => setAdminUnlocked(true)} onCancel={() => setView('game')} />)}
 
       {/* The game view stays mounted (just hidden) while rules show, so an unfinished hand isn't lost. */}
       <div hidden={showRules}>
+        <DailyBonus />
         <section className="personal-games" aria-label={t('dashboard.title')}>
           <h2>{t('dashboard.title')}</h2>
           {([['dashboard.favourites', favourites], ['dashboard.recent', recent]] as const).map(([label, ids]) => (

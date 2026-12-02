@@ -12,6 +12,7 @@ const CHIPS: { type: LogType | undefined; label: MessageKey }[] = [
   { type: 'win', label: 'log.chipWin' },
   { type: 'account', label: 'log.chipAccount' },
   { type: 'event', label: 'log.chipEvent' },
+  { type: 'dailyBonus', label: 'log.chipDailyBonus' },
 ];
 
 const num = (v: unknown) => (typeof v === 'number' ? v : 0);
@@ -35,6 +36,8 @@ function describe(entry: LogEntry, t: Translate): { line: string; note?: string;
       if (d.step === 'banned') return { line: t('log.banned', { by: text(d.by), title: text(d.title), until: new Date(String(d.until)).toLocaleString() }) };
       if (d.step === 'unbanned') return { line: t('log.unbanned', { by: text(d.by) }) };
       return { line: t(d.step === 'confirmed' ? 'log.confirmed' : 'log.registered') };
+    case 'dailyBonus':
+      return { line: t('log.dailyBonus', { amount: num(d.amount), days: num(d.streak), balance: num(d.balanceAfter) }) };
     case 'event':
       return { line: t('log.event', { type: text(d.eventType) }) };
     case 'win': {
@@ -46,6 +49,9 @@ function describe(entry: LogEntry, t: Translate): { line: string; note?: string;
       if (d.confirmed !== true) return { line, note: t('log.unconfirmed'), warn: true };
       return { line, note: d.announced === true ? t('log.announced') : t('log.notAnnounced') };
     }
+    // The server can add kinds of entry before this page knows them; show the kind rather than break the page.
+    default:
+      return { line: String(entry.type) };
   }
 }
 
