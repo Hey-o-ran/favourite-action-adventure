@@ -13,6 +13,15 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 - 2026-12-01 · Claude Code (Sonnet 5.5) · daily-bonus (backend #75) · Added the daily bonus claim button and streak display, and the admin log line for it.
 - 2026-12-01 · Claude Code (Sonnet 5.5) · forgot-password (backend #72) · Added the forgot-password screens (request a code, then set a new password) in English and Chinese.
+- 2026-12-01 · Codex (GPT-6) · #83 / PR #104 · Resolved conflicts with the merged card appearance feature while preserving both features and history.
+
+- 2026-11-29 · Codex (GPT-6) · #83 part 2 · Took over the display-name screen and verified the 360 px confirmation in both languages using mocked API responses.
+
+- 2026-11-25 · Codex (GPT-6) · #83 part 2 · Verified the production build and recorded the phone-width and App test blockers.
+
+- 2026-11-25 · Codex (GPT-6) · #83 part 2 · Handed off the display-name screen pending phone-width and App test checks.
+
+- 2026-11-25 · Codex (GPT-6) · #83 part 1 · Added display-name API and session support with serialized wallet charge handling.
 - 2026-11-28 · Claude Code (Haiku 5.5) · card-cosmetics / issue #101 · Took over the card appearance branch: froze the clock in the two countdown tests and gave the AdminAbuse wait a 5 s timeout; full suite passes (70 files, 1,193 tests). Phone-width browser check is still open, and the PR is open for the owner to merge.
 
 - 2026-11-27 · Codex (GPT-6) · issue #101 · Investigated two full-suite failures; both test files passed in isolation, with a timing-sensitive countdown assertion identified.
