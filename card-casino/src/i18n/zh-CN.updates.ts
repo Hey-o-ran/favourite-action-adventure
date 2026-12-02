@@ -3,6 +3,8 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'landlord-tutorial': { date: "2026年12月2日", title: "试试斗地主教程",
+    points: ["跟着简短的教程练习出单牌、压对子和不出。教程不消耗金币。"] },
   'ranked-slots': {
     date: '2026年11月20日',
     title: '老虎机排位模式',

@@ -11,6 +11,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-02 · Codex (GPT-6) · #111 · Added a guided Landlord practice hand and bilingual What's new entry.
+
 - 2026-12-02 · Codex (GPT-6) · #95 / PR #100 · Merged current main into the profile branch and retained both agents history entries.
 
 - 2026-12-01 · Codex (GPT-6) · #95 / PR #100 · Resolved the agent-history conflict while retaining every existing entry.
