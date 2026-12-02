@@ -30,13 +30,47 @@ This is a working list of frontend ideas, not a commitment to implement every it
 - [ ] Broader mobile and accessibility pass across individual game tables, including overflow, touch targets, focus order, and reduced motion.
 
 - [ ] Personal statistics dashboard: build on existing per-game records with trends, favourite games, personal bests and play time. Explain which results are browser-reported and avoid presenting them as verified.
-- [ ] Locations and travel: explore a post-login destination picker with a clear way to switch locations and see each location's games. Agree the locations and how they relate to the existing filters first.
+- [ ] Locations and travel: post-login venue picker, a map to travel between venues, per-venue themes. Split into parts in issue #105 (see "Venues and travel" below).
 - [ ] Friends and sharing: explore a friends list and ways to invite or share with friends. Coordinate account, privacy and backend requirements before designing flows.
-- [ ] Card cosmetics: let players choose card-front and card-back styles; decide how preferences and any unlocks are saved.
+- [ ] Card cosmetics: card-front and card-back preferences shipped in #103. Still open: unlocks through the shop (issue #105, part F10) and a phone check of the saved styles (see the card-appearance item under "Current work").
 - [ ] Currency presentation: explore the planned Blibbucks, Bintar and Gigglebucks denominations. Confirm their relationship to existing practice and ranked balances before displaying or converting them.
-- [ ] Expand the game catalogue with well-known board, card or arcade games; agree the first game and its rules before implementation.
+- [ ] Expand the game catalogue with well-known board, card or arcade games; agree the first game and its rules before implementation. Candidates (owner to pick one first):
+  - [ ] Hearts (card game). Reuses the existing card code.
+  - [ ] Cribbage (card game). Reuses the existing card code.
+  - [ ] Craps (casino dice). Fits the casino group.
+  - [ ] Sic Bo (casino dice). Fits the casino group, simpler rules than Craps.
+  - [ ] Connect Four (board game). Simple rules and a good first PvP candidate.
+  - [ ] Battleship (board game). Simple rules and a good PvP candidate.
+  - [ ] Snake (arcade). An untracked `snake.html` sits in the repo root; it would need a proper port into the app, not a copy.
 - [ ] Competitive events or tournaments: only consider these after server-authoritative game results and wallet settlement are available for the relevant games. Clearly distinguish ranked standings from practice statistics.
 - [ ] Issue #83: Finish the display-name screen, confirmation, translations, and narrow-width checks using the API and wallet foundation. Change username: a name field on the profile or settings screen, messages for invalid and taken names in English and Chinese, and a confirmation step. Build after the backend endpoint in `docs/tasks/backend.md` exists. Idea source: `FEATURE-CHECKLIST.md`, "Account and profile".
+
+## Shop ideas
+
+Owner decision in issue #105 says cosmetics only, so nothing here changes odds or payouts.
+
+- [ ] Card styles in the shop (part F10). Preferences shipped in #103; unlocks come from the shop.
+- [ ] Table themes: felt colours or backgrounds for game tables.
+- [ ] Profile extras: badges, titles or avatar frames next to a name. Depends on the profile page (#95) and the display-name screen (#83).
+
+## Venues and travel (issue #105)
+
+The full split is in issue #105, with open decisions D1 and D4b for the owner, then frontend parts F1 to F12 and backend parts B1 to B5. Frontend parts in brief:
+
+Owner answers: English only for now, no currency per venue, travel is free. Travel lasts until the destination loads (minimum 1 second), with a small line "Loading may take some time." that becomes a more formal line after 3 seconds.
+
+- [ ] F1 Venue data (`venues.ts`) with English names, games and theme. Arcazo's area is dark blue (Arcazo is a Gazo subspecies on Glagglepedia). Needs D1 (names), D4b for the other venues.
+- [ ] F2 Venue picker after login. Needs F1.
+- [ ] F3 Game list limited to the current venue. Needs F1, F2.
+- [ ] F4 Theme switching per venue (colours and font), reset on leaving. Needs F1.
+- [ ] F5 Map button and travel map pop-up. Needs F1.
+- [ ] F6 "Travelling..." screen (minimum 1 second, ends when the destination loads), then "Destination reached". Needs F5.
+- [ ] F7 Leaving a venue during a game shows a warning (owner decision: warn, not block). Needs F5, B1.
+- [ ] F8 Avatar picker: simple circle icons, some free, others locked by level (currency parked). Needs B2.
+- [ ] F9 Shop screen replacing the "Shop (coming soon)" placeholder: card styles and table themes. Needs B3. No prices until currency is decided.
+- [ ] F10 Locked venues, games and cosmetics show the level they need, each game has its own level (confirmed). Needs B4.
+- [ ] F11 English strings and What's new entries for each shipped part.
+- [ ] F12 320 px and 390 px check of each new screen.
 
 ## Real-life feature ideas (UI side)
 
