@@ -4,6 +4,8 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 ## Current work
 
+- [ ] Issue #109: Check the header balance toggle and bank statement at 320 px and 390 px in English and Chinese in a real browser, then smoke-test against the deployed API (no browser was available).
+
 - [ ] After deployment, check the Landlord tutorial from the signed-in game picker and confirm its What's new entry in both languages (#111).
 - [x] Investigate and stabilize the full-suite AdminAbuse preview wait under load; its file passes alone (issue #101). The wait now allows 5 s, and the countdown tests freeze `Date`. The full suite passes (70 files, 1,193 tests).
 

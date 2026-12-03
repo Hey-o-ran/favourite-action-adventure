@@ -2,17 +2,17 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { getWalletStatement } from '../api';
+import { getRankedBalance, getWalletStatement } from '../api';
 import { WalletBalance, WalletStatement } from './WalletStatement';
 
-vi.mock('../i18n', () => ({ useI18n: () => ({ lang: 'en-GB' }) }));
-vi.mock('../api', () => ({ getWalletStatement: vi.fn() }));
+vi.mock('../api', () => ({ getWalletStatement: vi.fn(), getRankedBalance: vi.fn() }));
 
-test('switches between supplied balances in both directions', () => {
-  render(<WalletBalance practice={15000} ranked={1004} />);
-  fireEvent.click(screen.getByRole('button', { name: '15,000 Practice coins' }));
-  fireEvent.click(screen.getByRole('button', { name: '1,004 Ranked coins' }));
-  expect(screen.getByRole('button', { name: '15,000 Practice coins' })).toBeInTheDocument();
+test('switches between practice and ranked balances in both directions', async () => {
+  vi.mocked(getRankedBalance).mockResolvedValue({ balance: 1004, version: 1 });
+  render(<WalletBalance practice={15000} token="t" />);
+  fireEvent.click(screen.getByRole('button', { name: /15,000 coins/ }));
+  fireEvent.click(await screen.findByRole('button', { name: /1,004 coins/ }));
+  expect(screen.getByRole('button', { name: /15,000 coins/ })).toBeInTheDocument();
 });
 
 test('can advance an empty page and resets pagination when the wallet changes', async () => {
