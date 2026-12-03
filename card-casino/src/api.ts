@@ -463,3 +463,24 @@ export const claimPrivateBlackjackForfeit = async (token: string, code: string) 
 /** When a TOO_EARLY claim could be made (milliseconds since 1970), or undefined if the error says nothing. */
 export const claimableAtOf = (err: unknown): number | undefined =>
   err instanceof ApiError && err.code === 'TOO_EARLY' && typeof err.details?.claimableAt === 'number' ? err.details.claimableAt : undefined;
+
+
+export type Wallet = 'practice' | 'ranked';
+
+export interface WalletStatementPage {
+  wallet: Wallet;
+  entries: { id: string; at: string; before: number; after: number; change: number }[];
+  next?: string;
+  retentionDays: number;
+  historyComplete: boolean;
+}
+
+export async function getWalletStatement(token: string, wallet: Wallet, before?: string) {
+  const query = new URLSearchParams({ wallet });
+  if (before) query.set('before', before);
+  const page = await request<WalletStatementPage>('GET', '/v1/me/statement?' + query.toString(), undefined, token);
+  if (!page || !Array.isArray(page.entries) || page.wallet !== wallet) {
+    throw new ApiError(200, 'INVALID_RESPONSE', 'Invalid wallet statement');
+  }
+  return page;
+}

@@ -21,6 +21,7 @@ import { UpdateLog } from './components/UpdateLog';
 import { DisplayName } from './components/DisplayName';
 import { AdminPanel } from './components/AdminPanel';
 import { AdminGate } from './components/AdminGate';
+import { WalletBalance, WalletStatement } from './components/WalletStatement';
 import { OpenPlayerProfile, PlayerName, PlayerProfile, type ProfileTarget } from './components/PlayerProfile';
 import { Leaderboard } from './components/Leaderboard';
 import { AnnouncementBar } from './components/AnnouncementBar';
@@ -283,7 +284,7 @@ export function App() {
   };
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<SortOrder>('default');
-  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance'>('game');
+  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
   usePlaytime(activeId, view === 'game' && !profileTarget);
@@ -291,7 +292,7 @@ export function App() {
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
   /** Clicking the button for the page you're already on takes you back to the games. */
-  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance') => setView((v) => (v === target ? 'game' : target));
+  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement') => setView((v) => (v === target ? 'game' : target));
   /** The games with their names, blurbs and history in the chosen language. The facts stay as they are: filters match on them. */
   const games = GAMES.map((g) => ({
     ...g,
@@ -302,7 +303,7 @@ export function App() {
   const active = games.find((g) => g.id === activeId)!;
 
   /** Everything that used to sit along the top of the screen. The page you're on turns into "Back to game". */
-  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance', label: string): MenuItem => ({
+  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance' | 'statement', label: string): MenuItem => ({
     id: target,
     label: view === target ? t('menu.back') : label,
     current: view === target,
@@ -316,6 +317,7 @@ export function App() {
     page('rules', t('menu.rules')),
     page('display-name', t('nameChange.title')),
     page('appearance', t('appearance.title')),
+    page('statement', t('wallet.title')),
     ...(session.user.isAdmin ? [page('admin', t('menu.admin'))] : []),
     ...LANGUAGES.map(
       ({ id, label }, i): MenuItem => ({
@@ -338,9 +340,7 @@ export function App() {
         <h1>{t('header.title')}</h1>
         <div className="header-actions">
           <PlayerName userId={session.user.userId} name={session.user.displayName} />
-          <div className="balance" aria-live="polite">
-            {t('header.coins', { amount: balance })} <small>({lang === 'zh-CN' ? '\u7ec3\u4e60' : 'practice'})</small>
-          </div>
+          <WalletBalance practice={balance} token={session.idToken} />
           <HeaderMenu items={menuItems} menuLabel={t('menu.menu')} />
         </div>
       </header>
@@ -362,6 +362,7 @@ export function App() {
       {view === 'display-name' && <DisplayName />}
       <CardAppearance visible={view === 'appearance'} />
       {view === 'leaderboard' && <Leaderboard />}
+      {view === 'statement' && <WalletStatement token={session.idToken} />}
       {view === 'admin' && session.user.isAdmin && (adminUnlocked ? <AdminPanel /> : <AdminGate onUnlock={() => setAdminUnlocked(true)} onCancel={() => setView('game')} />)}
 
       {/* The game view stays mounted (just hidden) while rules show, so an unfinished hand isn't lost. */}

@@ -45,6 +45,9 @@ h1 { margin: 8px 0; font-size: 1.6rem; }
   border-radius: 999px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .banner {
