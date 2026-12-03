@@ -14,6 +14,8 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'landlord-tutorial', date: "2 December 2026", title: "Try the Landlord tutorial",
+    points: ["Practise leading with one card, beating a pair and passing in a short guided hand. The tutorial uses no coins."] },
   {
     id: 'game-guides',
     date: '22 November 2026',

@@ -8,6 +8,7 @@ import { LandlordCardView } from '../components/LandlordCardView';
 import { SettingsPanel } from '../components/SettingsPanel';
 import { useGameSettings } from '../gameSettings';
 import { useI18n, type MessageKey } from '../i18n';
+import { LandlordTutorial } from './LandlordTutorial';
 import { botPlay } from './landlordBots';
 import { LANDLORD_SETTINGS, landlordOptions } from './landlordSettings';
 import { beats, classify, legalBids, newLandlordDeck, type LCard } from './landlordRules';
@@ -29,6 +30,7 @@ export function Landlord() {
   const { locked, lock } = useDealLock();
   const { values: settingValues, set: setSetting, reset: resetSettings } = useGameSettings(LANDLORD_SETTINGS);
 
+  const [showTutorial, setShowTutorial] = useState(false);
   const [bet, setBet] = useState(10);
   const [table, setTable] = useState<Table | null>(null);
   const [selected, setSelected] = useState<number[]>([]);
@@ -199,8 +201,19 @@ export function Landlord() {
 
   const renderCard = (c: LCard) => <LandlordCardView key={c.id} card={c} selected={selected.includes(c.id)} onClick={() => toggle(c)} />;
 
+  if (showTutorial) return (
+    <section className="table landlord">
+      <LandlordTutorial onClose={() => setShowTutorial(false)} />
+    </section>
+  );
+
   return (
     <section className="table landlord">
+      {!playing && (
+        <div className="actions">
+          <button onClick={() => setShowTutorial(true)}>{t('landlord.guide.open')}</button>
+        </div>
+      )}
       {table && (
         <div className="landlord-seats">
           {[1, 2].map((seat) => (
