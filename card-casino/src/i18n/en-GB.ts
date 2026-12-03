@@ -482,7 +482,6 @@ export const enGB = {
   'profile.lastOnline': 'Last online',
   'profile.unknown': 'Unknown',
   'profile.online': 'Online now',
-  'abuse.freeCoinsHint': 'Every player online gets coins added to their balance.',
   'abuse.unloseable': 'Unloseable game',
   'abuse.unloseableHint': "Every player's next practice game is protected. Ranked Slots is excluded.",
   'abuse.coinsEach': 'Coins for each player',
