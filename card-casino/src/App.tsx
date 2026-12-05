@@ -4,6 +4,7 @@ import { useWallet } from './wallet';
 import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
 import { Klondike } from './games/Klondike';
+import { Mahjong } from './games/Mahjong';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
 import { RedDog } from './games/RedDog';
@@ -240,6 +241,21 @@ const GAMES: GameEntry[] = [
     popularity: 1,
     length: 0.2,
     Component: Slots,
+  },
+  {
+    id: 'mahjong',
+    name: 'Mahjong Solitaire',
+    blurb: 'Match free tiles and clear the board.',
+    category: 'Non-card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A tile-matching solitaire puzzle inspired by Mahjong tiles.',
+    players: 'Solo',
+    type: 'Solitaire',
+    skill: 'Mostly skill',
+    difficulty: 'Easy',
+    popularity: 16,
+    length: 15,
+    Component: Mahjong,
   },
 ];
 
