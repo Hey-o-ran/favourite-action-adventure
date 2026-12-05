@@ -13,7 +13,7 @@ vi.mock('../api', async (original) => ({
   getMyStats: vi.fn(),
 }));
 
-const SEEN = 'card-casino.badgesSeen';
+const SEEN = 'card-casino.badgesSeen.me';
 const mine = (over: Partial<MyStats> = {}): MyStats => ({
   wins: 0, draws: 0, losses: 0, seconds: 0, games: [], streaks: { current: 0, longest: 0 }, ...over,
 });
@@ -28,7 +28,7 @@ afterEach(() => {
 describe('Badges', () => {
   it('shows earned and locked badges with their progress', async () => {
     vi.mocked(getMyStats).mockResolvedValue(mine({ wins: 3 }));
-    render(<Badges token="token" />);
+    render(<Badges token="token" userId="me" />);
     expect(await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 })).toBeVisible();
     expect(getMyStats).toHaveBeenCalledWith('token');
 
@@ -43,7 +43,7 @@ describe('Badges', () => {
 
   it('shows time badges in hours and minutes', async () => {
     vi.mocked(getMyStats).mockResolvedValue(mine({ seconds: 1800 }));
-    render(<Badges token="token" />);
+    render(<Badges token="token" userId="me" />);
     await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 });
     expect(within(card('An hour in')).getByText('30m of 1h')).toBeVisible();
   });
@@ -51,28 +51,40 @@ describe('Badges', () => {
   it('marks badges earned since the last visit as New, once', async () => {
     window.localStorage.setItem(SEEN, JSON.stringify(['first-win']));
     vi.mocked(getMyStats).mockResolvedValue(mine({ wins: 10 }));
-    const { unmount } = render(<Badges token="token" />);
+    const { unmount } = render(<Badges token="token" userId="me" />);
     await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 });
     expect(within(card('Ten wins')).getByText('New')).toBeVisible();
     expect(within(card('First win')).queryByText('New')).toBeNull();
     unmount();
 
-    render(<Badges token="token" />);
+    render(<Badges token="token" userId="me" />);
     await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 });
     expect(screen.queryByText('New')).toBeNull();
   });
 
   it('does not mark anything New on the first ever visit', async () => {
     vi.mocked(getMyStats).mockResolvedValue(mine({ wins: 10 }));
-    render(<Badges token="token" />);
+    render(<Badges token="token" userId="me" />);
     await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 });
     expect(screen.queryByText('New')).toBeNull();
     expect(screen.getAllByText('Earned')).toHaveLength(2);
   });
 
+  it('keeps the New marks separate for each player on the same browser', async () => {
+    // Ada has already seen her first win. Bob has seen nothing yet, so his own first win is new to him.
+    window.localStorage.setItem('card-casino.badgesSeen.ada', JSON.stringify(['first-win']));
+    window.localStorage.setItem('card-casino.badgesSeen.bob', JSON.stringify([]));
+    vi.mocked(getMyStats).mockResolvedValue(mine({ wins: 1 }));
+    render(<Badges token="token" userId="bob" />);
+    await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 });
+    expect(within(card('First win')).getByText('New')).toBeVisible();
+    expect(JSON.parse(window.localStorage.getItem('card-casino.badgesSeen.bob')!)).toEqual(['first-win']);
+    expect(JSON.parse(window.localStorage.getItem('card-casino.badgesSeen.ada')!)).toEqual(['first-win']);
+  });
+
   it('says so when the badges cannot be loaded', async () => {
     vi.mocked(getMyStats).mockRejectedValue(new Error('offline'));
-    render(<Badges token="token" />);
+    render(<Badges token="token" userId="me" />);
     expect(await screen.findByRole('alert', {}, { timeout: 5000 })).toHaveTextContent('Could not load badges.');
   });
 
@@ -80,7 +92,7 @@ describe('Badges', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
     vi.mocked(getMyStats).mockResolvedValue(mine({ wins: 1 }));
-    render(<Badges token="token" />);
+    render(<Badges token="token" userId="me" />);
     expect(await screen.findByText('Earned', {}, { timeout: 5000 })).toBeVisible();
     vi.restoreAllMocks();
   });

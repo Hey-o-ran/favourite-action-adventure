@@ -4,8 +4,11 @@ import { badgeStates, newlyEarned, type BadgeDef, type BadgeState } from '../bad
 import { useI18n, type MessageKey, type Translate } from '../i18n';
 import { formatDuration } from '../statsFormat';
 
-/** The badge ids that have been shown to this player on this browser. A convenience only: the badges come from the server. */
-const SEEN_KEY = 'card-casino.badgesSeen';
+/**
+ * The badge ids each player has already seen on this browser, kept per player so that several accounts sharing a browser
+ * do not affect each other's "New" marks. A convenience only: the badges come from the server.
+ */
+const seenKey = (userId: string) => `card-casino.badgesSeen.${userId}`;
 
 /** The text for each badge. A test checks that every badge in `badges.ts` has an entry here. */
 export const BADGE_TEXT: Record<string, { name: MessageKey; description: MessageKey }> = {
@@ -21,9 +24,9 @@ export const BADGE_TEXT: Record<string, { name: MessageKey; description: Message
   'streak-30': { name: 'badge.streak-30.name', description: 'badge.streak-30.description' },
 };
 
-function readSeen(): string[] | null {
+function readSeen(userId: string): string[] | null {
   try {
-    const raw = window.localStorage.getItem(SEEN_KEY);
+    const raw = window.localStorage.getItem(seenKey(userId));
     if (raw === null) return null;
     const parsed: unknown = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : null;
@@ -32,9 +35,9 @@ function readSeen(): string[] | null {
   }
 }
 
-function writeSeen(ids: string[]) {
+function writeSeen(userId: string, ids: string[]) {
   try {
-    window.localStorage.setItem(SEEN_KEY, JSON.stringify(ids));
+    window.localStorage.setItem(seenKey(userId), JSON.stringify(ids));
   } catch {
     // Storage can be blocked or full. Then the "New" marks just come back next time.
   }
@@ -44,7 +47,7 @@ function writeSeen(ids: string[]) {
 const amount = (def: BadgeDef, value: number, t: Translate) => (def.id.startsWith('time-') ? formatDuration(value, t) : String(value));
 
 /** The player's badges, shown on their own profile. Earned ones are ticked, and new ones are marked "New" once. */
-export function Badges({ token }: { token: string }) {
+export function Badges({ token, userId }: { token: string; userId: string }) {
   const { t } = useI18n();
   const [stats, setStats] = useState<MyStats>();
   const [failed, setFailed] = useState(false);
@@ -56,11 +59,11 @@ export function Badges({ token }: { token: string }) {
       .then((data) => {
         if (!current) return;
         const earned = badgeStates(data).filter((s) => s.earned).map((s) => s.def.id);
-        const seen = readSeen();
+        const seen = readSeen(userId);
         setStats(data);
         setFresh(newlyEarned(earned, seen));
         // The first visit counts everything earned so far as seen, so an old player is not flooded with "New".
-        writeSeen(seen === null ? earned : [...new Set([...seen, ...earned])]);
+        writeSeen(userId, seen === null ? earned : [...new Set([...seen, ...earned])]);
       })
       .catch(() => {
         if (current) setFailed(true);
@@ -68,7 +71,7 @@ export function Badges({ token }: { token: string }) {
     return () => {
       current = false;
     };
-  }, [token]);
+  }, [token, userId]);
 
   return (
     <section className="badges" aria-labelledby="badges-title">

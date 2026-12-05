@@ -64,7 +64,7 @@ export function PlayerProfile({ target: { id, kind }, onBack }: { target: Profil
           <dd>{lastSeen(profile.lastSeenAt)}</dd>
         </dl>
       )}
-      {profile && kind === 'account' && id === session.user.userId && <Badges token={session.idToken} />}
+      {profile && kind === 'account' && id === session.user.userId && <Badges token={session.idToken} userId={session.user.userId} />}
     </main>
   );
 }
