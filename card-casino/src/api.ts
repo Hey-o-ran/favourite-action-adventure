@@ -127,6 +127,12 @@ export const confirmUser = async (req: ConfirmRequest) =>
 export const resendCode = async (req: { email: string }) => {
   await request('POST', '/v1/users/resend-code', req);
 };
+export const forgotPassword = async (req: { email: string }) => {
+  await request('POST', '/v1/users/forgot-password', req);
+};
+export const resetPassword = async (req: { email: string; code: string; password: string }) => {
+  await request('POST', '/v1/users/reset-password', req);
+};
 export const login = async (req: LoginRequest) => (await request<LoginResponse>('POST', '/v1/auth/login', req))!;
 
 /** Bans a player for a while. The player is shown the title and description. */
@@ -161,6 +167,7 @@ export const giveCoins = async (token: string, userId: string, amount: number) =
 
 /** A message to the player, such as "250 coins have been sent to you by <admin>". */
 export interface CoinNotice {
+  senderProfileId?: string;
   noticeId: string;
   /** Positive when coins were sent, negative when they were removed. */
   amount: number;
@@ -218,6 +225,17 @@ export interface RankedSpin extends BalanceResponse {
   bet: number;
   returned: number;
 }
+export interface DailyBonusStatus {
+  claimedToday: boolean;
+  streak: number;
+  /** The coins the next claim pays. */
+  nextReward: number;
+  /** When the next claim opens, as an ISO time. */
+  nextClaimAt: string;
+}
+export const getDailyBonus = async (token: string) => (await request<DailyBonusStatus>('GET', '/v1/me/daily-bonus', undefined, token))!;
+export const claimDailyBonus = async (token: string) =>
+  (await request<DailyBonusStatus & { amount: number; balance: number; version: number }>('POST', '/v1/me/daily-bonus/claim', undefined, token))!;
 export const getRankedBalance = async (token: string) =>
   (await request<BalanceResponse>('GET', '/v1/me/ranked-balance', undefined, token))!;
 export const spinRankedSlots = async (token: string, spin: { bet: number; spinId: string }) =>
@@ -235,6 +253,7 @@ export const recordStats = async (token: string, report: StatsReport) =>
 
 /** One line of the leaderboard: a player's rank, name and coins. Never an email or account id. */
 export interface LeaderboardEntry {
+  profileId?: string;
   rank: number;
   displayName: string;
   coins: number;
@@ -243,6 +262,18 @@ export interface LeaderboardEntry {
   /** Wins, draws, losses and play time for the chosen period. Missing from an older server, which has no stats yet. */
   stats?: PlayerStats;
 }
+export interface PlayerProfileData {
+  displayName: string;
+  createdAt: string;
+  lastSeenAt: string | null;
+}
+
+export const getPlayerProfile = async (token: string, userId: string) =>
+  (await request<PlayerProfileData>('GET', `/v1/users/${encodeURIComponent(userId)}/profile`, undefined, token))!;
+
+export const getPublicPlayerProfile = async (token: string, profileId: string) =>
+  (await request<PlayerProfileData>('GET', `/v1/profiles/${encodeURIComponent(profileId)}`, undefined, token))!;
+
 export interface LeaderboardResponse {
   /** The top players, best first. */
   entries: LeaderboardEntry[];
@@ -255,7 +286,7 @@ export interface LeaderboardResponse {
 // ---- The admin's player log, and big wins
 
 /** What a log entry is about. */
-export type LogType = 'balance' | 'login' | 'adminCoins' | 'account' | 'event' | 'win';
+export type LogType = 'balance' | 'login' | 'adminCoins' | 'account' | 'event' | 'win' | 'dailyBonus';
 export interface LogEntry {
   logId: string;
   type: LogType;
@@ -306,6 +337,7 @@ export interface WinReportBody {
 export const reportWin = async (token: string, body: WinReportBody) =>
   (await request<{ confirmed: boolean; announced: boolean }>('POST', '/v1/me/wins', body, token))!;
 export interface WinAnnouncement {
+  profileId?: string;
   announcementId: string;
   displayName: string;
   verified: boolean;
@@ -337,3 +369,125 @@ export type LeaderboardPeriod = 'day' | 'month' | 'all';
 
 export const getLeaderboard = async (token: string, period: LeaderboardPeriod = 'all') =>
   (await request<LeaderboardResponse>('GET', `/v1/leaderboard?period=${period}&wallet=ranked`, undefined, token))!;
+
+/** Display-name settings and the authoritative result of a name change. */
+export interface DisplayNameSettings {
+  displayName: string;
+  cost: number;
+  nextChangeAt: string | null;
+}
+export interface DisplayNameChange extends DisplayNameSettings {
+  balance: number;
+  version: number;
+}
+export const getDisplayName = async (token: string): Promise<DisplayNameSettings> =>
+  (await request<DisplayNameSettings>('GET', '/v1/me/display-name', undefined, token))!;
+export const changeDisplayName = async (token: string, displayName: string): Promise<DisplayNameChange> =>
+  (await request<DisplayNameChange>('PUT', '/v1/me/display-name', { displayName }, token))!;
+
+export type PrivateBlackjackMode = 'dealer' | 'competitive';
+export type PrivateBlackjackAction = 'start' | 'hit' | 'stand' | 'double' | 'split';
+type BlackjackCard = { rank: string; suit: import('./cards').Suit };
+export type PrivateBlackjackHand = {
+  cards: BlackjackCard[];
+  result?: 'blackjack' | 'win' | 'push' | 'lose' | 'bust';
+};
+/** How a room ended. 'refunded' and 'split' return each stake; 'won' and 'forfeit' pay the whole pot to `winner`. */
+export type PrivateBlackjackSettlement = { outcome: 'won' | 'split' | 'forfeit' | 'refunded'; winner?: string };
+/** The practice-coin stake each player puts in a competitive room: a whole number in this range, or 0 for free play. */
+export const MIN_BLACKJACK_STAKE = 10;
+export const MAX_BLACKJACK_STAKE = 10_000;
+export interface PrivateBlackjackRoom {
+  code: string;
+  host: string;
+  guest?: string;
+  mode: PrivateBlackjackMode;
+  expiresAt: number;
+  /** Practice coins each player put in. 0 for a free room. */
+  stake?: number;
+  settlement?: PrivateBlackjackSettlement;
+  /** While a match is live: the user id of the player who must act, and when the other player may claim the win (milliseconds since 1970). Left out otherwise. */
+  awaiting?: string;
+  claimableAt?: number;
+  version?: number;
+  roundNumber?: number;
+  scores?: [number, number];
+  complete?: boolean;
+  round?: {
+    dealer: BlackjackCard[];
+    players: [PrivateBlackjackHand[], PrivateBlackjackHand[]];
+    turn: 0 | 1;
+    hand: number;
+    over: boolean;
+  };
+}
+
+const blackjackRoomsPath = '/v1/blackjack/rooms';
+const blackjackRoomPath = (code: string) => blackjackRoomsPath + '/' + encodeURIComponent(code);
+
+/** A free room sends no stake. A staked room takes the host's stake from the practice wallet straight away. */
+export const createPrivateBlackjackRoom = async (token: string, mode: PrivateBlackjackMode, stake = 0) =>
+  (await request<PrivateBlackjackRoom>('POST', blackjackRoomsPath, stake > 0 ? { mode, stake } : { mode }, token))!;
+
+/** What an invite shows before anyone joins. `joined` is true if the caller already holds the guest seat. */
+export interface PrivateBlackjackPreview {
+  code: string;
+  mode: PrivateBlackjackMode;
+  /** Practice coins each player puts in. 0 for a free room. */
+  stake: number;
+  expiresAt: number;
+  joined: boolean;
+}
+
+/** Looks at an invite without joining or paying. Fails with 404 for a room that cannot be joined. Throttled, so call it on demand. */
+export const previewPrivateBlackjackRoom = async (token: string, code: string) =>
+  (await request<PrivateBlackjackPreview>('GET', blackjackRoomPath(code) + '/preview', undefined, token))!;
+
+export const joinPrivateBlackjackRoom = async (token: string, code: string) =>
+  (await request<PrivateBlackjackRoom>('POST', blackjackRoomPath(code) + '/join', undefined, token))!;
+
+export const getPrivateBlackjackRoom = async (token: string, code: string) =>
+  (await request<PrivateBlackjackRoom>('GET', blackjackRoomPath(code), undefined, token))!;
+
+export const playPrivateBlackjack = async (token: string, code: string, version: number, action: PrivateBlackjackAction) =>
+  (await request<PrivateBlackjackRoom>('POST', blackjackRoomPath(code) + '/actions', { version, action }, token))!;
+
+/** Before the first round a guest gets their stake back and a host closes the room. Mid-match, leaving forfeits. */
+export const leavePrivateBlackjackRoom = async (token: string, code: string) =>
+  (await request<PrivateBlackjackRoom>('POST', blackjackRoomPath(code) + '/leave', undefined, token))!;
+
+/** Takes the pot when the other player has been idle on their move for two minutes; earlier, it fails with TOO_EARLY. */
+export const claimPrivateBlackjackForfeit = async (token: string, code: string) =>
+  (await request<PrivateBlackjackRoom>('POST', blackjackRoomPath(code) + '/claim-forfeit', undefined, token))!;
+
+/** When a TOO_EARLY claim could be made (milliseconds since 1970), or undefined if the error says nothing. */
+export const claimableAtOf = (err: unknown): number | undefined =>
+  err instanceof ApiError && err.code === 'TOO_EARLY' && typeof err.details?.claimableAt === 'number' ? err.details.claimableAt : undefined;
+
+
+export type Wallet = 'practice' | 'ranked';
+
+export interface WalletStatementPage {
+  wallet: Wallet;
+  entries: { id: string; at: string; before: number; after: number; change: number }[];
+  next?: string;
+  retentionDays: number;
+  historyComplete: boolean;
+}
+
+export async function getWalletStatement(token: string, wallet: Wallet, before?: string) {
+  const query = new URLSearchParams({ wallet });
+  if (before) query.set('before', before);
+  const page = await request<WalletStatementPage>('GET', '/v1/me/statement?' + query.toString(), undefined, token);
+  if (!page || !Array.isArray(page.entries) || page.wallet !== wallet) {
+    throw new ApiError(200, 'INVALID_RESPONSE', 'Invalid wallet statement');
+  }
+  return page;
+}
+
+/** The update awaiting this player's acknowledgement, if any. */
+export interface PlayerUpdate { version: string; message: string }
+export const getPlayerUpdate = async (token: string) =>
+  (await request<{ update: PlayerUpdate | null }>('GET', '/v1/me/update', undefined, token))!;
+export const dismissPlayerUpdate = async (token: string, version: string) =>
+  request<void>('POST', `/v1/me/update/${encodeURIComponent(version)}/dismiss`, undefined, token);
