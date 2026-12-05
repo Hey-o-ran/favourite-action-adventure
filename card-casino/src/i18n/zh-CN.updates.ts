@@ -3,6 +3,11 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'snake': { date: '2026年12月5日', title: '贪吃蛇', points: [
+    '来玩贪吃蛇吧：吃水果变长，尽量别撞到。游戏免费，不使用金币。',
+    '可以选择速度、棋盘大小、水果数量，以及墙壁是否是实心的。每一种组合都有自己的最高分。',
+    '按键可以改成你喜欢的，在手机上也可以直接在棋盘上滑动。',
+  ] },
   'bank-statement': { date: '2026年12月3日', title: '银行账单', points: [
     '从菜单打开“银行账单”，查看金币的最近变动，每一笔都有日期和变动后的余额。旧记录过一段时间会消失。',
     '在练习币和排位币之间切换。两者之间不会转移或兑换。',

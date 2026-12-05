@@ -37,6 +37,19 @@ export const rulesZh: Record<keyof typeof rulesEn, string> = {
   'rules.klondike.tip.3': '只有手上有 K 可以放的时候，才清空一列。',
   'diagram.klondike.label': '克朗代克布局：牌堆、废牌堆、四个基础牌堆、七列牌列',
   'diagram.klondike.stockWaste': '牌堆 → 废牌堆',
+
+  // ---- 贪吃蛇
+  'rules.snake.how.1': '用方向键或 **W、A、S、D** 控制蛇，也可以在棋盘上滑动。你可以在“**更改按键**”里换成别的键。',
+  'rules.snake.how.2': '吃到水果得 **1 分**，蛇也会变长一格。贪吃蛇是免费游戏，不使用金币。',
+  'rules.snake.how.3': '选**实心墙**时，撞到墙壁游戏就结束；选**穿墙**时，蛇会从另一边出来。',
+  'rules.snake.how.4': '撞到自己，游戏就结束。铺满整个棋盘就赢了。',
+  'rules.snake.how.5': '每一种设置组合都有自己的最高分，所以更改设置会开始一份新的纪录。',
+  'rules.snake.tip.1': '先在小棋盘上熟悉玩法，再试试大棋盘。',
+  'rules.snake.tip.2': '蛇移动之前，你可以先排好两次转弯，所以要提前计划。',
+  'rules.snake.tip.3': '别把尾巴留在角落里，要给自己留出转弯的空间。',
+  'diagram.snake.label': '一条向右移动、朝着一个水果前进的蛇',
+  'diagram.snake.you': '蛇',
+  'diagram.snake.fruit': '水果：+1 分，蛇会变长',
   'diagram.klondike.foundations': '基础牌堆：按花色从 A 到 K',
   'diagram.klondike.tableau': '牌列：红黑交替，从大到小往下叠（黑 9 上放红 8）',
 

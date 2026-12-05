@@ -14,6 +14,11 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'snake', date: '5 December 2026', title: 'Snake', points: [
+    'Play Snake: eat fruit to grow longer, and try not to crash. It is free, so there are no coins.',
+    'Choose the speed, board size, how much fruit there is and whether the walls are solid. Each mix has its own best score.',
+    'Change the keys to whatever you like, or swipe on the board on a phone.',
+  ] },
   { id: 'bank-statement', date: '3 December 2026', title: 'Bank statement', points: [
     'Open Bank statement from the menu to see recent changes to your coins, with the date and balance after each one. Old entries expire after a while.',
     'Switch between your practice coins and ranked coins. Nothing is moved or exchanged.',
