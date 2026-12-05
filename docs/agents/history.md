@@ -11,17 +11,43 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-03 · Claude Code (Sonnet 5.5) · #79 / PR #102 · Rebased the update banner on main, kept both sides of every conflict, and removed a stale duplicate string.
+- 2026-12-03 · Claude Code (Haiku 5.5) · #114 · Added bilingual What's new entries for seven features merged without one: bank statement, display name, profiles, daily bonus, forgot password, card appearance and private blackjack stakes.
+
+- 2026-12-03 · Claude Code (Sonnet 5.5) · #109 · Wired the header balance toggle and bank statement screen into the app, with strings in both languages.
+- 2026-12-02 · Codex (GPT-6) · #111 · Added a guided Landlord practice hand and bilingual What's new entry.
+
+- 2026-12-02 · Codex (GPT-6) · #95 / PR #100 · Merged current main into the profile branch and retained both agents history entries.
+
+- 2026-12-01 · Codex (GPT-6) · #95 / PR #100 · Resolved the agent-history conflict while retaining every existing entry.
+
+- 2026-12-01 · Claude Code (Sonnet 5.5) · daily-bonus (backend #75) · Added the daily bonus claim button and streak display, and the admin log line for it.
+- 2026-12-01 · Claude Code (Sonnet 5.5) · forgot-password (backend #72) · Added the forgot-password screens (request a code, then set a new password) in English and Chinese.
+- 2026-12-01 · Codex (GPT-6) · #83 / PR #104 · Resolved conflicts with the merged card appearance feature while preserving both features and history.
+
+- 2026-11-29 · Codex (GPT-6) · #83 part 2 · Took over the display-name screen and verified the 360 px confirmation in both languages using mocked API responses.
+
+- 2026-11-25 · Codex (GPT-6) · #83 part 2 · Verified the production build and recorded the phone-width and App test blockers.
+
+- 2026-11-25 · Codex (GPT-6) · #83 part 2 · Handed off the display-name screen pending phone-width and App test checks.
+
+- 2026-11-25 · Codex (GPT-6) · #83 part 1 · Added display-name API and session support with serialized wallet charge handling.
 - 2026-11-28 · Claude Code (Haiku 5.5) · card-cosmetics / issue #101 · Took over the card appearance branch: froze the clock in the two countdown tests and gave the AdminAbuse wait a 5 s timeout; full suite passes (70 files, 1,193 tests). Phone-width browser check is still open, and the PR is open for the owner to merge.
 
 - 2026-11-27 · Codex (GPT-6) · issue #101 · Investigated two full-suite failures; both test files passed in isolation, with a timing-sensitive countdown assertion identified.
 
 - 2026-11-27 · Codex (GPT-6) · card-cosmetics / issue #101 · Added device-local card appearance choices; browser verification and full test follow-up remain.
 
+- 2026-11-27 · Codex (GPT-6) · profile-ui (#95) · Added the localized player profile and wired stable player ID links.
 - 2026-11-27 · Claude Code (Sonnet 5.5) · leave-404 · Leaving a private blackjack room now goes back to the lobby when the server answers 404, so players are no longer stuck while the backend leave route is not deployed.
+- 2026-11-27 · Claude Code (Sonnet 5.5) · #79 / PR #102 · Finished the update banner handoff: PR #102 carries the API client and banner, and the #79 claim is released to it.
 - 2026-11-26 · Claude Code (Sonnet 5.5) · blackjack-stakes (backend #52) · Private blackjack now uses `awaiting` and `claimableAt` from the room and has a "Check the room" button that previews an invite's stake before joining (needs backend PR #58 deployed).
 - 2026-11-25 · Claude Code (Sonnet 5.5) · blackjack-stakes · Added the stake picker, leave warning, claim button and balance reload to private blackjack (backend issue #52), and fixed the lobby text that lost its characters (English `?`, Chinese `?????`).
 
 - 2026-11-24 ? Codex (GPT-6) ? private-blackjack ? Added the authenticated private blackjack lobby, match controls and reconnect flow.
+- 2026-11-25 · Codex (GPT-6) · #79 part 2 · Handed off the update banner pending phone-width and full-suite checks.
+
+- 2026-11-25 · Codex (GPT-6) · #79 part 1 · Added the signed-in update and dismissal API client with a contract test.
 - 2026-11-25 · Claude Code (Sonnet 5.5) · repo housekeeping · Deleted the leftover branches blackjack-room-handoff, shengji-bots, landlord-screen and login-and-admin-panel (all merged or superseded) and two finished worktrees.
 
 - 2026-11-24 · Claude Code (Sonnet 5.5) · followups-rules-log · Added a frontend.md task for a phone-width check of the new rules tables, and ticked the update log task done in #78.

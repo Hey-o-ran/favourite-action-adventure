@@ -59,8 +59,10 @@ describe('in British English, nothing has changed', () => {
       </LanguageProvider>,
     );
     const previousUpdates = container.cloneNode(true) as HTMLElement;
+    const firstArchivedUpdate = UPDATES.findIndex(({ id }) => id === 'big-wins');
+    expect(firstArchivedUpdate).toBeGreaterThanOrEqual(0);
     previousUpdates.querySelectorAll('.update').forEach((entry, index) => {
-      if (index < 7) entry.remove();
+      if (index < firstArchivedUpdate) entry.remove();
     });
     expect(grab(previousUpdates)).toEqual(english.updates);
   });
@@ -108,7 +110,7 @@ describe("What's new in Chinese", () => {
   });
 
   it('puts the newest first, in both languages', () => {
-    expect(UPDATES[0].id).toBe('game-guides');
+    expect(UPDATES[0].id).toBe('bank-statement');
   });
 });
 

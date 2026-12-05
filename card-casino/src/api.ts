@@ -127,6 +127,12 @@ export const confirmUser = async (req: ConfirmRequest) =>
 export const resendCode = async (req: { email: string }) => {
   await request('POST', '/v1/users/resend-code', req);
 };
+export const forgotPassword = async (req: { email: string }) => {
+  await request('POST', '/v1/users/forgot-password', req);
+};
+export const resetPassword = async (req: { email: string; code: string; password: string }) => {
+  await request('POST', '/v1/users/reset-password', req);
+};
 export const login = async (req: LoginRequest) => (await request<LoginResponse>('POST', '/v1/auth/login', req))!;
 
 /** Bans a player for a while. The player is shown the title and description. */
@@ -161,6 +167,7 @@ export const giveCoins = async (token: string, userId: string, amount: number) =
 
 /** A message to the player, such as "250 coins have been sent to you by <admin>". */
 export interface CoinNotice {
+  senderProfileId?: string;
   noticeId: string;
   /** Positive when coins were sent, negative when they were removed. */
   amount: number;
@@ -218,6 +225,17 @@ export interface RankedSpin extends BalanceResponse {
   bet: number;
   returned: number;
 }
+export interface DailyBonusStatus {
+  claimedToday: boolean;
+  streak: number;
+  /** The coins the next claim pays. */
+  nextReward: number;
+  /** When the next claim opens, as an ISO time. */
+  nextClaimAt: string;
+}
+export const getDailyBonus = async (token: string) => (await request<DailyBonusStatus>('GET', '/v1/me/daily-bonus', undefined, token))!;
+export const claimDailyBonus = async (token: string) =>
+  (await request<DailyBonusStatus & { amount: number; balance: number; version: number }>('POST', '/v1/me/daily-bonus/claim', undefined, token))!;
 export const getRankedBalance = async (token: string) =>
   (await request<BalanceResponse>('GET', '/v1/me/ranked-balance', undefined, token))!;
 export const spinRankedSlots = async (token: string, spin: { bet: number; spinId: string }) =>
@@ -235,6 +253,7 @@ export const recordStats = async (token: string, report: StatsReport) =>
 
 /** One line of the leaderboard: a player's rank, name and coins. Never an email or account id. */
 export interface LeaderboardEntry {
+  profileId?: string;
   rank: number;
   displayName: string;
   coins: number;
@@ -243,6 +262,18 @@ export interface LeaderboardEntry {
   /** Wins, draws, losses and play time for the chosen period. Missing from an older server, which has no stats yet. */
   stats?: PlayerStats;
 }
+export interface PlayerProfileData {
+  displayName: string;
+  createdAt: string;
+  lastSeenAt: string | null;
+}
+
+export const getPlayerProfile = async (token: string, userId: string) =>
+  (await request<PlayerProfileData>('GET', `/v1/users/${encodeURIComponent(userId)}/profile`, undefined, token))!;
+
+export const getPublicPlayerProfile = async (token: string, profileId: string) =>
+  (await request<PlayerProfileData>('GET', `/v1/profiles/${encodeURIComponent(profileId)}`, undefined, token))!;
+
 export interface LeaderboardResponse {
   /** The top players, best first. */
   entries: LeaderboardEntry[];
@@ -255,7 +286,7 @@ export interface LeaderboardResponse {
 // ---- The admin's player log, and big wins
 
 /** What a log entry is about. */
-export type LogType = 'balance' | 'login' | 'adminCoins' | 'account' | 'event' | 'win';
+export type LogType = 'balance' | 'login' | 'adminCoins' | 'account' | 'event' | 'win' | 'dailyBonus';
 export interface LogEntry {
   logId: string;
   type: LogType;
@@ -306,6 +337,7 @@ export interface WinReportBody {
 export const reportWin = async (token: string, body: WinReportBody) =>
   (await request<{ confirmed: boolean; announced: boolean }>('POST', '/v1/me/wins', body, token))!;
 export interface WinAnnouncement {
+  profileId?: string;
   announcementId: string;
   displayName: string;
   verified: boolean;
@@ -338,6 +370,20 @@ export type LeaderboardPeriod = 'day' | 'month' | 'all';
 export const getLeaderboard = async (token: string, period: LeaderboardPeriod = 'all') =>
   (await request<LeaderboardResponse>('GET', `/v1/leaderboard?period=${period}&wallet=ranked`, undefined, token))!;
 
+/** Display-name settings and the authoritative result of a name change. */
+export interface DisplayNameSettings {
+  displayName: string;
+  cost: number;
+  nextChangeAt: string | null;
+}
+export interface DisplayNameChange extends DisplayNameSettings {
+  balance: number;
+  version: number;
+}
+export const getDisplayName = async (token: string): Promise<DisplayNameSettings> =>
+  (await request<DisplayNameSettings>('GET', '/v1/me/display-name', undefined, token))!;
+export const changeDisplayName = async (token: string, displayName: string): Promise<DisplayNameChange> =>
+  (await request<DisplayNameChange>('PUT', '/v1/me/display-name', { displayName }, token))!;
 
 export type PrivateBlackjackMode = 'dealer' | 'competitive';
 export type PrivateBlackjackAction = 'start' | 'hit' | 'stand' | 'double' | 'split';
@@ -417,3 +463,31 @@ export const claimPrivateBlackjackForfeit = async (token: string, code: string) 
 /** When a TOO_EARLY claim could be made (milliseconds since 1970), or undefined if the error says nothing. */
 export const claimableAtOf = (err: unknown): number | undefined =>
   err instanceof ApiError && err.code === 'TOO_EARLY' && typeof err.details?.claimableAt === 'number' ? err.details.claimableAt : undefined;
+
+
+export type Wallet = 'practice' | 'ranked';
+
+export interface WalletStatementPage {
+  wallet: Wallet;
+  entries: { id: string; at: string; before: number; after: number; change: number }[];
+  next?: string;
+  retentionDays: number;
+  historyComplete: boolean;
+}
+
+export async function getWalletStatement(token: string, wallet: Wallet, before?: string) {
+  const query = new URLSearchParams({ wallet });
+  if (before) query.set('before', before);
+  const page = await request<WalletStatementPage>('GET', '/v1/me/statement?' + query.toString(), undefined, token);
+  if (!page || !Array.isArray(page.entries) || page.wallet !== wallet) {
+    throw new ApiError(200, 'INVALID_RESPONSE', 'Invalid wallet statement');
+  }
+  return page;
+}
+
+/** The update awaiting this player's acknowledgement, if any. */
+export interface PlayerUpdate { version: string; message: string }
+export const getPlayerUpdate = async (token: string) =>
+  (await request<{ update: PlayerUpdate | null }>('GET', '/v1/me/update', undefined, token))!;
+export const dismissPlayerUpdate = async (token: string, version: string) =>
+  request<void>('POST', `/v1/me/update/${encodeURIComponent(version)}/dismiss`, undefined, token);

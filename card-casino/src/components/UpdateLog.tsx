@@ -14,6 +14,36 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'bank-statement', date: '3 December 2026', title: 'Bank statement', points: [
+    'Open Bank statement from the menu to see recent changes to your coins, with the date and balance after each one. Old entries expire after a while.',
+    'Switch between your practice coins and ranked coins. Nothing is moved or exchanged.',
+  ] },
+  { id: 'display-name', date: '2 December 2026', title: 'Change your display name', points: [
+    'Open Change display name from the menu to pick a new name. Other players see your new name.',
+    'Names must be 3 to 20 characters, and they must be different from names other players already use.',
+  ] },
+  { id: 'player-profiles', date: '2 December 2026', title: 'Player profiles', points: [
+    "Tap a player's name on the leaderboard or in announcements to open their profile.",
+    'A profile shows when they joined, when they were last online, and whether they are online now.',
+  ] },
+  { id: 'landlord-tutorial', date: "2 December 2026", title: "Try the Landlord tutorial",
+    points: ["Practise leading with one card, beating a pair and passing in a short guided hand. The tutorial uses no coins."] },
+  { id: 'daily-bonus', date: '1 December 2026', title: 'Daily bonus', points: [
+    'Claim a daily bonus of practice coins once a day with the button on the game screen.',
+    'The streak shows how many days in a row you have claimed it.',
+  ] },
+  { id: 'forgot-password', date: '1 December 2026', title: 'Forgot your password?', points: [
+    'Tap Forgot password? on the login screen. We email a 6-digit code, then you choose a new password.',
+    'Your new password needs at least 8 characters, including a letter and a number.',
+  ] },
+  { id: 'card-appearance', date: '29 November 2026', title: 'Card appearance', points: [
+    'Open Card appearance from the menu to choose the look of card fronts and card backs, with a preview.',
+    'Your choice is saved on this device only.',
+  ] },
+  { id: 'private-stakes', date: '26 November 2026', title: 'Stakes in private blackjack', points: [
+    'Private blackjack rooms can have a stake of 10 to 10,000 practice coins each, or be played for free.',
+    'The winner takes the whole pot. If you leave a staked match, you lose it and the other player takes the pot.',
+  ] },
   {
     id: 'game-guides',
     date: '22 November 2026',

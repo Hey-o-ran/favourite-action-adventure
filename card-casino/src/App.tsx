@@ -18,11 +18,16 @@ import { Slots } from './games/Slots';
 import { GameNav } from './components/GameNav';
 import { Rules } from './components/Rules';
 import { UpdateLog } from './components/UpdateLog';
+import { DisplayName } from './components/DisplayName';
 import { AdminPanel } from './components/AdminPanel';
 import { AdminGate } from './components/AdminGate';
+import { WalletBalance, WalletStatement } from './components/WalletStatement';
+import { OpenPlayerProfile, PlayerName, PlayerProfile, type ProfileTarget } from './components/PlayerProfile';
 import { Leaderboard } from './components/Leaderboard';
 import { AnnouncementBar } from './components/AnnouncementBar';
+import { PlayerUpdateBanner } from './components/PlayerUpdateBanner';
 import { SaveStatus } from './components/SaveStatus';
+import { DailyBonus } from './components/DailyBonus';
 import { GameScope, usePlaytime } from './statsRecorder';
 import { HeaderMenu, type MenuItem } from './components/HeaderMenu';
 import { useSession } from './session';
@@ -280,14 +285,15 @@ export function App() {
   };
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<SortOrder>('default');
-  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'appearance'>('game');
+  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
-  usePlaytime(activeId, view === 'game');
+  const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
+  usePlaytime(activeId, view === 'game' && !profileTarget);
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
   /** Clicking the button for the page you're already on takes you back to the games. */
-  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'appearance') => setView((v) => (v === target ? 'game' : target));
+  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement') => setView((v) => (v === target ? 'game' : target));
   /** The games with their names, blurbs and history in the chosen language. The facts stay as they are: filters match on them. */
   const games = GAMES.map((g) => ({
     ...g,
@@ -298,7 +304,7 @@ export function App() {
   const active = games.find((g) => g.id === activeId)!;
 
   /** Everything that used to sit along the top of the screen. The page you're on turns into "Back to game". */
-  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'appearance', label: string): MenuItem => ({
+  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance' | 'statement', label: string): MenuItem => ({
     id: target,
     label: view === target ? t('menu.back') : label,
     current: view === target,
@@ -310,7 +316,9 @@ export function App() {
     // A placeholder for now: the shop isn't built yet.
     { id: 'shop', label: t('menu.shop'), disabled: true, onSelect: () => {} },
     page('rules', t('menu.rules')),
+    page('display-name', t('nameChange.title')),
     page('appearance', t('appearance.title')),
+    page('statement', t('wallet.title')),
     ...(session.user.isAdmin ? [page('admin', t('menu.admin'))] : []),
     ...LANGUAGES.map(
       ({ id, label }, i): MenuItem => ({
@@ -325,14 +333,16 @@ export function App() {
   ];
 
   return (
-    <div className="app">
+    <OpenPlayerProfile.Provider value={setProfileTarget}>
+      {profileTarget && <PlayerProfile key={profileTarget.kind + ':' + profileTarget.id} target={profileTarget} onBack={() => setProfileTarget(null)} />}
+      <div className="app" hidden={profileTarget !== null}>
       <AnnouncementBar />
+      <PlayerUpdateBanner />
       <header>
         <h1>{t('header.title')}</h1>
         <div className="header-actions">
-          <div className="balance" aria-live="polite">
-            {t('header.coins', { amount: balance })} <small>({lang === 'zh-CN' ? '\u7ec3\u4e60' : 'practice'})</small>
-          </div>
+          <PlayerName userId={session.user.userId} name={session.user.displayName} />
+          <WalletBalance practice={balance} token={session.idToken} />
           <HeaderMenu items={menuItems} menuLabel={t('menu.menu')} />
         </div>
       </header>
@@ -351,12 +361,15 @@ export function App() {
         />
       )}
       {view === 'updates' && <UpdateLog />}
+      {view === 'display-name' && <DisplayName />}
       <CardAppearance visible={view === 'appearance'} />
       {view === 'leaderboard' && <Leaderboard />}
+      {view === 'statement' && <WalletStatement token={session.idToken} />}
       {view === 'admin' && session.user.isAdmin && (adminUnlocked ? <AdminPanel /> : <AdminGate onUnlock={() => setAdminUnlocked(true)} onCancel={() => setView('game')} />)}
 
       {/* The game view stays mounted (just hidden) while rules show, so an unfinished hand isn't lost. */}
       <div hidden={showRules}>
+        <DailyBonus />
         <section className="personal-games" aria-label={t('dashboard.title')}>
           <h2>{t('dashboard.title')}</h2>
           {([['dashboard.favourites', favourites], ['dashboard.recent', recent]] as const).map(([label, ids]) => (
@@ -394,12 +407,12 @@ export function App() {
         {GAMES.map(({ id, Component }) => (
           <div key={id} hidden={id !== activeId}>
             {id === 'slots' ? (
-              <Slots ranked={{ userId: session.user.userId, token: session.idToken, active: activeId === id && view === 'game', onUnauthorized: endSession }} />
+              <Slots ranked={{ userId: session.user.userId, token: session.idToken, active: activeId === id && view === 'game' && !profileTarget, onUnauthorized: endSession }} />
             ) : (
               <GameScope gameId={id}>
                 {id === 'blackjack' ? (
                   <BlackjackModes key={session.user.userId} userId={session.user.userId} token={session.idToken}
-                    active={activeId === id && view === 'game'} onUnauthorized={endSession}
+                    active={activeId === id && view === 'game' && !profileTarget} onUnauthorized={endSession}
                     balance={balance} flushBalance={flush} reloadBalance={refresh}>
                     <Component />
                   </BlackjackModes>
@@ -410,5 +423,6 @@ export function App() {
         ))}
       </div>
     </div>
+    </OpenPlayerProfile.Provider>
   );
 }
