@@ -4,6 +4,8 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 ## Current work
 
+- [ ] Issue #129: Once issue #127 releases the translation files, register Liar dice, add both languages, check 320 px and 390 px, and run the full suite before owner review.
+
 - [ ] Issue #109: Check the header balance toggle and bank statement at 320 px and 390 px in English and Chinese in a real browser, then smoke-test against the deployed API (no browser was available).
 
 - [ ] After deployment, check the Landlord tutorial from the signed-in game picker and confirm its What's new entry in both languages (#111).
