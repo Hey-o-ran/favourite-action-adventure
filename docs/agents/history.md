@@ -12,6 +12,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 ## Entries
 
 - 2026-12-03 · Claude Code (Sonnet 5.5) · #79 / PR #102 · Rebased the update banner on main, kept both sides of every conflict, and removed a stale duplicate string.
+- 2026-12-03 · Claude Code (Haiku 5.5) · #114 · Added bilingual What's new entries for seven features merged without one: bank statement, display name, profiles, daily bonus, forgot password, card appearance and private blackjack stakes.
+
 - 2026-12-03 · Claude Code (Sonnet 5.5) · #109 · Wired the header balance toggle and bank statement screen into the app, with strings in both languages.
 - 2026-12-02 · Codex (GPT-6) · #111 · Added a guided Landlord practice hand and bilingual What's new entry.
 
