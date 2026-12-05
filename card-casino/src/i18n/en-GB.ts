@@ -518,6 +518,7 @@ export const enGB = {
   'nav.outside': "This game doesn't match your filters",
   'filter.category': 'Category',
   'fact.Card games': 'Card games',
+  'fact.Arcade games': 'Arcade games',
   'fact.Non-card games': 'Non-card games',
   'filter.origin': 'Country of origin',
   'filter.players': 'Players',
