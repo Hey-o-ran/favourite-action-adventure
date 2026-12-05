@@ -4,6 +4,7 @@ import { useWallet } from './wallet';
 import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
 import { Klondike } from './games/Klondike';
+import { Mahjong } from './games/Mahjong';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
 import { RedDog } from './games/RedDog';
@@ -241,6 +242,21 @@ const GAMES: GameEntry[] = [
     length: 0.2,
     Component: Slots,
   },
+  {
+    id: 'mahjong',
+    name: 'Mahjong Solitaire',
+    blurb: 'Match free tiles and clear the board.',
+    category: 'Non-card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A tile-matching solitaire puzzle inspired by Mahjong tiles.',
+    players: 'Solo',
+    type: 'Solitaire',
+    skill: 'Mostly skill',
+    difficulty: 'Easy',
+    popularity: 16,
+    length: 15,
+    Component: Mahjong,
+  },
 ];
 
 export function App() {
@@ -288,7 +304,8 @@ export function App() {
   const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
-  usePlaytime(activeId, view === 'game' && !profileTarget);
+  // Mahjong has no server stats entry yet; do not send unsupported playtime reports.
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
