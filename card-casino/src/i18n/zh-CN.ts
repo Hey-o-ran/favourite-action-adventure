@@ -515,6 +515,7 @@ export const zhCN: Record<MessageKey, string> = {
   'nav.outside': '这个游戏不符合你的筛选条件',
   'filter.category': '类别',
   'fact.Card games': '纸牌游戏',
+  'fact.Arcade games': '街机游戏',
   'fact.Non-card games': '非纸牌游戏',
   'filter.origin': '起源国家',
   'filter.players': '玩家人数',
