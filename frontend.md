@@ -27,6 +27,7 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 - [ ] Issue #79: Verify the update banner at a real phone-width viewport in English and Chinese, and run the full suite before opening its PR.
 - [ ] `npm test` in `card-casino/` fails on main: 322 of 1,219 tests in 26 files, all with `window.localStorage` undefined in the test environment (for example `src/abuse.test.ts`). Found while checking issue #114; the same tests fail on untouched main. Fix the test setup before merging anything that needs the full suite to pass.
+- [ ] Once battle-bricks-backliners #88 is deployed (it accepts `snake` in the stats list), remove `snake` from `GAMES_WITHOUT_STATS` in `statsRecorder.tsx` and check that Snake's play time shows up in the player's stats (frontend #124). Until then the app sends no play time for Snake, because the server rejects it. Snake scores on the server need an owner decision first: the stats API only knows win, draw and loss.
 - [ ] Check the seven new What's new entries from issue #114 at 320 px and 390 px in English and Chinese, and confirm the wording matches the live app (bank statement, display name, profiles, daily bonus, forgot password, card appearance, private blackjack stakes).
 
 ## Candidate next features

@@ -9,6 +9,7 @@ Format: `- [ ] <task>, found while working on #<issue>`
 - [x] API: change username. An endpoint to change a display name, with a uniqueness check, length and character rules, and a limit on how often it can change (cost or cooldown still to decide). Owner idea, no issue yet; see `FEATURE-CHECKLIST.md`, "Account and profile". Built in battle-bricks-backliners #46 (PR #47, in review); the frontend half is #83.
 - [ ] Decide the final price of a name change: 1000 practice coins is a placeholder (`NAME_CHANGE_COST` in the backend's `src/names.ts`). Owner decision, found while working on battle-bricks-backliners #46.
 - [ ] API: last-seen tracking (at most one write per player every 5 minutes) and a signed-in public profile route for active players, found while grilling the player profile design. Backend issue battle-bricks-backliners #56; frontend half is favourite-action-adventure #95.
+- [ ] Stats: accept `snake` in `STAT_GAMES` so Snake's play time is counted, and check the stats read endpoints cope with a game that has seconds and no results (battle-bricks-backliners #88, frontend favourite-action-adventure #124).
 - [ ] Private blackjack: expose authenticated room routes after backend PR #26, add rate limits and DynamoDB integration tests, and connect authoritative match state (battle-bricks-backliners #28, #31).
 
 Venues, avatars, shop and levels. Found while working on #105 (frontend side). Open a backend issue in `battle-bricks-backliners` for these parts, and add its number here. Owner decisions D1 and D4b in #105 come first.

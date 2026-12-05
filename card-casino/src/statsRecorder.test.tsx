@@ -200,6 +200,13 @@ const setVisibility = (state: 'visible' | 'hidden') => {
 describe('counting play time', () => {
   afterEach(() => setVisibility('visible'));
 
+  it('does not report play time for a game the server keeps no stats for', () => {
+    mountPlaytime('snake');
+    tick(REPORT_EVERY_SECONDS * 4);
+    expect(recorded()).toEqual([]);
+  });
+
+
   it('reports 30 seconds at a time while the player is active', () => {
     mountPlaytime();
     tick(29);

@@ -84,6 +84,12 @@ export function GameScope({ gameId, children }: { gameId: string; children: Reac
   );
 }
 
+/**
+ * Games the server keeps no stats for. It rejects a report for any game it does not know ("Unknown game"), so their play
+ * time is not reported at all. Take a game off this list once the server accepts it (see `STAT_GAMES` in the backend).
+ */
+export const GAMES_WITHOUT_STATS: readonly string[] = ['snake'];
+
 /** Seconds of play are sent in pieces of this size. */
 export const REPORT_EVERY_SECONDS = 30;
 /** Someone who has not touched anything for this long is not counted as playing. */
@@ -104,6 +110,7 @@ export function usePlaytime(gameId: string, enabled: boolean) {
   const pending = useRef({ game: gameId, seconds: 0 });
   const wasEnabled = useRef(enabled);
   wasEnabled.current = enabled;
+  wasEnabled.current = enabled && !GAMES_WITHOUT_STATS.includes(gameId);
 
   const flush = useCallback(() => {
     const { game, seconds } = pending.current;
