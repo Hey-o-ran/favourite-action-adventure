@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-05 · Claude Code (Haiku 5.5) · #116 / PR #117 · Agreed the badge goals with the owner and split the work into frontend #116 and backend battle-bricks-backliners#86, with the task lists updated.
 - 2026-11-25 · Claude Code (Haiku 5.5) · landlord-straight-flush-rule · Added the optional straight flush house rule to the Landlord bombs step (English and Chinese); the rest of the rules pages was already on main via #81. Replaces #90.
 - 2026-11-25 · Claude Code (Haiku 5.5) · player-profile-plan · Agreed the player profile design (last-online, profile page, clickable names), filed #95 and battle-bricks-backliners #56, and added the keep-cheap rule to AGENTS.md and CLAUDE.md.
 
