@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-11-25 · Claude Code (Haiku 5.5) · landlord-straight-flush-rule · Added the optional straight flush house rule to the Landlord bombs step (English and Chinese); the rest of the rules pages was already on main via #81. Replaces #90.
 - 2026-11-25 · Claude Code (Haiku 5.5) · player-profile-plan · Agreed the player profile design (last-online, profile page, clickable names), filed #95 and battle-bricks-backliners #56, and added the keep-cheap rule to AGENTS.md and CLAUDE.md.
 
 - 2026-11-26 · Claude Code (Haiku 5.5) · game-ideas-and-priority · Put game features first in `frontend.md` with five game ideas that use new mechanics, and added an `AGENTS.md` rule that new games must be unlike the existing ones.
