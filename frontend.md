@@ -30,6 +30,13 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 ## Candidate next features
 
+Game features come first for now. Each new game must be popular and well known, and must use a mechanic the site doesn't have yet (see `AGENTS.md`). The owner picks which game is built next.
+
+- [ ] Snake (arcade, real-time): `snake.html` at the repo root is untracked and unclaimed. Port it into `card-casino/` as a React game with no money involved, and check it against the rule above. It would be the first real-time, reaction-based game on the site.
+- [ ] Liar's Dice: dice, bluffing and hidden rolls, with bots for solo play. The site has no dice or bluffing game yet.
+- [ ] Mahjong solitaire: matching tiles in a layout. The site has no tile game yet, so it needs a new tile component.
+- [ ] Cribbage: card pegging on a scoring board. Its pegging and counting are different from rummy and crazy eights.
+- [ ] Battleship: turn-based guessing on hidden grids. It is a candidate for the first PvP game, after the private room design and backend work exist.
 - [ ] More guided first-game tutorials, starting with another game after checking which players find difficult. Follow the existing optional Blackjack guide and support both languages.
 - [ ] Achievements or personal challenges for exploring different games. Agree the goals and rewards before implementation; avoid tying rewards to unverified results.
 - [ ] Practice experience: make the distinction between practice coins and ranked Slots clearer throughout the interface. Confirm the desired flow and wallet behavior before changing it.
