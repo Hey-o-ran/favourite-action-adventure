@@ -465,6 +465,111 @@ export const claimableAtOf = (err: unknown): number | undefined =>
   err instanceof ApiError && err.code === 'TOO_EARLY' && typeof err.details?.claimableAt === 'number' ? err.details.claimableAt : undefined;
 
 
+/*
+ * Landlord rooms: three players, a room code, practice-coin stakes held by the server. The server deals, checks every play
+ * with the standard rules and settles the money. These are the shapes it sends and the calls that go with them.
+ */
+
+/** A card as the server writes it: rank then suit letter ('3S', '10H', 'AD'), or 'SJ' / 'BJ' for the jokers. */
+export type LandlordCardId = string;
+export type LandlordBid = 1 | 2 | 3;
+
+/** How a room ended. 'refunded' returns every held amount, 'played' settles the hand, 'forfeit' gives the quitter's to the other two. */
+export type LandlordSettlement =
+  | { outcome: 'refunded' }
+  | { outcome: 'played'; winner: 'landlord' | 'farmers'; multiplier: number }
+  | { outcome: 'forfeit'; forfeitedBy: string };
+
+export interface LandlordGameView {
+  phase: 'bidding' | 'playing' | 'over';
+  /** The caller's own cards. */
+  hand: LandlordCardId[];
+  /** How many cards each seat holds. */
+  cardCounts: number[];
+  /** The three extra cards. Left out while bidding. */
+  bottom?: LandlordCardId[];
+  /** Every seat's cards. Only once the hand is over. */
+  hands?: LandlordCardId[][];
+  /** The seat whose turn it is. */
+  turn: number;
+  /** What each seat said while bidding: a bid, 'pass', or null for nothing yet. */
+  bids: (LandlordBid | 'pass' | null)[];
+  bid?: LandlordBid;
+  landlord?: number;
+  /** The play to beat: the seat that made it, its cards and the server's name for the combination. */
+  trick?: { by: number; cards: LandlordCardId[]; type: string };
+  bombs: number;
+  multiplier: number;
+  redeals: number;
+  result?: { winner: 'landlord' | 'farmers'; spring: boolean; multiplier: number };
+}
+
+/** A room as one player sees it. Players are account ids; the host is seat 0. */
+export interface LandlordRoomView {
+  code: string;
+  host: string;
+  players: string[];
+  /** The caller's seat, or -1 if they are not in the room. */
+  seat: number;
+  /** Practice coins per point. 0 for a free room. */
+  stake: number;
+  /** What each player has held until the game ends. 0 for a free room. */
+  escrow: number;
+  expiresAt: number;
+  version: number;
+  settlement?: LandlordSettlement;
+  /** While a hand is live: the account id of the player who must act, and when the others may claim the win (milliseconds since 1970). */
+  awaiting?: string;
+  claimableAt?: number;
+  game?: LandlordGameView;
+}
+
+/** What an invite shows before anyone joins. Fails with 404 for a room that cannot be joined (full, started, over, or your own). */
+export interface LandlordPreview {
+  code: string;
+  stake: number;
+  escrow: number;
+  seatsTaken: number;
+  expiresAt: number;
+  /** True if the caller already holds a seat. */
+  joined: boolean;
+}
+
+export type LandlordAction =
+  | { action: 'start' }
+  | { action: 'bid'; bid: LandlordBid }
+  | { action: 'pass' }
+  | { action: 'play'; cards: LandlordCardId[] };
+
+const landlordRoomsPath = '/v1/landlord/rooms';
+const landlordRoomPath = (code: string) => landlordRoomsPath + '/' + encodeURIComponent(code);
+
+/** A free room sends no stake. A staked room holds the host's amount (24 times the stake) straight away. */
+export const createLandlordRoom = async (token: string, stake = 0) =>
+  (await request<LandlordRoomView>('POST', landlordRoomsPath, stake > 0 ? { stake } : {}, token))!;
+
+/** Looks at an invite without joining or paying. Throttled, so call it on demand. */
+export const previewLandlordRoom = async (token: string, code: string) =>
+  (await request<LandlordPreview>('GET', landlordRoomPath(code) + '/preview', undefined, token))!;
+
+export const joinLandlordRoom = async (token: string, code: string) =>
+  (await request<LandlordRoomView>('POST', landlordRoomPath(code) + '/join', undefined, token))!;
+
+export const getLandlordRoom = async (token: string, code: string) =>
+  (await request<LandlordRoomView>('GET', landlordRoomPath(code), undefined, token))!;
+
+/** Fails with VERSION_CONFLICT if the room moved on, ILLEGAL_MOVE for a play the rules refuse, NOT_ENOUGH_COINS if a staked seat is short. */
+export const actInLandlordRoom = async (token: string, code: string, version: number, action: LandlordAction) =>
+  (await request<LandlordRoomView>('POST', landlordRoomPath(code) + '/actions', { version, ...action }, token))!;
+
+/** Before the deal a guest gets their coins back and a host closes the room. After it, leaving forfeits the held amount. */
+export const leaveLandlordRoom = async (token: string, code: string) =>
+  (await request<LandlordRoomView>('POST', landlordRoomPath(code) + '/leave', undefined, token))!;
+
+/** Ends the match in the caller's favour when the player who must act has been idle for two minutes; earlier, it fails with TOO_EARLY. */
+export const claimLandlordForfeit = async (token: string, code: string) =>
+  (await request<LandlordRoomView>('POST', landlordRoomPath(code) + '/claim-forfeit', undefined, token))!;
+
 export type Wallet = 'practice' | 'ranked';
 
 export interface WalletStatementPage {

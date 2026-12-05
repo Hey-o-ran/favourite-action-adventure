@@ -27,6 +27,7 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 - [ ] Issue #79: Verify the update banner at a real phone-width viewport in English and Chinese, and run the full suite before opening its PR.
 - [ ] `npm test` in `card-casino/` fails on main: 322 of 1,219 tests in 26 files, all with `window.localStorage` undefined in the test environment (for example `src/abuse.test.ts`). Found while checking issue #114; the same tests fail on untouched main. Fix the test setup before merging anything that needs the full suite to pass.
+- [ ] Landlord PvP room screen (issue #127, backend #83): part 1, the API client in `api.ts`, is done. Still open: part 2 (pure logic and polling), part 3 (screens), part 4 (text, Rules section, What's new), part 5 (320 px and 390 px checks, full suite, PR). The agreed design is in the issue.
 - [ ] Check the seven new What's new entries from issue #114 at 320 px and 390 px in English and Chinese, and confirm the wording matches the live app (bank statement, display name, profiles, daily bonus, forgot password, card appearance, private blackjack stakes).
 
 ## Candidate next features
