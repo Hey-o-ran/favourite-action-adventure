@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'badges', date: '5 December 2026', title: 'Badges', points: [
+    "Earn badges by playing: try different games, win rounds, play for hours in total, and claim the daily bonus on several days in a row.",
+    "See yours on your own profile by tapping your name at the top of the page. New ones are marked New.",
+  ] },
   { id: 'bank-statement', date: '3 December 2026', title: 'Bank statement', points: [
     'Open Bank statement from the menu to see recent changes to your coins, with the date and balance after each one. Old entries expire after a while.',
     'Switch between your practice coins and ranked coins. Nothing is moved or exchanged.',

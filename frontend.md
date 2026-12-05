@@ -39,7 +39,8 @@ Game features come first for now. Each new game must be popular and well known, 
 - [ ] Cribbage: card pegging on a scoring board. Its pegging and counting are different from rummy and crazy eights.
 - [ ] Battleship: turn-based guessing on hidden grids. It is a candidate for the first PvP game, after the private room design and backend work exist.
 - [ ] More guided first-game tutorials, starting with another game after checking which players find difficult. Follow the existing optional Blackjack guide and support both languages.
-- [ ] Player badges (achievements): goals agreed (trying games, winning milestones, time played, streaks and daily play). Badges unlock shop items once the shop exists. Frontend part in issue #116; needs the backend stats endpoint in battle-bricks-backliners#86. When shipped, add What's new entries in both languages (en-GB UpdateLog and zh-CN.updates.ts).
+- [ ] Issue #116: Check the badges on your own profile at 320 px and 390 px in English and Chinese in a real browser, including the "New" marks and long translated names (no browser was available to the agent that built them).
+- [ ] Badges: unlock wiring. Badges are cosmetic for now; connect each badge to its shop item once the shop screen (F9) and locked items (F10) exist.
 - [ ] Practice experience: make the distinction between practice coins and ranked Slots clearer throughout the interface. Confirm the desired flow and wallet behavior before changing it.
 - [ ] Broader mobile and accessibility pass across individual game tables, including overflow, touch targets, focus order, and reduced motion.
 
