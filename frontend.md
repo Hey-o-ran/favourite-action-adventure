@@ -17,12 +17,14 @@ This is a working list of frontend ideas, not a commitment to implement every it
 - [x] Landlord, favourites, recent games, a Blackjack guide, and server-settled ranked Slots are present on main.
 - [ ] Verify the mobile game finder in a real browser at narrow widths, including long translated labels and keyboard navigation. The current change has not been visually checked in a browser.
 
-- [ ] Issue #79: Show and dismiss the signed-in update banner with bilingual text and tests.
 
 - [x] Issue #83: Checked the display-name confirmation at 360 px in English and Chinese with a 20-character name in a headless Chrome component harness.
 - [ ] Issue #83: Smoke-test the display-name change in the signed-in app against the deployed API, including the confirmation and resulting wallet balance.
 
 - [ ] Verify the deployed update log and Shengji picker in both languages when live access is available.
+- [ ] Issue #79: Build and phone-check the signed-in update banner using the update API client.
+
+- [ ] Issue #79: Verify the update banner at a real phone-width viewport in English and Chinese, and run the full suite before opening its PR.
 - [ ] `npm test` in `card-casino/` fails on main: 322 of 1,219 tests in 26 files, all with `window.localStorage` undefined in the test environment (for example `src/abuse.test.ts`). Found while checking issue #114; the same tests fail on untouched main. Fix the test setup before merging anything that needs the full suite to pass.
 - [ ] Check the seven new What's new entries from issue #114 at 320 px and 390 px in English and Chinese, and confirm the wording matches the live app (bank statement, display name, profiles, daily bonus, forgot password, card appearance, private blackjack stakes).
 
