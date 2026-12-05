@@ -304,7 +304,8 @@ export function App() {
   const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
-  usePlaytime(activeId, view === 'game' && !profileTarget);
+  // Mahjong has no server stats entry yet; do not send unsupported playtime reports.
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
