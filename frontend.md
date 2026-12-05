@@ -33,10 +33,10 @@ This is a working list of frontend ideas, not a commitment to implement every it
 - [ ] More guided first-game tutorials, starting with another game after checking which players find difficult. Follow the existing optional Blackjack guide and support both languages.
 - [ ] Achievements or personal challenges for exploring different games. Agree the goals and rewards before implementation; avoid tying rewards to unverified results.
 - [ ] Practice experience: make the distinction between practice coins and ranked Slots clearer throughout the interface. Confirm the desired flow and wallet behavior before changing it.
-- [ ] PvP: begin with a design for private turn-based rooms with invite codes. Coordinate the server-owned game state, hidden cards, reconnects, and settlement before building a UI. Matchmaking can be considered later.
 - [ ] Broader mobile and accessibility pass across individual game tables, including overflow, touch targets, focus order, and reduced motion.
 
 - [ ] Personal statistics dashboard: build on existing per-game records with trends, favourite games, personal bests and play time. Explain which results are browser-reported and avoid presenting them as verified.
+- [ ] Friends and sharing: explore a friends list and ways to invite or share with friends. Coordinate account, privacy and backend requirements before designing flows.
 - [ ] Locations and travel: post-login venue picker, a map to travel between venues, per-venue themes. Split into parts in issue #105 (see "Venues and travel" below).
 - [ ] Friends and sharing: explore a friends list and ways to invite or share with friends. Coordinate account, privacy and backend requirements before designing flows.
 - [ ] Card cosmetics: card-front and card-back preferences shipped in #103. Still open: unlocks through the shop (issue #105, part F10) and a phone check of the saved styles (see the card-appearance item under "Current work").
@@ -83,13 +83,8 @@ Owner answers: English only for now, no currency per venue, travel is free. Trav
 
 These come from `FEATURE-CHECKLIST.md`. The UI shows state and takes player input. The API side owns money, rules, timers and stored state. These are unchecked ideas, not approved specifications.
 
-- [ ] Home screen after login: a header "Where do you want to go?" with a coloured button for each location.
-- [ ] Location screen: each location shows its own games (for example "Arcazo's Area").
-- [ ] Travel button to move a player to a different location.
 - [ ] Game category browsing: family board games, classic board games, family card games, casino games, standard deck card games, arcade games.
 - [ ] Share with friends: a share action from a game or profile.
-- [ ] Card style cosmetics for card fronts and backs.
-- [ ] Avatars shown on player profiles and at tables.
 
 ## Handoff for Sonnet
 
