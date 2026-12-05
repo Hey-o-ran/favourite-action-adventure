@@ -45,6 +45,9 @@ h1 { margin: 8px 0; font-size: 1.6rem; }
   border-radius: 999px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .banner {
@@ -273,6 +276,7 @@ button.primary {
   font: inherit;
 }
 .login-error { color: var(--loss); margin: 0; font-size: 0.9rem; }
+.login-card .login-link { align-self: flex-end; background: none; border: 0; padding: 4px 0; color: var(--muted); text-decoration: underline; }
 
 /* The admin password page covers the casino, without closing it, so an unfinished game isn't lost. */
 .admin-gate {
@@ -545,6 +549,10 @@ button.primary {
 
 .save-status { color: var(--gold); font-size: 0.85rem; margin: 0 0 8px; }
 
+.daily-bonus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0; padding: 10px 14px; border: 1px solid #ffffff22; border-radius: 12px; background: #0004; }
+.daily-bonus h2 { margin: 0; font-size: 1rem; color: var(--gold); }
+.daily-bonus p { margin: 0; }
+
 button.all-in { background: linear-gradient(135deg, #f43f5e, #a855f7); border-color: transparent; font-weight: 700; }
 button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-weight: inherit; }
 
@@ -597,6 +605,21 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 
 /* Leaderboard */
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.profile-name {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-align: start;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.player-profile h1 { overflow-wrap: anywhere; }
+.player-profile dt { color: var(--muted); }
+.player-profile dd { margin: 0 0 1rem; }
+.header-actions .profile-name { min-width: 0; }
+
 .leaderboard h2 { margin: 0 0 4px; color: var(--gold); }
 .leaderboard-table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 12px 0; }
 .leaderboard-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.85rem; padding: 6px 10px; }
@@ -665,6 +688,8 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
   .personal-games { padding: 0.75rem; }
 }
 
+.display-name-card { box-sizing: border-box; margin: 16px auto; overflow-wrap: anywhere; }
+.display-name-card input { box-sizing: border-box; width: 100%; min-width: 0; }
 
 .private-blackjack-modes { margin-block: 0.75rem; }
 .private-blackjack label { display: grid; gap: 0.4rem; max-width: 24rem; }
@@ -679,3 +704,14 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .private-blackjack-warning p { margin: 0 0 0.5rem; }
 .private-blackjack-claim p { margin: 0.4rem 0 0; max-width: 24rem; color: var(--muted); font-size: 0.85rem; }
 .private-blackjack-settlement { font-weight: 600; }
+
+/* Player-selected card appearance */
+:root[data-card-face="ivory"] .card:not(.back) { background: #fff2d2; }
+:root[data-card-back="red"] .card.back { background: repeating-linear-gradient(45deg, #7f1d1d 0 6px, #b91c1c 6px 12px); }
+:root[data-card-back="green"] .card.back { background: repeating-linear-gradient(45deg, #14532d 0 6px, #15803d 6px 12px); }
+.card-appearance-controls { display: flex; flex-wrap: wrap; gap: 16px; }
+.card-appearance-controls label { display: flex; flex-direction: column; gap: 6px; }
+.card-appearance-controls select { font: inherit; padding: 8px; max-width: 100%; }
+.card-appearance-preview { margin-top: 16px; }
+.player-update { overflow-wrap: anywhere; }
+.player-update .abuse-message { min-width: 0; }

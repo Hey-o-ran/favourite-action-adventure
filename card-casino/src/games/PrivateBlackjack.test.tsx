@@ -25,6 +25,7 @@ afterEach(() => {
   cleanup();
   sessionStorage.clear();
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 /** Opens the private blackjack lobby. `wallet` counts how often the balance was saved and loaded again. */
@@ -164,6 +165,20 @@ test('leaving mid-match warns that it forfeits the pot, and only leaves once con
   expect(await screen.findByRole('button', { name: 'Create room' })).toBeVisible();
 });
 
+test('leaving a room the server no longer has goes back to the lobby instead of keeping the player in it', async () => {
+  vi.spyOn(api, 'getPrivateBlackjackRoom').mockResolvedValue(activeRoom);
+  vi.spyOn(api, 'joinPrivateBlackjackRoom').mockResolvedValue(activeRoom);
+  const leave = vi.spyOn(api, 'leavePrivateBlackjackRoom').mockRejectedValue(new api.ApiError(404, 'UNKNOWN', 'Not Found'));
+  open('guest');
+  fireEvent.change(screen.getByLabelText('Invite code'), { target: { value: code } });
+  fireEvent.click(screen.getByRole('button', { name: 'Join room' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Leave room' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Leave and forfeit' }));
+  await waitFor(() => expect(leave).toHaveBeenCalledWith('test-token', code));
+  expect(await screen.findByRole('button', { name: 'Create room' })).toBeVisible();
+  expect(sessionStorage.getItem('private-blackjack:guest')).toBeNull();
+});
+
 test('shows the claim button only while the other player holds the move', async () => {
   vi.spyOn(api, 'getPrivateBlackjackRoom').mockResolvedValue(activeRoom);
   vi.spyOn(api, 'joinPrivateBlackjackRoom').mockResolvedValue(activeRoom);
@@ -186,6 +201,8 @@ test('shows the claim button only while the other player holds the move', async 
 });
 
 test('a claim that comes too early counts down to when it will work', async () => {
+  // Freeze Date so a slow render cannot push the countdown from 1:30 to 1:29.
+  vi.useFakeTimers({ toFake: ['Date'] });
   vi.spyOn(api, 'getPrivateBlackjackRoom').mockResolvedValue(activeRoom);
   vi.spyOn(api, 'joinPrivateBlackjackRoom').mockResolvedValue(activeRoom);
   const claim = vi.spyOn(api, 'claimPrivateBlackjackForfeit')
@@ -200,6 +217,8 @@ test('a claim that comes too early counts down to when it will work', async () =
 });
 
 test('counts down to the deadline the room response carries, without a failed claim', async () => {
+  // Freeze Date so a slow render cannot push the countdown from 1:30 to 1:29.
+  vi.useFakeTimers({ toFake: ['Date'] });
   const waiting = { ...activeRoom, awaiting: 'host', claimableAt: Date.now() + 90_000 };
   vi.spyOn(api, 'getPrivateBlackjackRoom').mockResolvedValue(waiting);
   vi.spyOn(api, 'joinPrivateBlackjackRoom').mockResolvedValue(waiting);
