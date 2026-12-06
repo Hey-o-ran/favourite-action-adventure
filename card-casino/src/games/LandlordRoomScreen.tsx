@@ -21,11 +21,13 @@ import {
   SEATS,
   bidChoices,
   canStart,
+  canStartWithBots,
   cardsFromServer,
   checkPlay,
   claimState,
   clearSavedRoom,
   escrowOf,
+  isBotSeat,
   isMyTurn,
   isRoomCode,
   leaveCase,
@@ -393,7 +395,7 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
           </ul>
           <p role="status">
             {room.players.length < SEATS
-              ? t('landlordRoom.waiting', { n: room.players.length })
+              ? t(me === 0 ? 'landlordRoom.waiting' : 'landlordRoom.waitingGuest', { n: room.players.length })
               : me === 0
                 ? t('landlordRoom.readyToStart')
                 : t('landlordRoom.waitHost')}
@@ -405,6 +407,16 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
               </button>
             </div>
           )}
+          {canStartWithBots(room) && (
+            <>
+              <div className="actions">
+                <button type="button" className="primary" disabled={busy} onClick={() => act({ action: 'start', fillWithBots: true })}>
+                  {t('landlordRoom.startBots')}
+                </button>
+              </div>
+              {room.stake > 0 && <p className="hint">{t('landlordRoom.botsNote')}</p>}
+            </>
+          )}
         </div>
       )}
 
@@ -415,7 +427,8 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
               <div key={seat} className="landlord-room-opponent" aria-current={stage !== 'over' && game.turn === seat ? 'true' : undefined}>
                 <strong>{seatText(seat)}</strong>
                 {seat === 0 && <span className="landlord-room-tag"> · {t('landlordRoom.host')}</span>}
-                {game.landlord === seat && stage !== 'bidding' && <span className="landlord-room-tag"> · {t('landlordRoom.landlord')}</span>}
+                {isBotSeat(room, seat) && <span className="landlord-room-tag"> · {t('landlordRoom.bot')}</span>}
+                {game.landlord === seat && stage !== 'bidding' &&<span className="landlord-room-tag"> · {t('landlordRoom.landlord')}</span>}
                 <div>{t('landlordRoom.cardCount', { n: game.cardCounts[seat] ?? 0 })}</div>
               </div>
             ))}
