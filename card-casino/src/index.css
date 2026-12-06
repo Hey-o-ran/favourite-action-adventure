@@ -715,3 +715,26 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .card-appearance-preview { margin-top: 16px; }
 .player-update { overflow-wrap: anywhere; }
 .player-update .abuse-message { min-width: 0; }
+
+/* Landlord rooms */
+.landlord-room { display: grid; gap: 12px; max-width: 100%; }
+.landlord-room-modes { justify-content: center; }
+.landlord-room-panel { display: grid; gap: 8px; padding: 14px 16px; background: #0004; border: 1px solid #ffffff22; border-radius: 12px; min-width: 0; }
+.landlord-room-panel h3 { margin: 0; }
+.landlord-room-panel .actions, .landlord-room .actions { flex-wrap: wrap; }
+.landlord-room-code-input { display: grid; gap: 4px; }
+.landlord-room-code-input input { font: inherit; padding: 8px; max-width: 100%; min-width: 0; }
+.landlord-room-code { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1rem; letter-spacing: 0.04em; overflow-wrap: anywhere; word-break: break-all; padding: 8px 10px; background: #0006; border-radius: 8px; }
+.landlord-room-message { margin: 0; color: var(--loss); overflow-wrap: anywhere; }
+.landlord-room-preview { margin: 0; overflow-wrap: anywhere; }
+.landlord-room-seats { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.landlord-room-tag { color: var(--muted); }
+.landlord-room-opponents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.landlord-room-opponent { padding: 8px 10px; background: #0004; border: 1px solid #ffffff22; border-radius: 10px; overflow-wrap: anywhere; }
+.landlord-room-opponent[aria-current='true'] { border-color: var(--gold); }
+.landlord-room-warning { padding: 12px 14px; border: 1px solid var(--loss); border-radius: 12px; background: #0004; }
+.landlord-room-warning p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.landlord-room-claim .hint { margin-top: 0; overflow-wrap: anywhere; }
+.landlord-room-hands { display: grid; gap: 8px; }
+.landlord-room-modes button[aria-pressed='true'], .landlord-room .actions button[aria-pressed='true'] { background: var(--gold); color: #1a1a1a; border-color: transparent; font-weight: 700; }
+.landlord-room .hint, .landlord-room .result { overflow-wrap: anywhere; }

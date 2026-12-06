@@ -11,6 +11,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-06 · Claude Code (Sonnet 5.5) · #127 parts 3 to 5 / landlord-pvp-screen · Added the Landlord "Play with friends" room screens (lobby, waiting room, table, leave, claim win, result) in English and Chinese, with a Rules section and What's new entry.
+
 - 2026-12-05 · Claude Code (Sonnet 5.5) · #127 part 2 / landlord-pvp-logic · Added the pure Landlord room helpers (server-faithful play check, seats, leave and claim states, saved room code) and the visibility-aware polling hook, with tests.
 
 - 2026-12-05 · Claude Code (Sonnet 5.5) · #127 part 1 / landlord-pvp-api · Added the Landlord room API client and types with tests, and filed backend #91 for player display names.
