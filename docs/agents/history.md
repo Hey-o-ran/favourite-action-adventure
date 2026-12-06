@@ -11,6 +11,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-05 · Claude Code (Sonnet 5.5) · #127 part 2 / landlord-pvp-logic · Added the pure Landlord room helpers (server-faithful play check, seats, leave and claim states, saved room code) and the visibility-aware polling hook, with tests.
+
 - 2026-12-05 · Claude Code (Sonnet 5.5) · #127 part 1 / landlord-pvp-api · Added the Landlord room API client and types with tests, and filed backend #91 for player display names.
 
 - 2026-12-05 · Claude Code (Haiku 5.5) · #116 / PR #117 · Agreed the badge goals with the owner and split the work into frontend #116 and backend battle-bricks-backliners#86, with the task lists updated.
