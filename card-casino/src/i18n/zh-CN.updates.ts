@@ -3,6 +3,11 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'snake': { date: '2026年12月5日', title: '贪吃蛇', points: [
+    '来玩贪吃蛇吧：吃水果变长，尽量别撞到。游戏免费，不使用金币。',
+    '可以选择速度、棋盘大小、水果数量，以及墙壁是否是实心的。每一种组合都有自己的最高分。',
+    '按键可以改成你喜欢的，在手机上也可以直接在棋盘上滑动。',
+  ] },
   'badges': { date: '2026年12月5日', title: '徽章', points: [
     '通过游戏赢得徽章：尝试不同的游戏、赢得对局、累计游玩时间，或连续几天领取每日奖金。',
     '点击页面顶部你自己的名字，即可在个人资料中查看你的徽章。新获得的徽章会标记为“新”。',

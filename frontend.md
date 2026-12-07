@@ -26,7 +26,7 @@ This is a working list of frontend ideas, not a commitment to implement every it
 - [ ] Issue #79: Build and phone-check the signed-in update banner using the update API client.
 
 - [ ] Issue #79: Verify the update banner at a real phone-width viewport in English and Chinese, and run the full suite before opening its PR.
-- [ ] `npm test` in `card-casino/` fails on main: 322 of 1,219 tests in 26 files, all with `window.localStorage` undefined in the test environment (for example `src/abuse.test.ts`). Found while checking issue #114; the same tests fail on untouched main. Fix the test setup before merging anything that needs the full suite to pass.
+- [ ] `npm test` in `card-casino/` fails on main: 322 of 1,219 tests in 26 files, all with `window.localStorage` undefined in the test environment (for example `src/abuse.test.ts`). Found while checking issue #114; the same tests fail on untouched main. Fix the test setup before merging anything that needs the full suite to pass. Local workaround on Node 26 (found in #118): Node's own web storage shadows jsdom's, so run `NODE_OPTIONS=--no-experimental-webstorage npx vitest run --pool=forks --poolOptions.forks.minForks=1 --poolOptions.forks.maxForks=3`; with that the full suite passed (79 files, 1,273 tests). The proper fix is probably a `localStorage` setup in the test config, which is a shared file.
 - [ ] Solo Landlord's rules differ from the server's on two edge cases, found while building the room screen (#127 part 2). The server accepts the two jokers as two wings (an airplane with singles, or four with two singles) and a four of a kind as two pairs in an airplane with pairs; the solo rules refuse both. The room screen uses a reader ported from the server (`roomReadings` in `landlordRoom.ts`), checked against the backend on 1.5 million random card sets with no differences. The owner decides whether solo should adopt the server's rules, which would also change the bots (`landlordRules.ts`, `landlordBots.ts`).
 - [ ] Landlord PvP room screen (issue #127, backend #83): part 1 (the API client in `api.ts`, PR #128) and part 2 (pure logic in `landlordRoom.ts` and the polling hook `useRoomPolling.ts`) are done. Still open: part 3 (screens), part 4 (text, Rules section, What's new), part 5 (320 px and 390 px checks, full suite, PR). The agreed design is in the issue.
 - [ ] Check the seven new What's new entries from issue #114 at 320 px and 390 px in English and Chinese, and confirm the wording matches the live app (bank statement, display name, profiles, daily bonus, forgot password, card appearance, private blackjack stakes).
@@ -35,7 +35,11 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 Game features come first for now. Each new game must be popular and well known, and must use a mechanic the site doesn't have yet (see `AGENTS.md`). The owner picks which game is built next.
 
-- [ ] Snake (arcade, real-time): `snake.html` at the repo root is untracked and unclaimed. Port it into `card-casino/` as a React game with no money involved, and check it against the rule above. It would be the first real-time, reaction-based game on the site.
+- [x] Snake (arcade, real-time): ported into `card-casino/` as a free game with no money involved (issue #118). `snake.html` at the repo root is still untracked; the owner can delete it now that the port exists.
+- [ ] Snake (#118): check swipe, the on-screen arrows (they only show on touch devices) and the keybind buttons on a real phone. A headless Chrome harness at 320 px and 390 px in English and Chinese showed no overflow, but headless Chrome has no touch pointer, so the arrows were not visible.
+- [ ] Snake follow-ups, each needs the owner's OK first: extra Google-style modes (Portal, Poison, Cheese and so on), sound with a mute toggle, hooking Snake into the stats recorder (check it can handle a game with no wins, losses or coins first), and an "Arcade" category in the game filters (it sits under "Non-card games" for now).
+- [ ] Snake (#118): the shared settings panel says "Changes apply from the next match." For Snake that reads oddly ("game" would fit); make that note generic or let a schema override it.
+- [ ] Snake (#118): its popularity rank is 3, placed between Landlord and Klondike, and the ranks of games at 3 or lower moved down by one. This is an estimate, so the owner may want to review it.
 - [ ] Liar's Dice: dice, bluffing and hidden rolls, with bots for solo play. The site has no dice or bluffing game yet.
 - [ ] Mahjong solitaire: matching tiles in a layout. The site has no tile game yet, so it needs a new tile component.
 - [ ] Cribbage: card pegging on a scoring board. Its pegging and counting are different from rummy and crazy eights.
@@ -59,7 +63,7 @@ Game features come first for now. Each new game must be popular and well known, 
   - [ ] Sic Bo (casino dice). Fits the casino group, simpler rules than Craps.
   - [ ] Connect Four (board game). Simple rules and a good first PvP candidate.
   - [ ] Battleship (board game). Simple rules and a good PvP candidate.
-  - [ ] Snake (arcade). An untracked `snake.html` sits in the repo root; it would need a proper port into the app, not a copy.
+  - [x] Snake (arcade). Shipped in #118.
 - [ ] Competitive events or tournaments: only consider these after server-authoritative game results and wallet settlement are available for the relevant games. Clearly distinguish ranked standings from practice statistics.
 - [ ] Issue #83: Finish the display-name screen, confirmation, translations, and narrow-width checks using the API and wallet foundation. Change username: a name field on the profile or settings screen, messages for invalid and taken names in English and Chinese, and a confirmation step. Build after the backend endpoint in `docs/tasks/backend.md` exists. Idea source: `FEATURE-CHECKLIST.md`, "Account and profile".
 
