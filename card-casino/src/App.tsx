@@ -4,6 +4,7 @@ import { useWallet } from './wallet';
 import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
 import { Klondike } from './games/Klondike';
+import { LiarsDiceGame } from './games/LiarsDiceGame';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
 import { RedDog } from './games/RedDog';
@@ -241,6 +242,21 @@ const GAMES: GameEntry[] = [
     length: 0.2,
     Component: Slots,
   },
+  {
+    id: 'liars-dice',
+    name: "Liar's Dice",
+    blurb: 'Bid on hidden dice and challenge the bots.',
+    category: 'Non-card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A bluffing game played with hidden dice in many places around the world.',
+    players: '3+ players',
+    type: 'Dice and bluffing',
+    skill: 'Mix of both',
+    difficulty: 'Medium',
+    popularity: 16,
+    length: 10,
+    Component: LiarsDiceGame,
+  },
 ];
 
 export function App() {
@@ -288,7 +304,8 @@ export function App() {
   const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
-  usePlaytime(activeId, view === 'game' && !profileTarget);
+  // Liar's Dice has no server stats entry yet.
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'liars-dice');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
