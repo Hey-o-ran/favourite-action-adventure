@@ -536,7 +536,8 @@ export interface LandlordPreview {
 }
 
 export type LandlordAction =
-  | { action: 'start' }
+  /** `fillWithBots`: the host starts with one or two humans and server bots take the empty seats. They stake nothing. */
+  | { action: 'start'; fillWithBots?: boolean }
   | { action: 'bid'; bid: LandlordBid }
   | { action: 'pass' }
   | { action: 'play'; cards: LandlordCardId[] };

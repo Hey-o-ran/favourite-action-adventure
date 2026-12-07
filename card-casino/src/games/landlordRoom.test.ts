@@ -6,6 +6,9 @@ import {
   LANDLORD_STAKES,
   bidChoices,
   canStart,
+  canStartWithBots,
+  isBotId,
+  isBotSeat,
   cardsFromServer,
   checkPlay,
   claimState,
@@ -173,6 +176,27 @@ describe('the state of a room', () => {
     expect(leaveCase(room({ settlement: { outcome: 'refunded' } }))).toBe('over');
   });
 });
+
+describe('bots', () => {
+  it('knows a bot by its id', () => {
+    expect(isBotId('bot:1')).toBe(true);
+    expect(isBotId('u0')).toBe(false);
+    const r = room({ players: ['u0', 'bot:1', 'bot:2'] });
+    expect(isBotSeat(r, 0)).toBe(false);
+    expect(isBotSeat(r, 1)).toBe(true);
+    expect(isBotSeat(r, 5)).toBe(false);
+  });
+
+  it('lets only the host start with bots, before the deal, with seats still empty', () => {
+    expect(canStartWithBots(room())).toBe(true);
+    expect(canStartWithBots(room({ players: ['u0', 'u1'] }))).toBe(true);
+    expect(canStartWithBots(room(full))).toBe(false);
+    expect(canStartWithBots(room({ players: ['u9', 'u0'], seat: 1 }))).toBe(false);
+    expect(canStartWithBots(room({ game: game() }))).toBe(false);
+    expect(canStartWithBots(room({ settlement: { outcome: 'refunded' } }))).toBe(false);
+  });
+});
+
 
 describe('claiming a win', () => {
   const live = (over: Partial<LandlordRoomView> = {}) => room({ ...full, game: game(), ...over });

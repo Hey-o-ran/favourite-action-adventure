@@ -160,7 +160,7 @@ describe('the lobby', () => {
 describe('the waiting room', () => {
   it('shows the code, the seats and that three players are needed', async () => {
     open(room());
-    expect(await screen.findByText('You need 3 players. 1 of 3 are in.')).toBeInTheDocument();
+    expect(await screen.findByText('1 of 3 players are in. Wait for more, or start now and let bots take the empty seats.')).toBeInTheDocument();
     expect(screen.getByLabelText('Room code', { selector: 'p' })).toHaveTextContent(CODE);
     const seats = screen.getByRole('list', { name: 'Players' });
     expect(within(seats).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['You · Host', 'Empty seat', 'Empty seat']);
@@ -173,6 +173,39 @@ describe('the waiting room', () => {
     vi.mocked(api.actInLandlordRoom).mockResolvedValue(room({ ...three, version: 5, game: game({ phase: 'bidding' }) }));
     fireEvent.click(await screen.findByRole('button', { name: 'Start game' }));
     await waitFor(() => expect(api.actInLandlordRoom).toHaveBeenCalledWith('tok', CODE, 4, { action: 'start' }));
+  });
+
+  it('lets the host start with bots when seats are empty, and says the bots stake nothing', async () => {
+    open(room({ players: ['u0', 'u1'], version: 3 }));
+    vi.mocked(api.actInLandlordRoom).mockResolvedValue(room({ players: ['u0', 'u1', 'bot:1'], version: 4, game: game({ phase: 'bidding' }) }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Start with bots' }));
+    expect(screen.getByText('Bots stake no coins: the house covers their side.')).toBeInTheDocument();
+    await waitFor(() => expect(api.actInLandlordRoom).toHaveBeenCalledWith('tok', CODE, 3, { action: 'start', fillWithBots: true }));
+    expect(screen.queryByRole('button', { name: 'Start game' })).not.toBeInTheDocument();
+  });
+
+  it('lets the host start with bots from an empty room, with no bot note in a free room', async () => {
+    open(room({ stake: 0, escrow: 0 }));
+    expect(await screen.findByRole('button', { name: 'Start with bots' })).toBeInTheDocument();
+    expect(screen.queryByText('Bots stake no coins: the house covers their side.')).not.toBeInTheDocument();
+  });
+
+  it('offers only Start game when three people are in', async () => {
+    open(room(three));
+    expect(await screen.findByRole('button', { name: 'Start game' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Start with bots' })).not.toBeInTheDocument();
+  });
+
+  it('does not offer a guest to start with bots, and tells them the host can', async () => {
+    open(room({ players: ['u9', 'u0'], host: 'u9', seat: 1 }));
+    expect(await screen.findByText('2 of 3 players are in. The host can start now with bots in the empty seats.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Start/ })).not.toBeInTheDocument();
+  });
+
+  it('tags a bot at the table', async () => {
+    open(room({ players: ['u0', 'bot:1', 'bot:2'], awaiting: 'u0', game: game({ turn: 0, hand: ['3S'], landlord: 0, bottom: [] }) }));
+    await screen.findByRole('group', { name: 'Your hand' });
+    expect(screen.getAllByText(/· Bot/)).toHaveLength(2);
   });
 
   it('makes a guest wait for the host', async () => {
@@ -313,7 +346,7 @@ describe('leaving', () => {
   it.each([
     ['a guest before the deal', room({ players: ['u9', 'u0'], host: 'u9', seat: 1 }), 'Leave this room? You will get your coins back.'],
     ['the host before the deal', room(), 'Leave this room? This closes it for everyone, and everyone gets their coins back.'],
-    ['a player in a staked game', room({ ...three, game: game() }), 'Leave now? You will lose 1,200 coins to the other two players.'],
+    ['a player in a staked game', room({ ...three, game: game() }), 'Leave now? You will lose the 1,200 coins held for you.'],
     ['a player in a free game', room({ ...three, stake: 0, escrow: 0, game: game() }), 'Leave now? The game ends.'],
   ])('asks first, saying what happens: %s', async (_name, latest, warning) => {
     open(latest);

@@ -92,11 +92,13 @@ describe('Landlord rooms', () => {
     await actInLandlordRoom('tok', 'c', 4, { action: 'start' });
     await actInLandlordRoom('tok', 'c', 5, { action: 'bid', bid: 2 });
     await actInLandlordRoom('tok', 'c', 6, { action: 'play', cards: ['3S', '3H'] });
+    await actInLandlordRoom('tok', 'c', 7, { action: 'start', fillWithBots: true });
     const bodies = fetchMock.mock.calls.map((call) => JSON.parse(call[1].body as string));
     expect(bodies).toEqual([
       { version: 4, action: 'start' },
       { version: 5, action: 'bid', bid: 2 },
       { version: 6, action: 'play', cards: ['3S', '3H'] },
+      { version: 7, action: 'start', fillWithBots: true },
     ]);
     expect(fetchMock.mock.calls[0][0]).toMatch(/\/rooms\/c\/actions$/);
   });
