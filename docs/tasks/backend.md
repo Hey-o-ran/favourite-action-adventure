@@ -14,7 +14,7 @@ Format: `- [ ] <task>, found while working on #<issue>`
 Venues, avatars, shop and levels. Found while working on #105 (frontend side). Open a backend issue in `battle-bricks-backliners` for these parts, and add its number here. Owner decisions D1 and D4b in #105 come first.
 
 - [ ] B1 Current venue: store each player's venue. Travel is free and the client waits for the destination to load, so no server-timed arrival is needed. Travel during an active game follows the warn rule in #105, F7 (owner decision: warn, not block). Found while working on #105.
-- [ ] Player badges: read endpoint for the signed-in player's own stats and daily bonus streak, so the frontend can work out badges (battle-bricks-backliners#86, frontend #116).
+- [x] Player badges: read endpoint for the signed-in player's own stats and daily bonus streak, so the frontend can work out badges (battle-bricks-backliners#86, frontend #116).
 - [ ] B2 Avatars: catalogue of simple circle icons, some free and others locked by level (currency parked), the player's owned icons, and set-avatar on the profile. Found while working on #105.
 - [ ] B3 Shop: catalogue of card styles and table themes, purchases and server-side ownership. Purchases must be idempotent. Currency is parked (#105), so prices wait. Found while working on #105.
 - [ ] B4 XP and levels: XP per game played, a win gives 2.5 times the XP of a loss, exponential level thresholds (per game, confirmed), stored on the server, with unlocked venues, games and cosmetics in the API response. Per-game levels are confirmed; placeholder XP numbers are fine. Found while working on #105.

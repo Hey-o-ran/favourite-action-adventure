@@ -19,6 +19,10 @@ export const UPDATES: Update[] = [
     'Choose the speed, board size, how much fruit there is and whether the walls are solid. Each mix has its own best score.',
     'Change the keys to whatever you like, or swipe on the board on a phone.',
   ] },
+  { id: 'badges', date: '5 December 2026', title: 'Badges', points: [
+    "Earn badges by playing: try different games, win rounds, play for hours in total, and claim the daily bonus on several days in a row.",
+    "See yours on your own profile by tapping your name at the top of the page. New ones are marked New.",
+  ] },
   { id: 'bank-statement', date: '3 December 2026', title: 'Bank statement', points: [
     'Open Bank statement from the menu to see recent changes to your coins, with the date and balance after each one. Old entries expire after a while.',
     'Switch between your practice coins and ranked coins. Nothing is moved or exchanged.',

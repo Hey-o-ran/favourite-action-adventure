@@ -618,6 +618,19 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .player-profile h1 { overflow-wrap: anywhere; }
 .player-profile dt { color: var(--muted); }
 .player-profile dd { margin: 0 0 1rem; }
+
+/* Achievement badges on your own profile. */
+.badges { margin-top: 1.5rem; }
+.badge-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.badge { border: 1px solid var(--muted); border-radius: 0.5rem; padding: 0.75rem; background: rgba(0, 0, 0, 0.15); }
+.badge.earned { border-color: var(--gold); }
+.badge h3 { margin: 0 0 0.25rem; font-size: 1rem; overflow-wrap: anywhere; }
+.badge p { margin: 0.25rem 0; overflow-wrap: anywhere; }
+.badge progress { width: 100%; accent-color: var(--gold); }
+.badge-progress, .badge-unlock { color: var(--muted); font-size: 0.9rem; }
+.badge-earned, .badge-new { display: inline-block; margin-right: 0.5rem; padding: 0 0.4rem; border-radius: 0.3rem; font-size: 0.85rem; }
+.badge-earned { background: var(--gold); color: #1f1600; }
+.badge-new { background: var(--gain); color: #052e16; }
 .header-actions .profile-name { min-width: 0; }
 
 .leaderboard h2 { margin: 0 0 4px; color: var(--gold); }
