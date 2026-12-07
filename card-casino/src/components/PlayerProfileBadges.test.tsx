@@ -1,0 +1,48 @@
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getMyStats, getPlayerProfile } from '../api';
+import { SessionContext, type Session } from '../session';
+import { PlayerProfile } from './PlayerProfile';
+
+vi.mock('../api', async (original) => ({
+  ...await original<typeof import('../api')>(),
+  getPlayerProfile: vi.fn(),
+  getMyStats: vi.fn(),
+}));
+
+const session: Session = {
+  idToken: 'token',
+  expiresAt: 0,
+  user: { userId: 'me', email: 'me@example.com', displayName: 'Me', isAdmin: false },
+};
+
+afterEach(() => {
+  cleanup();
+  vi.resetAllMocks();
+});
+
+const renderProfile = (id: string) => render(
+  <SessionContext.Provider value={{ session, logout: vi.fn() }}>
+    <PlayerProfile target={{ id, kind: 'account' }} onBack={vi.fn()} />
+  </SessionContext.Provider>,
+);
+
+describe('badges on a profile', () => {
+  it('shows the badges on your own profile', async () => {
+    vi.mocked(getPlayerProfile).mockResolvedValue({ displayName: 'Me', createdAt: '2025-01-01T12:00:00Z', lastSeenAt: null });
+    vi.mocked(getMyStats).mockResolvedValue({ wins: 0, draws: 0, losses: 0, seconds: 0, games: [], streaks: { current: 0, longest: 0 } });
+    renderProfile('me');
+    expect(await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 })).toBeVisible();
+    expect(getMyStats).toHaveBeenCalledWith('token');
+  });
+
+  it('does not show your badges on someone else\'s profile', async () => {
+    vi.mocked(getPlayerProfile).mockResolvedValue({ displayName: 'Ada', createdAt: '2025-01-01T12:00:00Z', lastSeenAt: null });
+    renderProfile('ada');
+    expect(await screen.findByRole('heading', { name: 'Ada' }, { timeout: 5000 })).toBeVisible();
+    expect(screen.queryByRole('heading', { name: 'Badges' })).toBeNull();
+    expect(getMyStats).not.toHaveBeenCalled();
+  });
+});

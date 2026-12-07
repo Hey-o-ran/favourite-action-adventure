@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'badges': { date: '2026年12月5日', title: '徽章', points: [
+    '通过游戏赢得徽章：尝试不同的游戏、赢得对局、累计游玩时间，或连续几天领取每日奖金。',
+    '点击页面顶部你自己的名字，即可在个人资料中查看你的徽章。新获得的徽章会标记为“新”。',
+  ] },
   'bank-statement': { date: '2026年12月3日', title: '银行账单', points: [
     '从菜单打开“银行账单”，查看金币的最近变动，每一笔都有日期和变动后的余额。旧记录过一段时间会消失。',
     '在练习币和排位币之间切换。两者之间不会转移或兑换。',
