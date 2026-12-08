@@ -11,6 +11,13 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-06 · Claude Code (Sonnet 5.5) · #134 / landlord-pvp-bots · Let the Landlord room host start with bots in the empty seats (backend #92), with a Bot tag, new wording and a Rules update, in English and Chinese.
+
+- 2026-12-06 · Claude Code (Sonnet 5.5) · #127 parts 3 to 5 / landlord-pvp-screen · Added the Landlord "Play with friends" room screens (lobby, waiting room, table, leave, claim win, result) in English and Chinese, with a Rules section and What's new entry.
+
+- 2026-12-05 · Claude Code (Sonnet 5.5) · #127 part 2 / landlord-pvp-logic · Added the pure Landlord room helpers (server-faithful play check, seats, leave and claim states, saved room code) and the visibility-aware polling hook, with tests.
+
+- 2026-12-05 · Claude Code (Sonnet 5.5) · #127 part 1 / landlord-pvp-api · Added the Landlord room API client and types with tests, and filed backend #91 for player display names.
 - 2026-12-05 · Claude Code (Sonnet 5.5) · #122 / arcade-category · Added an Arcade games filter category and moved Snake into it.
 - 2026-12-05 · Claude Code (Sonnet 5.5) · #118 / snake · Added Snake, a free solo arcade game with Google-style settings, rebindable keys and swipe, in English and Chinese.
 - 2026-12-05 · Claude Code (Haiku 5.5) · #116 · Built the player badges on your own profile from the new own-stats endpoint, with English and Chinese text and a What's new entry.
