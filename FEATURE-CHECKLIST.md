@@ -1,6 +1,5 @@
 ﻿# Feature checklist
 
-- [ ] Add turn-based player-versus-player games. Start by evaluating private rooms with invite codes; consider matchmaking, server-validated moves, hidden cards, reconnection, and match settlement.
 
 ## Product ideas (from planning notes)
 
@@ -16,7 +15,6 @@ How this list is split between agents:
 ### API: currency, friends and PvP
 - [ ] Integrate the Gigglebucks currency: Blibbucks $1, Bintar $10, Gigglebucks $100. Bank name: "Bintarland Bank - Bibergly Betting Business".
 - [ ] Friends and friends lists. (UI: the friends screen and share action are in `frontend.md`.)
-- [ ] PvP game mode (see the PvP item above).
 
 Design rules for everything in this section: money stays in-game (Gigglebucks, Blibbucks, Bintar). Do not add real-money deposits or withdrawals. Each item below is an idea to check with the owner before building. Balance numbers (interest rates, bail, fines) are placeholders.
 
@@ -61,8 +59,6 @@ Design rules for everything in this section: money stays in-game (Gigglebucks, B
 - [ ] Gifts: send small gifts to friends (ties into Friends above).
 
 ### Account and profile
-- [ ] Change username: a player can change their display name. Names must be unique and follow length and character rules. (UI: the name field and messages are in `frontend.md`.)
-- [ ] Username changes: limit how often a name can change, and decide whether a change costs in-game currency. Balance numbers are placeholders.
 
 #### Open questions for the owner
 - [ ] Should a jailed player be blocked from ranked or PvP games, or only from crimes and jobs?

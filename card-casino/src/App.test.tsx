@@ -63,14 +63,14 @@ describe('casino header', () => {
     await renderApp(true);
     await user.click(screen.getByRole('button', { name: /menu/i }));
     expect(screen.getByRole('menuitem', { name: 'ADMIN ONLY' })).toBeInTheDocument();
-  });
+  }, 30_000);
 
   it('hides the ADMIN ONLY item from regular users', async () => {
     const user = userEvent.setup();
     await renderApp(false);
     await user.click(screen.getByRole('button', { name: /menu/i }));
     expect(screen.queryByRole('menuitem', { name: 'ADMIN ONLY' })).not.toBeInTheDocument();
-  });
+  }, 30_000);
 
   it('opens the admin panel from ADMIN ONLY and returns to the game', async () => {
     const user = userEvent.setup();

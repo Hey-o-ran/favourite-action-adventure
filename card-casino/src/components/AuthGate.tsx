@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNo
 import { ApiError, banOf, login, type BanDetails } from '../api';
 import { clearSession, loadSession, saveSession, SessionContext, type Session } from '../session';
 import { RegisterForm } from './RegisterForm';
+import { PasswordReset } from './PasswordReset';
 import { useI18n, type Translate } from '../i18n';
 import { BanNotice } from './BanNotice';
 
@@ -25,7 +26,7 @@ function loginMessage(err: unknown, t: Translate): string {
 export function AuthGate({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   const [session, setSession] = useState<Session | null>(() => loadSession());
-  const [view, setView] = useState<'login' | 'register'>('login');
+  const [view, setView] = useState<'login' | 'register' | 'reset'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string>();
@@ -48,11 +49,31 @@ export function AuthGate({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [session, logout]);
 
-  const value = useMemo(() => (session ? { session, logout } : null), [session, logout]);
+  const updateDisplayName = useCallback((displayName: string) => {
+    setSession((current) => {
+      if (!current) return current;
+      const next = { ...current, user: { ...current.user, displayName } };
+      saveSession(next);
+      return next;
+    });
+  }, []);
+
+  const value = useMemo(() => (session ? { session, logout, updateDisplayName } : null), [session, logout, updateDisplayName]);
 
   if (value) return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
   if (ban) return <BanNotice ban={ban} onBack={() => setBan(null)} />;
   if (view === 'register') return <RegisterForm onBack={() => setView('login')} />;
+  if (view === 'reset') {
+    return (
+      <PasswordReset
+        initialEmail={email}
+        onBack={(used) => {
+          if (used) setEmail(used);
+          setView('login');
+        }}
+      />
+    );
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -112,6 +133,18 @@ export function AuthGate({ children }: { children: ReactNode }) {
         )}
         <button className="primary" type="submit" disabled={busy}>
           {busy ? t('login.busy') : t('login.submit')}
+        </button>
+        <button
+          type="button"
+          className="login-link"
+          onClick={() => {
+            setError(undefined);
+            setPassword('');
+            setView('reset');
+          }}
+          disabled={busy}
+        >
+          {t('login.forgot')}
         </button>
         <button type="button" onClick={() => setView('register')} disabled={busy}>
           {t('login.register')}
