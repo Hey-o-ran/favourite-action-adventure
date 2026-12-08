@@ -203,6 +203,18 @@ export function roomStage(room: LandlordRoomView): RoomStage {
 export const canStart = (room: LandlordRoomView) =>
   room.seat === 0 && room.players.length === SEATS && !room.game && !room.settlement;
 
+const BOT_PREFIX = 'bot:';
+/** Seats the server fills with bots have ids that start with this. */
+export const isBotId = (id: string) => id.startsWith(BOT_PREFIX);
+export const isBotSeat = (room: LandlordRoomView, seat: number) => {
+  const id = room.players[seat];
+  return id !== undefined && isBotId(id);
+};
+
+/** The host can start before three people have joined, and let bots take the empty seats. */
+export const canStartWithBots = (room: LandlordRoomView) =>
+  room.seat === 0 && room.players.length < SEATS && !room.game && !room.settlement;
+
 export const isMyTurn = (room: LandlordRoomView) => !!room.game && room.game.phase !== 'over' && room.game.turn === room.seat;
 
 /**

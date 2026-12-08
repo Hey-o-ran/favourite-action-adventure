@@ -390,6 +390,8 @@ export function Rules({ games, gameId, onSelect, filters, onFiltersChange, sort,
         <RulesTable prefix="rules.landlord.plays" count={9} />
         <h3>{t('rules.landlord.score.title')}</h3>
         <RulesTable prefix="rules.landlord.score" count={6} />
+        <h3>{t('rules.landlord.room.title')}</h3>
+        <Items prefix="rules.landlord.room" count={5} />
         <h3>{t('rules.tips')}</h3>
         <Items prefix="rules.landlord.tip" count={5} />
       </Section>
