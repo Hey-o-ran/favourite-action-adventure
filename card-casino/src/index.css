@@ -618,6 +618,19 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .player-profile h1 { overflow-wrap: anywhere; }
 .player-profile dt { color: var(--muted); }
 .player-profile dd { margin: 0 0 1rem; }
+
+/* Achievement badges on your own profile. */
+.badges { margin-top: 1.5rem; }
+.badge-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.badge { border: 1px solid var(--muted); border-radius: 0.5rem; padding: 0.75rem; background: rgba(0, 0, 0, 0.15); }
+.badge.earned { border-color: var(--gold); }
+.badge h3 { margin: 0 0 0.25rem; font-size: 1rem; overflow-wrap: anywhere; }
+.badge p { margin: 0.25rem 0; overflow-wrap: anywhere; }
+.badge progress { width: 100%; accent-color: var(--gold); }
+.badge-progress, .badge-unlock { color: var(--muted); font-size: 0.9rem; }
+.badge-earned, .badge-new { display: inline-block; margin-right: 0.5rem; padding: 0 0.4rem; border-radius: 0.3rem; font-size: 0.85rem; }
+.badge-earned { background: var(--gold); color: #1f1600; }
+.badge-new { background: var(--gain); color: #052e16; }
 .header-actions .profile-name { min-width: 0; }
 
 .leaderboard h2 { margin: 0 0 4px; color: var(--gold); }
@@ -738,3 +751,29 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .landlord-room-hands { display: grid; gap: 8px; }
 .landlord-room-modes button[aria-pressed='true'], .landlord-room .actions button[aria-pressed='true'] { background: var(--gold); color: #1a1a1a; border-color: transparent; font-weight: 700; }
 .landlord-room .hint, .landlord-room .result { overflow-wrap: anywhere; }
+/* Snake */
+.snake { display: grid; gap: 10px; justify-items: center; max-width: 100%; }
+.snake-hud { display: flex; gap: 24px; font-size: 1.1rem; font-weight: 700; flex-wrap: wrap; justify-content: center; }
+.snake-board { width: min(100%, 560px); border: 3px solid var(--gold); border-radius: 10px; overflow: hidden; touch-action: none; user-select: none; }
+.snake-board.wrap { border-style: dashed; }
+.snake-board svg { display: block; width: 100%; height: auto; }
+.snake-tile-a { fill: #0a3d29; }
+.snake-tile-b { fill: #0d4a32; }
+.snake-body { fill: #22c55e; }
+.snake-head { fill: var(--gain); }
+.snake-fruit { fill: var(--loss); }
+.snake-status { margin: 0; text-align: center; min-height: 1.4em; overflow-wrap: anywhere; }
+.snake-actions { justify-content: center; }
+.snake-dpad { display: none; grid-template-columns: repeat(3, 56px); grid-template-areas: ". up ." "left down right"; gap: 8px; }
+.snake-dpad button { width: 56px; height: 56px; padding: 0; font-size: 1.3rem; }
+.snake-dpad-up { grid-area: up; }
+.snake-dpad-left { grid-area: left; }
+.snake-dpad-down { grid-area: down; }
+.snake-dpad-right { grid-area: right; }
+@media (pointer: coarse) { .snake-dpad { display: grid; } }
+.snake .settings { width: min(100%, 560px); }
+.snake-keys h3 { margin: 0 0 6px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.snake-keys ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.snake-keys li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.snake-keys li button { min-width: 7em; max-width: 100%; overflow-wrap: anywhere; }
+.snake .hint { margin: 0; text-align: center; overflow-wrap: anywhere; }

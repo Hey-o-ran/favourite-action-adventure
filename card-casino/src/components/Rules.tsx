@@ -145,6 +145,22 @@ function PokerDiagram() {
   );
 }
 
+function SnakeDiagram() {
+  const { t } = useI18n();
+  return (
+    <svg viewBox="0 0 420 110" role="img" aria-label={t('diagram.snake.label')}>
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={40 + i * 28} y={26} width={26} height={26} rx={6} fill={i === 3 ? '#4ade80' : '#22c55e'} />
+      ))}
+      <line x1="160" y1="39" x2="196" y2="39" stroke="#f5c542" strokeWidth="2" />
+      <polygon points="196,33 208,39 196,45" fill="#f5c542" />
+      <circle cx="238" cy="39" r="11" fill="#fb7185" />
+      <Note x={96} y={80}>{t('diagram.snake.you')}</Note>
+      <Note x={290} y={80}>{t('diagram.snake.fruit')}</Note>
+    </svg>
+  );
+}
+
 function HigherLowerDiagram() {
   const { t } = useI18n();
   return (
@@ -395,6 +411,15 @@ export function Rules({ games, gameId, onSelect, filters, onFiltersChange, sort,
         <Items prefix="rules.klondike.how" count={5} />
         <h3>{t('rules.tips')}</h3>
         <Items prefix="rules.klondike.tip" count={3} />
+      </Section>
+    ),
+
+    snake: (
+      <Section title={title('snake')} diagram={<SnakeDiagram />}>
+        <h3>{t('rules.how')}</h3>
+        <Items prefix="rules.snake.how" count={5} />
+        <h3>{t('rules.tips')}</h3>
+        <Items prefix="rules.snake.tip" count={3} />
       </Section>
     ),
 

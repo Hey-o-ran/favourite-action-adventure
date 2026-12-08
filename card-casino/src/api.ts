@@ -251,6 +251,12 @@ export interface StatsReport {
 export const recordStats = async (token: string, report: StatsReport) =>
   (await request<{ resultRecorded: boolean; secondsCredited: number }>('POST', '/v1/me/stats', report, token))!;
 
+/** The signed-in player's own practice stats, plus their daily bonus streaks (for the badges). */
+export interface MyStats extends PlayerStats {
+  streaks: { current: number; longest: number };
+}
+export const getMyStats = async (token: string) => (await request<MyStats>('GET', '/v1/me/stats', undefined, token))!;
+
 /** One line of the leaderboard: a player's rank, name and coins. Never an email or account id. */
 export interface LeaderboardEntry {
   profileId?: string;
