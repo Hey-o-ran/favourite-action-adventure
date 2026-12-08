@@ -48,6 +48,7 @@ export const rulesEn = {
   'rules.snake.how.3': 'With **solid walls**, hitting a wall ends the game. With **wrap around**, you come out on the other side.',
   'rules.snake.how.4': 'Running into yourself ends the game. Fill the whole board to win.',
   'rules.snake.how.5': 'Every mix of settings has its own best score, so changing a setting starts a fresh record.',
+  'rules.snake.how.6': 'Pick a **mode** in the settings. **Portal** has two portals: go into one and come out of the other. **Poison** adds purple apples that cut the snake by 2 cells and score nothing. **Cheese** brings a yellow wedge after every 4 fruit; it is worth 3 points and makes you 3 cells longer, but it disappears after a short while.',
   'rules.snake.tip.1': 'Learn the game on the Small board, then try the Big one.',
   'rules.snake.tip.2': 'You can line up two turns before the snake moves, so plan your turns early.',
   'rules.snake.tip.3': 'Keep your tail out of the corners, and leave yourself room to turn.',

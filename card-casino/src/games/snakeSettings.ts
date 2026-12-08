@@ -10,6 +10,18 @@ export const SNAKE_SETTINGS: SettingsSchema = {
       settings: [
         {
           kind: 'choice',
+          id: 'mode',
+          label: 'settings.snake.mode',
+          default: DEFAULT_CONFIG.mode,
+          options: [
+            { value: 'classic', label: 'settings.snake.mode.classic', help: 'settings.snake.mode.classic.help' },
+            { value: 'portal', label: 'settings.snake.mode.portal', help: 'settings.snake.mode.portal.help' },
+            { value: 'poison', label: 'settings.snake.mode.poison', help: 'settings.snake.mode.poison.help' },
+            { value: 'cheese', label: 'settings.snake.mode.cheese', help: 'settings.snake.mode.cheese.help' },
+          ],
+        },
+        {
+          kind: 'choice',
           id: 'speed',
           label: 'settings.snake.speed',
           default: DEFAULT_CONFIG.speed,
@@ -63,6 +75,7 @@ export function snakeConfigOf(values: SettingValues): SnakeConfig {
     board: values.board,
     fruit: Number(values.fruit),
     walls: values.walls,
+    mode: values.mode,
   });
 }
 

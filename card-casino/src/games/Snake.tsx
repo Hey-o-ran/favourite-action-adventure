@@ -196,6 +196,24 @@ export function Snake() {
             </pattern>
           </defs>
           <rect width={state.cols} height={state.rows} fill="url(#snake-grid)" />
+          {state.portals?.map((p, i) => (
+            <g key={`p${i}`} className={`snake-portal snake-portal-${i}`}>
+              <circle cx={p.x + 0.5} cy={p.y + 0.5} r={0.42} />
+              <circle cx={p.x + 0.5} cy={p.y + 0.5} r={0.2} />
+            </g>
+          ))}
+          {state.poison.map((p) => (
+            <g key={`x${p.x},${p.y}`} className="snake-poison">
+              <circle cx={p.x + 0.5} cy={p.y + 0.5} r={0.38} />
+              <path d={`M${p.x + 0.33} ${p.y + 0.33}L${p.x + 0.67} ${p.y + 0.67}M${p.x + 0.67} ${p.y + 0.33}L${p.x + 0.33} ${p.y + 0.67}`} />
+            </g>
+          ))}
+          {state.cheese && (
+            <path
+              className={`snake-cheese${state.cheese.moves <= 10 ? ' fading' : ''}`}
+              d={`M${state.cheese.cell.x + 0.08} ${state.cheese.cell.y + 0.8}L${state.cheese.cell.x + 0.92} ${state.cheese.cell.y + 0.8}L${state.cheese.cell.x + 0.92} ${state.cheese.cell.y + 0.3}Z`}
+            />
+          )}
           {state.fruits.map((f) => (
             <circle key={`f${f.x},${f.y}`} className="snake-fruit" cx={f.x + 0.5} cy={f.y + 0.5} r={0.38} />
           ))}

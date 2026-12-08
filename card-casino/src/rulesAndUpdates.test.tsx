@@ -110,7 +110,7 @@ describe("What's new in Chinese", () => {
   });
 
   it('puts the newest first, in both languages', () => {
-    expect(UPDATES[0].id).toBe('landlord-friends');
+    expect(UPDATES[0].id).toBe('snake-modes');
   });
 });
 
