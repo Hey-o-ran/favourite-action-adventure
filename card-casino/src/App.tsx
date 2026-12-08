@@ -3,6 +3,7 @@ import { CardAppearance } from './components/CardAppearance';
 import { useWallet } from './wallet';
 import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
+import { LandlordModes } from './games/LandlordRoomScreen';
 import { Klondike } from './games/Klondike';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
@@ -246,7 +247,7 @@ const GAMES: GameEntry[] = [
     id: 'snake',
     name: 'Snake',
     blurb: 'Eat fruit to grow longer without crashing. Free to play, with your own speed, board size and keys.',
-    category: 'Non-card games',
+    category: 'Arcade games',
     origin: UNCLEAR_ORIGIN,
     originNote: 'The idea goes back to Blockade, an arcade game from 1976. Nokia phones made Snake a worldwide hit in the late 1990s.',
     players: 'Solo',
@@ -432,6 +433,12 @@ export function App() {
                     balance={balance} flushBalance={flush} reloadBalance={refresh}>
                     <Component />
                   </BlackjackModes>
+                ) : id === 'landlord' ? (
+                  <LandlordModes key={session.user.userId} userId={session.user.userId} token={session.idToken}
+                    active={activeId === id && view === 'game' && !profileTarget} onUnauthorized={endSession}
+                    balance={balance} flushBalance={flush} reloadBalance={refresh}>
+                    <Component />
+                  </LandlordModes>
                 ) : <Component />}
               </GameScope>
             )}

@@ -3,6 +3,11 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'landlord-friends': { date: '2026年12月6日', title: '和朋友一起玩地主', points: [
+    '打开地主，选择“和朋友一起玩”开一个房间。把房间码发给朋友，两位朋友就能加入。',
+    '房间可以免费，也可以有赌注。金币会在游戏结束前被冻结，结束后再结算。',
+    '需要三位玩家，或者房主可以让机器人补上空位后开始。机器人不下注。',
+  ] },
   'snake': { date: '2026年12月5日', title: '贪吃蛇', points: [
     '来玩贪吃蛇吧：吃水果变长，尽量别撞到。游戏免费，不使用金币。',
     '可以选择速度、棋盘大小、水果数量，以及墙壁是否是实心的。每一种组合都有自己的最高分。',
