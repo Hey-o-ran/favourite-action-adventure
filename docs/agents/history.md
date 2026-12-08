@@ -11,6 +11,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-08 | Codex GPT-6 | #137 / cribbage-integration | Connected bilingual Cribbage to the game catalogue.
+
 - 2026-12-08 | Codex GPT-6 | #137 / cribbage-translations | Added English and Chinese Cribbage translation keys.
 
 - 2026-12-06 · Claude Code (Sonnet 5.5) · #134 / landlord-pvp-bots · Let the Landlord room host start with bots in the empty seats (backend #92), with a Bot tag, new wording and a Rules update, in English and Chinese.
