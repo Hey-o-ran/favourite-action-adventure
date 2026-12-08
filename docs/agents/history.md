@@ -11,6 +11,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-08 | Codex GPT-6 | #137 / cribbage-translations | Added English and Chinese Cribbage translation keys.
+
 - 2026-12-06 · Claude Code (Sonnet 5.5) · #134 / landlord-pvp-bots · Let the Landlord room host start with bots in the empty seats (backend #92), with a Bot tag, new wording and a Rules update, in English and Chinese.
 
 - 2026-12-06 · Claude Code (Sonnet 5.5) · #127 parts 3 to 5 / landlord-pvp-screen · Added the Landlord "Play with friends" room screens (lobby, waiting room, table, leave, claim win, result) in English and Chinese, with a Rules section and What's new entry.
