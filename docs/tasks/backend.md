@@ -10,7 +10,7 @@ Format: `- [ ] <task>, found while working on #<issue>`
 - [ ] Decide the final price of a name change: 1000 practice coins is a placeholder (`NAME_CHANGE_COST` in the backend's `src/names.ts`). Owner decision, found while working on battle-bricks-backliners #46.
 - [ ] API: last-seen tracking (at most one write per player every 5 minutes) and a signed-in public profile route for active players, found while grilling the player profile design. Backend issue battle-bricks-backliners #56; frontend half is favourite-action-adventure #95.
 - [ ] Landlord room view: include the players' display names (`playerNames`, same order as `players`) so the table can name the two opponents without extra requests (battle-bricks-backliners #91, frontend favourite-action-adventure #127).
-- [ ] Landlord PvP: server bots for empty seats (battle-bricks-backliners #84) and match history (#85). Until the bots exist a room needs three real players; the lobby says so (frontend favourite-action-adventure #127).
+- [ ] Landlord PvP: match history (battle-bricks-backliners #85). Server bots for empty seats (#84) are done; the owner confirmed on 2026-12-08 that the house covers the bots' stakes.
 - [ ] Private blackjack: expose authenticated room routes after backend PR #26, add rate limits and DynamoDB integration tests, and connect authoritative match state (battle-bricks-backliners #28, #31).
 
 Venues, avatars, shop and levels. Found while working on #105 (frontend side). Open a backend issue in `battle-bricks-backliners` for these parts, and add its number here. Owner decisions D1 and D4b in #105 come first.
