@@ -1292,6 +1292,8 @@ export const enGB = {
   'shengji.msg.kittyNone': 'Nobody declared, so the kitty names the trump: no trump suit.',
 
   // Cribbage
+  "game.cribbage.blurb": "Play cards and count combinations against a bot. First to 121 wins.",
+  "game.cribbage.note": "A card game developed in England in the seventeenth century.",
   "game.cribbage.name": "Cribbage",
   "cribbage.instructions": "Score points by playing and counting cards. First to 121 wins.",
   "cribbage.you": "You",

@@ -6,6 +6,7 @@ import { BlackjackModes } from './games/PrivateBlackjack';
 import { LandlordModes } from './games/LandlordRoomScreen';
 import { Klondike } from './games/Klondike';
 import { Mahjong } from './games/Mahjong';
+import { CribbageGameScreen } from './games/CribbageGameScreen';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
 import { RedDog } from './games/RedDog';
@@ -245,6 +246,21 @@ const GAMES: GameEntry[] = [
     Component: Slots,
   },
   {
+    id: 'cribbage',
+    name: 'Cribbage',
+    blurb: 'Play cards and count combinations against a bot. First to 121 wins.',
+    category: 'Card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A card game developed in England in the seventeenth century.',
+    players: '2 players',
+    type: 'Make sets and runs',
+    skill: 'Mix of both',
+    difficulty: 'Medium',
+    popularity: 17,
+    length: 20,
+    Component: CribbageGameScreen,
+  },
+  {
     id: 'mahjong',
     name: 'Mahjong Solitaire',
     blurb: 'Match free tiles and clear the board.',
@@ -321,8 +337,8 @@ export function App() {
   const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
-  // Mahjong has no server stats entry yet; do not send unsupported playtime reports.
-  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong');
+  // Mahjong and Cribbage do not yet have server stats entries.
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong' && activeId !== 'cribbage');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);

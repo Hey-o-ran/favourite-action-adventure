@@ -1280,6 +1280,8 @@ export const zhCN: Record<MessageKey, string> = {
   'shengji.msg.kittyNone': '没有人亮主，所以由底牌决定：无主。',
 
   // Cribbage
+  "game.cribbage.blurb": "与电脑对战，出牌并计算牌组得分。先得 121 分者获胜。",
+  "game.cribbage.note": "一种诞生于 17 世纪英格兰的纸牌游戏。",
   "game.cribbage.name": "克里比奇",
   "cribbage.instructions": "通过出牌和计牌得分，先达到 121 分者获胜。",
   "cribbage.you": "你",
