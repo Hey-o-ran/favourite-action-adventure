@@ -39,7 +39,8 @@ Game features come first for now. Each new game must be popular and well known, 
 
 - [x] Snake (arcade, real-time): ported into `card-casino/` as a free game with no money involved (issue #118). `snake.html` at the repo root is still untracked; the owner can delete it now that the port exists.
 - [ ] Snake (#118): check swipe, the on-screen arrows (they only show on touch devices) and the keybind buttons on a real phone. A headless Chrome harness at 320 px and 390 px in English and Chinese showed no overflow, but headless Chrome has no touch pointer, so the arrows were not visible.
-- [ ] Snake follow-ups, each needs the owner's OK first: extra Google-style modes (Portal, Poison, Cheese and so on), sound with a mute toggle, hooking Snake into the stats recorder (check it can handle a game with no wins, losses or coins first), and an "Arcade" category in the game filters (it sits under "Non-card games" for now).
+- [x] Snake follow-up: an "Arcade games" category in the game filters, with Snake moved into it (issue #122, stacked on PR #120). Roulette and Slots stay in "Non-card games".
+- [ ] Snake follow-ups still open: extra Google-style modes (Portal, Poison, Cheese and so on; the owner picks which), sound with a mute toggle (needs a decision on where the sounds come from), and hooking Snake into the stats recorder (check it can handle a game with no wins, losses or coins first).
 - [ ] Snake (#118): the shared settings panel says "Changes apply from the next match." For Snake that reads oddly ("game" would fit); make that note generic or let a schema override it.
 - [ ] Snake (#118): its popularity rank is 3, placed between Landlord and Klondike, and the ranks of games at 3 or lower moved down by one. This is an estimate, so the owner may want to review it.
 - [ ] Liar's Dice: dice, bluffing and hidden rolls, with bots for solo play. The site has no dice or bluffing game yet.

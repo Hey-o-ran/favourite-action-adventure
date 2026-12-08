@@ -247,7 +247,7 @@ const GAMES: GameEntry[] = [
     id: 'snake',
     name: 'Snake',
     blurb: 'Eat fruit to grow longer without crashing. Free to play, with your own speed, board size and keys.',
-    category: 'Non-card games',
+    category: 'Arcade games',
     origin: UNCLEAR_ORIGIN,
     originNote: 'The idea goes back to Blockade, an arcade game from 1976. Nokia phones made Snake a worldwide hit in the late 1990s.',
     players: 'Solo',
