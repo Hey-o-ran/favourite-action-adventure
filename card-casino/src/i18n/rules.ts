@@ -42,6 +42,19 @@ export const rulesEn = {
   'diagram.klondike.foundations': 'Foundations: A → K by suit',
   'diagram.klondike.tableau': 'Tableau: stack alternating colours, descending (red 8 on black 9)',
 
+  // ---- Snake
+  'rules.snake.how.1': 'Steer the snake with the arrow keys or **W, A, S, D**, or swipe on the board. You can change the keys with **Change keys**.',
+  'rules.snake.how.2': 'Eat fruit to score **1 point** and grow one cell longer. Snake is free to play, so there are no coins.',
+  'rules.snake.how.3': 'With **solid walls**, hitting a wall ends the game. With **wrap around**, you come out on the other side.',
+  'rules.snake.how.4': 'Running into yourself ends the game. Fill the whole board to win.',
+  'rules.snake.how.5': 'Every mix of settings has its own best score, so changing a setting starts a fresh record.',
+  'rules.snake.tip.1': 'Learn the game on the Small board, then try the Big one.',
+  'rules.snake.tip.2': 'You can line up two turns before the snake moves, so plan your turns early.',
+  'rules.snake.tip.3': 'Keep your tail out of the corners, and leave yourself room to turn.',
+  'diagram.snake.label': 'A snake moving right toward a piece of fruit',
+  'diagram.snake.you': 'The snake',
+  'diagram.snake.fruit': 'Fruit: +1 point, and you grow',
+
   // ---- Jacks or Better
   'rules.video-poker.how.1': 'Place a bet to get five cards. Choose which to **hold**, then draw to replace the rest.',
   'rules.video-poker.how.2': 'Any pair of Jacks or higher, or better, pays. Payouts are multiples of your bet:',
