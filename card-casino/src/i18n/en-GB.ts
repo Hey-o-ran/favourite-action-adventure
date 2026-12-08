@@ -6,6 +6,17 @@ import { rulesEn } from './rules';
  * `{name}` marks a value that is filled in when the text is shown.
  */
 export const enGB = {
+  'game.mahjong.name': 'Mahjong Solitaire',
+  'game.mahjong.blurb': 'Match free tiles and clear the board.',
+  'game.mahjong.note': 'A tile-matching solitaire puzzle inspired by Mahjong tiles.',
+  'mahjong.instructions': 'Match two identical free tiles. A tile is free when no tile is above it and at least one side is open. This is free practice: no coins are used.',
+  'mahjong.remaining': '{count} tiles remaining.',
+  'mahjong.won': 'You cleared the board!',
+  'mahjong.stuck': 'No matching free tiles. Shuffle or start a new game.',
+  'mahjong.new': 'New game',
+  'mahjong.shuffle': 'Shuffle remaining tiles',
+  'mahjong.scroll': 'Scroll sideways to see the whole board.',
+  'mahjong.tile': 'Tile {face}, row {row}, column {col}, layer {layer}',
   "nameChange.title": "Change display name",
   "nameChange.loading": "Loading name settings…",
   "nameChange.label": "New display name",
