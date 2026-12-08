@@ -1,0 +1,9 @@
+﻿.mahjong-scroll { overflow-x: auto; max-width: 100%; padding: .4rem; }
+.mahjong-board { display: grid; grid-template-columns: repeat(12, 44px); grid-template-rows: repeat(8, 54px); gap: 3px; width: max-content; }
+.mahjong-tile { display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 44px; min-height: 54px; padding: 0; background: #fff8e8; color: #17382d; border: 2px solid #897c64; border-radius: 4px; font-size: 28px; line-height: 1; cursor: pointer; }
+.mahjong-tile small { font-size: 10px; line-height: 1; }
+.mahjong-tile:disabled { opacity: .55; cursor: not-allowed; }
+.mahjong-tile[aria-pressed="true"] { outline: 3px solid #ffc839; outline-offset: -3px; }
+.mahjong-tile.layer-1 { box-shadow: 2px 2px #a99a7c; }
+.mahjong-tile.layer-2 { box-shadow: 3px 3px #786b54; }
+.mahjong-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
