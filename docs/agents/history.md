@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-05 · Claude Code (Sonnet 5.5) · #122 / arcade-category · Added an Arcade games filter category and moved Snake into it.
 - 2026-12-05 · Claude Code (Sonnet 5.5) · #118 / snake · Added Snake, a free solo arcade game with Google-style settings, rebindable keys and swipe, in English and Chinese.
 - 2026-12-05 · Claude Code (Haiku 5.5) · #116 · Built the player badges on your own profile from the new own-stats endpoint, with English and Chinese text and a What's new entry.
 - 2026-12-05 · Claude Code (Haiku 5.5) · #116 / PR #117 · Agreed the badge goals with the owner and split the work into frontend #116 and backend battle-bricks-backliners#86, with the task lists updated.

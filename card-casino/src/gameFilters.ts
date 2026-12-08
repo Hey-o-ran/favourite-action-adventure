@@ -2,8 +2,8 @@ import { factText, translate, type Translate } from './i18n';
 
 /** How many people are at the table. "Vs the house" means you play against a dealer or bank, not other players. */
 export const PLAYER_OPTIONS = ['Solo', 'Vs the house', '2 players', '3+ players'] as const;
-/** Whether the game is played with playing cards. */
-export const CATEGORY_OPTIONS = ['Card games', 'Non-card games'] as const;
+/** What kind of game it is: played with playing cards, a real-time arcade game, or another game without cards. */
+export const CATEGORY_OPTIONS = ['Card games', 'Arcade games', 'Non-card games'] as const;
 export const SKILL_OPTIONS = ['Mostly luck', 'Mix of both', 'Mostly skill'] as const;
 /** How hard the rules are to learn, easiest first. An estimate, like popularity. */
 export const DIFFICULTY_OPTIONS = ['Easy', 'Medium', 'Hard'] as const;
