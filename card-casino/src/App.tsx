@@ -3,6 +3,7 @@ import { CardAppearance } from './components/CardAppearance';
 import { useWallet } from './wallet';
 import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
+import { LandlordModes } from './games/LandlordRoomScreen';
 import { Klondike } from './games/Klondike';
 import { Mahjong } from './games/Mahjong';
 import { VideoPoker } from './games/VideoPoker';
@@ -16,6 +17,7 @@ import { Landlord } from './games/Landlord';
 import { Shengji } from './games/Shengji';
 import { Roulette } from './games/Roulette';
 import { Slots } from './games/Slots';
+import { Snake } from './games/Snake';
 import { GameNav } from './components/GameNav';
 import { Rules } from './components/Rules';
 import { UpdateLog } from './components/UpdateLog';
@@ -58,7 +60,7 @@ const GAMES: GameEntry[] = [
     type: 'Beat the dealer',
     skill: 'Mix of both',
     difficulty: 'Easy',
-    popularity: 6,
+    popularity: 7,
     length: 1,
     Component: Blackjack,
   },
@@ -73,7 +75,7 @@ const GAMES: GameEntry[] = [
     type: 'Bet on a winner',
     skill: 'Mostly luck',
     difficulty: 'Easy',
-    popularity: 7,
+    popularity: 8,
     length: 0.5,
     Component: Baccarat,
   },
@@ -88,7 +90,7 @@ const GAMES: GameEntry[] = [
     type: 'Guess the card',
     skill: 'Mostly luck',
     difficulty: 'Easy',
-    popularity: 12,
+    popularity: 13,
     length: 1,
     Component: RedDog,
   },
@@ -103,7 +105,7 @@ const GAMES: GameEntry[] = [
     type: 'Poker',
     skill: 'Mix of both',
     difficulty: 'Medium',
-    popularity: 8,
+    popularity: 9,
     length: 0.5,
     Component: VideoPoker,
   },
@@ -118,7 +120,7 @@ const GAMES: GameEntry[] = [
     type: 'Solitaire',
     skill: 'Mostly skill',
     difficulty: 'Easy',
-    popularity: 3,
+    popularity: 4,
     length: 10,
     Component: Klondike,
   },
@@ -133,7 +135,7 @@ const GAMES: GameEntry[] = [
     type: 'Guess the card',
     skill: 'Mostly luck',
     difficulty: 'Easy',
-    popularity: 11,
+    popularity: 12,
     length: 1,
     Component: HigherLower,
   },
@@ -148,7 +150,7 @@ const GAMES: GameEntry[] = [
     type: 'Empty your hand',
     skill: 'Mix of both',
     difficulty: 'Easy',
-    popularity: 10,
+    popularity: 11,
     length: 5,
     Component: CrazyEights,
   },
@@ -163,7 +165,7 @@ const GAMES: GameEntry[] = [
     type: 'Poker',
     skill: 'Mostly skill',
     difficulty: 'Hard',
-    popularity: 4,
+    popularity: 5,
     length: 5,
     Component: Holdem,
   },
@@ -178,7 +180,7 @@ const GAMES: GameEntry[] = [
     type: 'Make sets and runs',
     skill: 'Mostly skill',
     difficulty: 'Medium',
-    popularity: 9,
+    popularity: 10,
     length: 15,
     Component: Gin,
   },
@@ -208,7 +210,7 @@ const GAMES: GameEntry[] = [
     type: 'Win tricks',
     skill: 'Mostly skill',
     difficulty: 'Hard',
-    popularity: 13,
+    popularity: 14,
     length: 20,
     Component: Shengji,
   },
@@ -223,7 +225,7 @@ const GAMES: GameEntry[] = [
     type: 'Spin the wheel',
     skill: 'Mostly luck',
     difficulty: 'Easy',
-    popularity: 5,
+    popularity: 6,
     length: 0.5,
     Component: Roulette,
   },
@@ -256,6 +258,21 @@ const GAMES: GameEntry[] = [
     popularity: 16,
     length: 15,
     Component: Mahjong,
+  },
+  {
+    id: 'snake',
+    name: 'Snake',
+    blurb: 'Eat fruit to grow longer without crashing. Free to play, with your own speed, board size and keys.',
+    category: 'Arcade games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'The idea goes back to Blockade, an arcade game from 1976. Nokia phones made Snake a worldwide hit in the late 1990s.',
+    players: 'Solo',
+    type: 'Arcade',
+    skill: 'Mostly skill',
+    difficulty: 'Easy',
+    popularity: 3,
+    length: 3,
+    Component: Snake,
   },
 ];
 
@@ -433,6 +450,12 @@ export function App() {
                     balance={balance} flushBalance={flush} reloadBalance={refresh}>
                     <Component />
                   </BlackjackModes>
+                ) : id === 'landlord' ? (
+                  <LandlordModes key={session.user.userId} userId={session.user.userId} token={session.idToken}
+                    active={activeId === id && view === 'game' && !profileTarget} onUnauthorized={endSession}
+                    balance={balance} flushBalance={flush} reloadBalance={refresh}>
+                    <Component />
+                  </LandlordModes>
                 ) : <Component />}
               </GameScope>
             )}

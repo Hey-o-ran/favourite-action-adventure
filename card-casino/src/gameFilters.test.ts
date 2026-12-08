@@ -70,6 +70,16 @@ describe('game filters', () => {
     expect(filterOptions('category', [cards])).toEqual(['Card games']); // nothing to choose until a non-card game exists
   });
 
+  it('lists Arcade games between card games and the other non-card games, once an arcade game exists', () => {
+    const cards = game({ category: 'Card games' });
+    const wheel = game({ category: 'Non-card games' });
+    const snake = game({ category: 'Arcade games' });
+    expect(filterOptions('category', [wheel, snake, cards])).toEqual(['Card games', 'Arcade games', 'Non-card games']);
+    expect(filterOptions('category', [cards, wheel])).toEqual(['Card games', 'Non-card games']);
+    expect(matchesFilters(snake, { ...NO_FILTERS, category: 'Arcade games' })).toBe(true);
+    expect(matchesFilters(wheel, { ...NO_FILTERS, category: 'Arcade games' })).toBe(false);
+  });
+
   it('words the origin, saying so when it is unclear', () => {
     expect(originLabel(game({ origin: 'Italy' }))).toBe('From Italy');
     expect(originLabel(game({ origin: UNCLEAR_ORIGIN }))).toBe('Origin unclear');
