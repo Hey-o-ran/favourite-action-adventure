@@ -3,6 +3,17 @@ import { rulesZh } from './rules.zh';
 
 /** Simplified Chinese. It must have every key that `en-GB.ts` has, and use the same {values}. */
 export const zhCN: Record<MessageKey, string> = {
+  'game.mahjong.name': '麻将连连看',
+  'game.mahjong.blurb': '配对可选的麻将牌，清空牌面。',
+  'game.mahjong.note': '一款以麻将牌为灵感的单人配对游戏。',
+  'mahjong.instructions': '配对两张相同的可选牌。上方没有牌，且左右至少一侧没有牌时才可选择。本游戏为免费练习，不使用金币。',
+  'mahjong.remaining': '剩余 {count} 张牌。',
+  'mahjong.won': '你清空了所有牌！',
+  'mahjong.stuck': '没有可配对的牌。请洗牌或开始新游戏。',
+  'mahjong.new': '新游戏',
+  'mahjong.shuffle': '重新排列剩余牌',
+  'mahjong.scroll': '横向滚动以查看完整牌面。',
+  'mahjong.tile': '牌 {face}，第 {row} 行，第 {col} 列，第 {layer} 层',
   "nameChange.title": "更改显示名称",
   "nameChange.loading": "正在加载名称设置…",
   "nameChange.label": "新的显示名称",

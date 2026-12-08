@@ -5,6 +5,7 @@ This is a working list of frontend ideas, not a commitment to implement every it
 ## Current work
 
 - [ ] Issue #137: Integrate the Cribbage screen into the catalogue, add English and Chinese text after coordinating issue #105, and check 320 px and 390 px in both languages.
+- [ ] Issue #119: Once the backend accepts the mahjong game ID for statistics, remove the temporary playtime exclusion and verify reporting against the live API.
 
 - [ ] Issue #109: Check the header balance toggle and bank statement at 320 px and 390 px in English and Chinese in a real browser, then smoke-test against the deployed API (no browser was available).
 
