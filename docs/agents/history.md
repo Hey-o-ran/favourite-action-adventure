@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-09 · Claude Code (Sonnet 5.5) · #146 / snake-modes-2 · Added six more Snake modes (Twin, Winged, Yin Yang, Peaceful, Statue, Cactus) with English and Chinese text, rules and a What's new entry.
 - 2026-12-09 · Claude Code (Sonnet 5.5) · backend #91 / room-names · Showed players' display names in Landlord and private blackjack rooms, falling back to seat position for bots and missing names.
 - 2026-12-09 · Claude Code (Haiku 5.5) · #136 / liars-dice-integration · Integrated the bilingual Liar dice game with its rules, bot decisions and screen, merged current main (Mahjong, Snake and Speed kept), and excluded it from playtime.
 - 2026-12-09 · Claude Code (Haiku 5.5) · #147 / speed-game · Added Speed, a two-player card race against a bot, with English and Chinese text and rules tests; full suite passes (91 files, 1,407 tests).

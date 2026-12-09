@@ -7,7 +7,17 @@ export type Walls = 'solid' | 'wrap';
 export type FruitCount = 1 | 3 | 5;
 export type SnakeStatus = 'playing' | 'over' | 'won';
 /** Classic is the plain game. Each other mode adds one thing to the board. */
-export type Mode = 'classic' | 'portal' | 'poison' | 'cheese';
+export type Mode =
+  | 'classic'
+  | 'portal'
+  | 'poison'
+  | 'cheese'
+  | 'twin'
+  | 'winged'
+  | 'yinyang'
+  | 'peaceful'
+  | 'statue'
+  | 'cactus';
 
 export interface SnakeConfig {
   speed: Speed;
@@ -26,7 +36,18 @@ export const SPEEDS: readonly Speed[] = ['slow', 'normal', 'fast'];
 export const BOARDS: readonly BoardSize[] = ['small', 'regular', 'big'];
 export const FRUIT_COUNTS: readonly FruitCount[] = [1, 3, 5];
 export const WALL_MODES: readonly Walls[] = ['solid', 'wrap'];
-export const MODES: readonly Mode[] = ['classic', 'portal', 'poison', 'cheese'];
+export const MODES: readonly Mode[] = [
+  'classic',
+  'portal',
+  'poison',
+  'cheese',
+  'twin',
+  'winged',
+  'yinyang',
+  'peaceful',
+  'statue',
+  'cactus',
+];
 
 export const DEFAULT_CONFIG: SnakeConfig = { speed: 'normal', board: 'regular', fruit: 1, walls: 'solid', mode: 'classic' };
 
@@ -51,6 +72,12 @@ export const CHEESE_MOVES = 40;
 export const CHEESE_POINTS = 3;
 /** Portal: the two portals start at least this far apart (counting steps along the grid). */
 export const PORTAL_GAP = 4;
+/** Winged: the fruit hops to a next-door cell every this many moves. */
+export const WINGED_EVERY = 3;
+/** Peaceful: nothing can end the game, so it ends when you have eaten this much fruit. */
+export const PEACEFUL_GOAL = 100;
+/** Cactus: new cacti are never put this many cells or fewer straight in front of the snake's head. */
+export const CACTUS_SAFE_AHEAD = 2;
 
 const DELTA: Record<Dir, Cell> = {
   up: { x: 0, y: -1 },
@@ -82,6 +109,12 @@ export interface SnakeState {
   poison: Cell[];
   /** Cheese mode: the cheese and how many moves it has left, or null when there is none. */
   cheese: { cell: Cell; moves: number } | null;
+  /** Statue and Cactus: cells that end the game when touched. */
+  rocks: Cell[];
+  /** Yin Yang: the other snake, head first. It copies your moves the other way round. */
+  mirror: Cell[] | null;
+  /** Moves made so far. */
+  ticks: number;
   /** Segments still to grow, from cheese. */
   growing: number;
   /** Fruit eaten so far, which decides when the cheese shows up. */
@@ -126,8 +159,12 @@ function pickFree(
 }
 
 /** Everything on the board that is not the snake. */
-const itemsOf = (s: Pick<SnakeState, 'fruits' | 'poison' | 'cheese' | 'portals'>): Cell[] => [
+const itemsOf = (
+  s: Pick<SnakeState, 'fruits' | 'poison' | 'cheese' | 'portals' | 'rocks' | 'mirror'>,
+): Cell[] => [
   ...s.fruits,
+  ...s.rocks,
+  ...(s.mirror ?? []),
   ...s.poison,
   ...(s.cheese ? [s.cheese.cell] : []),
   ...(s.portals ?? []),
@@ -151,16 +188,29 @@ export function newGame(config: SnakeConfig, rand: Random = Math.random): SnakeS
     portals = [first, second];
   }
 
+  let mirror: Cell[] | null = null;
+  if (config.mode === 'yinyang') {
+    // The other snake starts at the right-hand edge, two rows down, heading left.
+    const my = Math.min(rows - 1, y + 2);
+    mirror = Array.from({ length: START_LENGTH }, (_, i) => ({ x: cols - START_LENGTH + i, y: my }));
+  }
   const base = { snake, portals, cheese: null as SnakeState['cheese'] };
   const poison =
     config.mode === 'poison'
       ? pickFree(cols, rows, [...snake, ...(portals ?? [])], POISON_COUNT, rand)
       : [];
-  const fruits = pickFree(cols, rows, [...snake, ...poison, ...(portals ?? [])], config.fruit, rand);
+  const fruits = pickFree(
+    cols,
+    rows,
+    [...snake, ...poison, ...(portals ?? []), ...(mirror ?? [])],
+    config.fruit,
+    rand,
+  );
   return {
     cols,
     rows,
-    walls: config.walls,
+    // Peaceful has no walls to hit: the edges always lead round to the other side.
+    walls: config.mode === 'peaceful' ? 'wrap' : config.walls,
     fruitTarget: config.fruit,
     snake: base.snake,
     dir: 'right',
@@ -170,6 +220,9 @@ export function newGame(config: SnakeConfig, rand: Random = Math.random): SnakeS
     portals: base.portals,
     poison,
     cheese: base.cheese,
+    rocks: [],
+    mirror,
+    ticks: 0,
     growing: 0,
     fruitEaten: 0,
     score: 0,
@@ -186,18 +239,37 @@ export function turn(state: SnakeState, dir: Dir): SnakeState {
   return { ...state, queue: [...state.queue, dir] };
 }
 
+const wrapCell = (c: Cell, cols: number, rows: number): Cell => ({ x: (c.x + cols) % cols, y: (c.y + rows) % rows });
+const inside = (c: Cell, cols: number, rows: number) => c.x >= 0 && c.y >= 0 && c.x < cols && c.y < rows;
+
+/** The cell `n` steps from `from` in a direction, wrapping round the edges. */
+const ahead = (from: Cell, dir: Dir, n: number, cols: number, rows: number): Cell =>
+  wrapCell({ x: from.x + DELTA[dir].x * n, y: from.y + DELTA[dir].y * n }, cols, rows);
+
+/** The way from one cell to the cell next to it, allowing for a step that wraps round an edge. */
+function dirBetween(from: Cell, to: Cell): Dir {
+  let dx = to.x - from.x;
+  let dy = to.y - from.y;
+  if (Math.abs(dx) > 1) dx = -Math.sign(dx);
+  if (Math.abs(dy) > 1) dy = -Math.sign(dy);
+  if (dx === 0 && dy === 0) return 'right';
+  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'right' : 'left';
+  return dy > 0 ? 'down' : 'up';
+}
+
 /** Moves the snake one cell. */
 export function step(state: SnakeState, rand: Random = Math.random): SnakeState {
   if (state.status !== 'playing') return state;
 
+  const { cols, rows, mode } = state;
   const queue = [...state.queue];
-  const dir = queue.length > 0 ? queue.shift()! : state.dir;
+  let dir = queue.length > 0 ? queue.shift()! : state.dir;
   const d = DELTA[dir];
   let head: Cell = { x: state.snake[0].x + d.x, y: state.snake[0].y + d.y };
 
   if (state.walls === 'wrap') {
-    head = { x: (head.x + state.cols) % state.cols, y: (head.y + state.rows) % state.rows };
-  } else if (head.x < 0 || head.y < 0 || head.x >= state.cols || head.y >= state.rows) {
+    head = wrapCell(head, cols, rows);
+  } else if (!inside(head, cols, rows)) {
     return { ...state, dir, queue, status: 'over' };
   }
 
@@ -208,16 +280,20 @@ export function step(state: SnakeState, rand: Random = Math.random): SnakeState 
     else if (same(head, b)) head = { ...a };
   }
 
+  if (state.rocks.some((r) => same(r, head))) return { ...state, dir, queue, status: 'over' };
+  if (state.mirror?.some((m) => same(m, head))) return { ...state, dir, queue, status: 'over' };
+
   const eatenIndex = state.fruits.findIndex((f) => same(f, head));
   const eatsFruit = eatenIndex >= 0;
   const poisonIndex = state.poison.findIndex((p) => same(p, head));
   const eatsPoison = poisonIndex >= 0;
   const eatsCheese = !!state.cheese && same(state.cheese.cell, head);
-  const grows = eatsFruit || eatsCheese || state.growing > 0;
+  // In Statue the snake does not grow: the cell its tail leaves turns to stone instead.
+  const grows = (eatsFruit && mode !== 'statue') || eatsCheese || state.growing > 0;
 
   // The tail moves away this tick unless the snake grows, so the head may move into the tail's cell.
   const body = grows ? state.snake : state.snake.slice(0, -1);
-  if (body.some((c) => same(c, head))) {
+  if (mode !== 'peaceful' && body.some((c) => same(c, head))) {
     return { ...state, dir, queue, status: 'over' };
   }
   // Poison takes segments off the tail. A snake that is too short to lose them is poisoned for good.
@@ -231,9 +307,11 @@ export function step(state: SnakeState, rand: Random = Math.random): SnakeState 
   let fruits = state.fruits;
   let poison = state.poison;
   let cheese = state.cheese;
+  let rocks = state.rocks;
   let score = state.score;
   let growing = state.growing > 0 && !eatsFruit && !eatsCheese ? state.growing - 1 : state.growing;
   let fruitEaten = state.fruitEaten;
+  let nextQueue = queue;
 
   // Cheese runs out of moves.
   if (cheese && !eatsCheese) cheese = cheese.moves > 1 ? { ...cheese, moves: cheese.moves - 1 } : null;
@@ -247,36 +325,98 @@ export function step(state: SnakeState, rand: Random = Math.random): SnakeState 
     score += 1;
     fruitEaten += 1;
     fruits = state.fruits.filter((_, i) => i !== eatenIndex);
+    if (mode === 'statue') rocks = [...rocks, state.snake[state.snake.length - 1]];
+    if (mode === 'twin' && snake.length >= 2) {
+      // The head and the tail swap places: the snake sets off the other way, from where its tail was.
+      snake = [...snake].reverse();
+      dir = dirBetween(snake[1], snake[0]);
+      nextQueue = [];
+    }
   }
   if (eatsPoison) poison = state.poison.filter((_, i) => i !== poisonIndex);
 
+  // Yin Yang: the other snake moves the opposite way, and stays put if that would take it off the board or into itself.
+  let mirror = state.mirror;
+  if (mirror) {
+    const md = DELTA[OPPOSITE[dir]];
+    let mh: Cell = { x: mirror[0].x + md.x, y: mirror[0].y + md.y };
+    mh = state.walls === 'wrap' ? wrapCell(mh, cols, rows) : mh;
+    const blocked =
+      !inside(mh, cols, rows) ||
+      mirror.slice(0, -1).some((c) => same(c, mh)) ||
+      rocks.some((r) => same(r, mh));
+    if (!blocked) mirror = [mh, ...mirror.slice(0, -1)];
+    // The two snakes must not meet.
+    if (snake.some((c) => same(c, mirror![0])) || mirror.some((c) => same(c, snake[0]))) {
+      return { ...state, snake, dir, queue: nextQueue, mirror, status: 'over' };
+    }
+  }
+
+  const ticks = state.ticks + 1;
+  const board = () => ({ fruits, poison, cheese, portals: state.portals, rocks, mirror });
+
+  // Winged: the fruit hops to a free cell next door every few moves.
+  if (mode === 'winged' && ticks % WINGED_EVERY === 0) {
+    fruits = fruits.map((f, i) => {
+      const taken = [...snake, ...itemsOf({ ...board(), fruits: fruits.filter((_, j) => j !== i) })];
+      const options = (['up', 'down', 'left', 'right'] as Dir[])
+        .map((k) => ({ x: f.x + DELTA[k].x, y: f.y + DELTA[k].y }))
+        .filter((c) => inside(c, cols, rows) && !taken.some((t) => same(t, c)));
+      return options.length > 0 ? options[Math.min(options.length - 1, Math.floor(rand() * options.length))] : f;
+    });
+  }
+
   // Put back whatever was eaten, and bring the cheese out after every few fruit.
-  const spawn = (kind: 'fruit' | 'poison') => {
-    const taken = [...snake, ...itemsOf({ fruits, poison, cheese, portals: state.portals })];
-    const cell = pickFree(state.cols, state.rows, taken, 1, rand)[0];
+  const spawn = (kind: 'fruit' | 'poison' | 'rock', keepClear: Cell[] = []) => {
+    const taken = [...snake, ...itemsOf(board()), ...keepClear];
+    const cell = pickFree(cols, rows, taken, 1, rand)[0];
     if (!cell) return;
     if (kind === 'fruit') fruits = [...fruits, cell];
-    else poison = [...poison, cell];
+    else if (kind === 'poison') poison = [...poison, cell];
+    else rocks = [...rocks, cell];
   };
-  while (fruits.length < state.fruitTarget && fruits.length < state.cols * state.rows - snake.length - poison.length) {
+  // A new cactus never lands right in front of the snake.
+  if (mode === 'cactus' && eatsFruit) {
+    const safe = Array.from({ length: CACTUS_SAFE_AHEAD }, (_, i) => ahead(snake[0], dir, i + 1, cols, rows));
+    spawn('rock', safe);
+  }
+  while (fruits.length < state.fruitTarget) {
     const before = fruits.length;
     spawn('fruit');
     if (fruits.length === before) break;
   }
-  if (state.mode === 'poison') {
+  if (mode === 'poison') {
     while (poison.length < POISON_COUNT) {
       const before = poison.length;
       spawn('poison');
       if (poison.length === before) break;
     }
   }
-  if (state.mode === 'cheese' && eatsFruit && !cheese && fruitEaten % CHEESE_EVERY === 0) {
-    const cell = pickFree(state.cols, state.rows, [...snake, ...itemsOf({ fruits, poison, cheese, portals: state.portals })], 1, rand)[0];
+  if (mode === 'cheese' && eatsFruit && !cheese && fruitEaten % CHEESE_EVERY === 0) {
+    const cell = pickFree(cols, rows, [...snake, ...itemsOf(board())], 1, rand)[0];
     if (cell) cheese = { cell, moves: CHEESE_MOVES };
   }
 
-  const won = snake.length === state.cols * state.rows;
-  return { ...state, snake, dir, queue, fruits, poison, cheese, growing, fruitEaten, score, status: won ? 'won' : 'playing' };
+  // Normally you win by filling the board. In Peaceful nothing can end the game, so you win on fruit eaten.
+  const won = mode === 'peaceful' ? score >= PEACEFUL_GOAL : snake.length === cols * rows;
+  // In Statue the board fills with stone instead: when no fruit can be placed, nothing is left to do.
+  const stuck = mode === 'statue' && fruits.length === 0;
+  return {
+    ...state,
+    snake,
+    dir,
+    queue: nextQueue,
+    fruits,
+    poison,
+    cheese,
+    rocks,
+    mirror,
+    ticks,
+    growing,
+    fruitEaten,
+    score,
+    status: won || stuck ? 'won' : 'playing',
+  };
 }
 
 /** A short text that names one combination of settings, used to keep a best score for each. */
