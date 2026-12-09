@@ -786,3 +786,8 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .snake-cheese.fading { animation: snake-cheese-blink 0.5s steps(2, jump-none) infinite; }
 @keyframes snake-cheese-blink { 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .snake-cheese.fading { animation: none; opacity: 0.6; } }
+.snake-stone { fill: #9ca3af; stroke: #4b5563; stroke-width: 0.06; }
+.snake-cactus { stroke: #65a30d; stroke-width: 0.16; stroke-linecap: round; fill: none; }
+.snake-mirror { fill: #a855f7; }
+.snake-mirror-head { fill: #d8b4fe; }
+.snake-wing { stroke: #fde68a; stroke-width: 0.1; stroke-linecap: round; fill: none; }

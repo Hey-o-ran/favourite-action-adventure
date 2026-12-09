@@ -175,7 +175,7 @@ export function Snake() {
       </div>
 
       <div
-        className={`snake-board ${config.walls}`}
+        className={`snake-board ${state.walls}`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endSwipe}
@@ -214,12 +214,47 @@ export function Snake() {
               d={`M${state.cheese.cell.x + 0.08} ${state.cheese.cell.y + 0.8}L${state.cheese.cell.x + 0.92} ${state.cheese.cell.y + 0.8}L${state.cheese.cell.x + 0.92} ${state.cheese.cell.y + 0.3}Z`}
             />
           )}
+          {state.rocks.map((r) =>
+            state.mode === 'cactus' ? (
+              <path
+                key={`r${r.x},${r.y}`}
+                className="snake-cactus"
+                d={`M${r.x + 0.5} ${r.y + 0.1}V${r.y + 0.9}M${r.x + 0.1} ${r.y + 0.5}H${r.x + 0.9}M${r.x + 0.22} ${r.y + 0.22}L${r.x + 0.78} ${r.y + 0.78}M${r.x + 0.78} ${r.y + 0.22}L${r.x + 0.22} ${r.y + 0.78}`}
+              />
+            ) : (
+              <rect
+                key={`r${r.x},${r.y}`}
+                className="snake-stone"
+                x={r.x + 0.06}
+                y={r.y + 0.06}
+                width={0.88}
+                height={0.88}
+                rx={0.12}
+              />
+            ),
+          )}
+          {state.mirror?.map((c, i) => (
+            <rect
+              key={`m${i}`}
+              className={i === 0 ? 'snake-mirror-head' : 'snake-mirror'}
+              x={c.x + 0.04}
+              y={c.y + 0.04}
+              width={0.92}
+              height={0.92}
+              rx={0.25}
+            />
+          ))}
           {state.fruits.map((f) => (
-            <circle key={`f${f.x},${f.y}`} className="snake-fruit" cx={f.x + 0.5} cy={f.y + 0.5} r={0.38} />
+            <g key={`f${f.x},${f.y}`}>
+              <circle className="snake-fruit" cx={f.x + 0.5} cy={f.y + 0.5} r={0.38} />
+              {state.mode === 'winged' && (
+                <path className="snake-wing" d={`M${f.x + 0.12} ${f.y + 0.5}Q${f.x - 0.05} ${f.y + 0.1} ${f.x + 0.3} ${f.y + 0.3}M${f.x + 0.88} ${f.y + 0.5}Q${f.x + 1.05} ${f.y + 0.1} ${f.x + 0.7} ${f.y + 0.3}`} />
+              )}
+            </g>
           ))}
           {state.snake.map((c, i) => (
             <rect
-              key={`s${c.x},${c.y}`}
+              key={`s${i}`}
               className={i === 0 ? 'snake-head' : 'snake-body'}
               x={c.x + 0.04}
               y={c.y + 0.04}

@@ -3,6 +3,11 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'snake-more-modes': { date: '2026年12月9日', title: '贪吃蛇再添六种模式', points: [
+    '贪吃蛇在游戏设置的“模式”里又多了六种：双子、飞翔、阴阳、和平、雕像和仙人掌。',
+    '双子模式吃到水果时蛇头蛇尾互换。飞翔模式的水果会到处跳。阴阳模式会多出一条以相反方向模仿你的蛇。和平模式不会结束游戏。雕像模式会留下石头。仙人掌模式会长出仙人掌。',
+    '每种模式都有自己的最高分。',
+  ] },
   'room-names': { date: '2026年12月9日', title: '房间里的玩家名字', points: [
     '地主和私人二十一点房间现在会显示其他玩家的名字，而不是他们的座位位置。',
   ] },

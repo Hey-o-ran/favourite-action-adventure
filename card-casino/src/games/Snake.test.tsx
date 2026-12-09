@@ -102,8 +102,21 @@ describe('Snake', () => {
     expect(count('.snake-poison')).toBe(2);
     fireEvent.click(screen.getByRole('radio', { name: /Cheese/ }));
     expect(count('.snake-poison')).toBe(0);
+    fireEvent.click(screen.getByRole('radio', { name: /Yin Yang/ }));
+    expect(count('.snake-mirror-head')).toBe(1);
+    expect(count('.snake-mirror')).toBe(2);
+    fireEvent.click(screen.getByRole('radio', { name: /Winged/ }));
+    expect(count('.snake-wing')).toBe(1);
     fireEvent.click(screen.getByRole('radio', { name: /Classic/ }));
-    expect(count('.snake-portal, .snake-poison, .snake-cheese')).toBe(0);
+    expect(count('.snake-portal, .snake-poison, .snake-cheese, .snake-mirror, .snake-wing')).toBe(0);
+  });
+
+  it('shows the wrapped border in Peaceful whatever the wall setting', () => {
+    const { container } = render(<Snake />);
+    openSettings();
+    expect(container.querySelector('.snake-board.solid')).not.toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: /Peaceful/ }));
+    expect(container.querySelector('.snake-board.wrap')).not.toBeNull();
   });
 
   it('keeps a separate best score for each mode, and the classic best as it was saved before the modes', () => {
