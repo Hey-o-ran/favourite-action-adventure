@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'leaderboard-tabs', date: '9 December 2026', title: 'Winnings and Landlord boards', points: [
+    'The leaderboard has two new tabs. Winnings ranks players by the coins they have won from games, this week or all time, for practice or ranked coins.',
+    'The Landlord tab ranks players by coins or hands won in Landlord with friends. Only games played from now on count.',
+  ] },
   { id: 'landlord-friends', date: '6 December 2026', title: 'Play Landlord with friends', points: [
     'Open Landlord and choose Play with friends to start a room. Share the room code, and two friends can join.',
     'A room can be free, or have a stake. The coins are held until the game ends, then paid out.',

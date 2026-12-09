@@ -7,14 +7,36 @@ import { formatDuration, gamesPlayed, winRate } from '../statsFormat';
 import { useWallet } from '../wallet';
 import { StatsDetail } from './StatsDetail';
 import { VerifiedBadge } from './VerifiedBadge';
+import { WinningsBoard } from './WinningsBoard';
 
 const PERIODS: LeaderboardPeriod[] = ['day', 'month', 'all'];
 /** What an older server, which keeps no stats yet, shows for everyone. */
 const NO_STATS: PlayerStats = { wins: 0, draws: 0, losses: 0, seconds: 0, games: [] };
 const COLUMNS = 6;
 
-/** The 10 players with the most coins, with their stats, and where you stand. */
+type BoardTab = 'coins' | 'winnings' | 'landlord';
+const TABS: BoardTab[] = ['coins', 'winnings', 'landlord'];
+
+/** The boards, one tab each: most coins, most coins won, and the Landlord board. */
 export function Leaderboard() {
+  const { t } = useI18n();
+  const [tab, setTab] = useState<BoardTab>('coins');
+  return (
+    <>
+      <div className="period-buttons" role="group" aria-label={t('leaderboard.tabs')}>
+        {TABS.map((id) => (
+          <button key={id} className={tab === id ? 'primary' : undefined} aria-pressed={tab === id} onClick={() => setTab(id)}>
+            {t(`leaderboard.tab.${id}` as 'leaderboard.tab.coins')}
+          </button>
+        ))}
+      </div>
+      {tab === 'coins' ? <CoinsLeaderboard /> : <WinningsBoard key={tab} kind={tab} />}
+    </>
+  );
+}
+
+/** The 10 players with the most coins, with their stats, and where you stand. */
+function CoinsLeaderboard() {
   const { session, logout } = useSession();
   const { flush } = useWallet();
   const { t, tx } = useI18n();

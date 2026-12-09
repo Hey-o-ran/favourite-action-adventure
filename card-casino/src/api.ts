@@ -289,6 +289,33 @@ export interface LeaderboardResponse {
   total: number;
 }
 
+/** The coins players won from games (not their balance), and the Landlord boards. Same shape for all of them. */
+export type WinningsPeriod = 'week' | 'all';
+export type WinningsWallet = 'practice' | 'ranked';
+export type LandlordBoardBy = 'coins' | 'wins';
+export interface WinningsEntry {
+  rank: number;
+  displayName: string;
+  /** Net coins won in the period (can be negative), or hands won on the Landlord wins board. */
+  won: number;
+  verified?: boolean;
+}
+export interface WinningsBoardResponse {
+  period: WinningsPeriod;
+  wallet: WinningsWallet | 'landlord';
+  /** The Monday (UTC) the week started, like 2026-12-07. Only for the weekly boards. */
+  weekOf?: string;
+  entries: WinningsEntry[];
+  /** The caller's own place, even outside the top. Absent if they have nothing on the board. */
+  you?: WinningsEntry;
+  total: number;
+}
+
+export const getWinningsBoard = async (token: string, period: WinningsPeriod = 'week', wallet: WinningsWallet = 'practice') =>
+  (await request<WinningsBoardResponse>('GET', `/v1/leaderboard/winnings?period=${period}&wallet=${wallet}`, undefined, token))!;
+export const getLandlordBoard = async (token: string, period: WinningsPeriod = 'week', by: LandlordBoardBy = 'coins') =>
+  (await request<WinningsBoardResponse>('GET', `/v1/leaderboard/landlord?period=${period}&by=${by}`, undefined, token))!;
+
 // ---- The admin's player log, and big wins
 
 /** What a log entry is about. */
