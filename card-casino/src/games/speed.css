@@ -1,0 +1,62 @@
+.speed {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.speed-area {
+  display: grid;
+  gap: 6px;
+}
+
+.speed-count {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.speed-hand,
+.speed-piles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.speed-card {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 72px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.speed-card.red {
+  color: #b3261e;
+}
+
+.speed-card.face-down {
+  background: #7a2e2e;
+  color: #fff;
+}
+
+button.speed-card {
+  cursor: pointer;
+  padding: 0;
+}
+
+button.speed-card:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+@media (max-width: 380px) {
+  .speed-card {
+    width: 46px;
+    height: 64px;
+  }
+}
