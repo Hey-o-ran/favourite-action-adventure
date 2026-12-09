@@ -3,6 +3,9 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'room-names': { date: '2026年12月9日', title: '房间里的玩家名字', points: [
+    '地主和私人二十一点房间现在会显示其他玩家的名字，而不是他们的座位位置。',
+  ] },
   'landlord-friends': { date: '2026年12月6日', title: '和朋友一起玩地主', points: [
     '打开地主，选择“和朋友一起玩”开一个房间。把房间码发给朋友，两位朋友就能加入。',
     '房间可以免费，也可以有赌注。金币会在游戏结束前被冻结，结束后再结算。',

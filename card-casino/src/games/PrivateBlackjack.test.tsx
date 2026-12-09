@@ -80,6 +80,22 @@ test('normalises invite codes and restores a match for the same signed-in player
   expect(await reloaded.findByText('Other player’s turn.')).toBeVisible();
 });
 
+test('shows the other player by name, and says "Other player" when the server has none worth showing', async () => {
+  vi.spyOn(api, 'getPrivateBlackjackRoom').mockResolvedValue({ ...activeRoom, playerNames: ['Ana', 'Ben'] });
+  vi.spyOn(api, 'joinPrivateBlackjackRoom').mockResolvedValue(room);
+  const first = open('guest');
+  fireEvent.change(screen.getByLabelText('Invite code'), { target: { value: code } });
+  fireEvent.click(screen.getByRole('button', { name: 'Join room' }));
+  expect(await screen.findByRole('heading', { name: 'Ana' })).toBeVisible();
+  first.unmount();
+  sessionStorage.clear();
+  vi.spyOn(api, 'getPrivateBlackjackRoom').mockResolvedValue({ ...activeRoom, playerNames: ['Player', 'Ben'] });
+  open('guest');
+  fireEvent.change(screen.getByLabelText('Invite code'), { target: { value: code } });
+  fireEvent.click(screen.getByRole('button', { name: 'Join room' }));
+  expect(await screen.findByRole('heading', { name: 'Other player' })).toBeVisible();
+});
+
 test('offers a stake only in a ten-round match, and only the stakes the balance can cover', () => {
   open('host', 120);
   expect(screen.queryByLabelText('Stake (each player)')).not.toBeInTheDocument();

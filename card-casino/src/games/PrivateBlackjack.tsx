@@ -8,6 +8,11 @@ import { CardView } from '../components/CardView';
 import { useI18n, type MessageKey } from '../i18n';
 
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+/** A player's display name (host first, then guest), or undefined when the server has none worth showing. */
+const playerName = (room: { playerNames?: string[] } | null | undefined, index: number) => {
+  const name = room?.playerNames?.[index]?.trim();
+  return name && name !== 'Player' ? name : undefined;
+};
 const validCode = /^[0-9a-f]{32}$/;
 const actionLabels: Record<Exclude<PrivateBlackjackAction, 'start'>, MessageKey> = {
   hit: 'blackjack.hit', stand: 'blackjack.stand', double: 'blackjack.double', split: 'privateBlackjack.split',
@@ -346,7 +351,7 @@ function PrivateBlackjack({ userId, token, active, onUnauthorized, balance, flus
         </div>
         {([seat, 1 - seat] as const).map((player) => (
           <div key={player} className="hand">
-            <h3>{t(player === seat ? 'blackjack.you' : 'privateBlackjack.opponent')}</h3>
+            <h3>{player === seat ? t('blackjack.you') : playerName(room, player) ?? t('privateBlackjack.opponent')}</h3>
             {round.players[player].map((hand, index) => (
               <div key={index} className="private-blackjack-hand" aria-current={!round.over && round.turn === player && round.hand === index ? 'true' : undefined}>
                 <div className="cards">{cards(hand.cards)}</div>
