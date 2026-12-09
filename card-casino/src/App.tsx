@@ -18,6 +18,7 @@ import { Shengji } from './games/Shengji';
 import { Roulette } from './games/Roulette';
 import { Slots } from './games/Slots';
 import { Snake } from './games/Snake';
+import { Speed } from './games/Speed';
 import { GameNav } from './components/GameNav';
 import { Rules } from './components/Rules';
 import { UpdateLog } from './components/UpdateLog';
@@ -274,6 +275,21 @@ const GAMES: GameEntry[] = [
     length: 3,
     Component: Snake,
   },
+  {
+    id: 'speed',
+    name: 'Speed',
+    blurb: 'Play cards one rank higher or lower as fast as you can. Race the bot to empty your stock first.',
+    category: 'Card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A fast two-player card race in which both players play at once. Its origin is unclear.',
+    players: '2 players',
+    type: 'Race',
+    skill: 'Mostly skill',
+    difficulty: 'Easy',
+    popularity: 12,
+    length: 5,
+    Component: Speed,
+  },
 ];
 
 export function App() {
@@ -322,7 +338,7 @@ export function App() {
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
   // Mahjong has no server stats entry yet; do not send unsupported playtime reports.
-  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong');
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong' && activeId !== 'speed');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
