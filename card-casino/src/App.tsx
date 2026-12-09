@@ -5,6 +5,7 @@ import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
 import { LandlordModes } from './games/LandlordRoomScreen';
 import { Klondike } from './games/Klondike';
+import { LiarsDiceGame } from './games/LiarsDiceGame';
 import { Mahjong } from './games/Mahjong';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
@@ -18,6 +19,7 @@ import { Shengji } from './games/Shengji';
 import { Roulette } from './games/Roulette';
 import { Slots } from './games/Slots';
 import { Snake } from './games/Snake';
+import { Speed } from './games/Speed';
 import { GameNav } from './components/GameNav';
 import { Rules } from './components/Rules';
 import { UpdateLog } from './components/UpdateLog';
@@ -245,6 +247,21 @@ const GAMES: GameEntry[] = [
     Component: Slots,
   },
   {
+    id: 'liars-dice',
+    name: "Liar's Dice",
+    blurb: 'Bid on hidden dice and challenge the bots.',
+    category: 'Non-card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A bluffing game played with hidden dice in many places around the world.',
+    players: '3+ players',
+    type: 'Dice and bluffing',
+    skill: 'Mix of both',
+    difficulty: 'Medium',
+    popularity: 16,
+    length: 10,
+    Component: LiarsDiceGame,
+  },
+  {
     id: 'mahjong',
     name: 'Mahjong Solitaire',
     blurb: 'Match free tiles and clear the board.',
@@ -273,6 +290,21 @@ const GAMES: GameEntry[] = [
     popularity: 3,
     length: 3,
     Component: Snake,
+  },
+  {
+    id: 'speed',
+    name: 'Speed',
+    blurb: 'Play cards one rank higher or lower as fast as you can. Race the bot to empty your stock first.',
+    category: 'Card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A fast two-player card race in which both players play at once. Its origin is unclear.',
+    players: '2 players',
+    type: 'Race',
+    skill: 'Mostly skill',
+    difficulty: 'Easy',
+    popularity: 12,
+    length: 5,
+    Component: Speed,
   },
 ];
 
@@ -321,8 +353,8 @@ export function App() {
   const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
-  // Mahjong has no server stats entry yet; do not send unsupported playtime reports.
-  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong');
+  // Liar's Dice, Mahjong and Speed have no server stats entry yet; do not send unsupported playtime reports.
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'liars-dice' && activeId !== 'mahjong' && activeId !== 'speed');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
