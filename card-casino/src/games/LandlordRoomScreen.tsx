@@ -38,6 +38,7 @@ import {
   roomStage,
   saveRoom,
   seatLabel,
+  seatName,
   serverIdsOf,
 } from './landlordRoom';
 import { sortHand } from './landlordRules';
@@ -334,8 +335,17 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
   // ---- In a room
   const game = room.game;
   const me = room.seat;
-  const seatText = (seat: number) => t(`landlordRoom.seat.${seatLabel(seat, me)}` as MessageKey);
-  const turnText = (seat: number) => (seat === me ? t('landlordRoom.turn.you') : t('landlordRoom.waitingFor', { who: seatText(seat).toLowerCase() }));
+  // A player is shown by name. A bot, or a name the server does not have, is shown by where they sit.
+  const seatText = (seat: number, midSentence = false) => {
+    const name = seat === me ? undefined : seatName(room, seat);
+    if (name) return name;
+    const label = t(`landlordRoom.seat.${seatLabel(seat, me)}` as MessageKey);
+    return midSentence && seat !== me ? label.toLowerCase() : label;
+  };
+  /** Where a named player sits, so that two people are told apart from the bots and from each other. */
+  const sideTag = (seat: number) =>
+    seat !== me && seatName(room, seat) ? <span className="landlord-room-tag"> · {t(`landlordRoom.side.${seatLabel(seat, me)}` as MessageKey)}</span> : null;
+  const turnText = (seat: number) => (seat === me ? t('landlordRoom.turn.you') : t('landlordRoom.waitingFor', { who: seatText(seat, true) }));
   const myTurn = isMyTurn(room);
   const awaitingSeat = room.awaiting === undefined ? -1 : room.players.indexOf(room.awaiting);
   const selectedCards = handCards.filter((c) => selected.includes(c.id));
@@ -389,6 +399,7 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
             {Array.from({ length: SEATS }, (_, seat) => (
               <li key={seat}>
                 {seat < room.players.length ? seatText(seat) : t('landlordRoom.empty')}
+                {seat < room.players.length && sideTag(seat)}
                 {seat === 0 && <span className="landlord-room-tag"> · {t('landlordRoom.host')}</span>}
               </li>
             ))}
@@ -426,6 +437,7 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
             {others.map((seat) => (
               <div key={seat} className="landlord-room-opponent" aria-current={stage !== 'over' && game.turn === seat ? 'true' : undefined}>
                 <strong>{seatText(seat)}</strong>
+                {sideTag(seat)}
                 {seat === 0 && <span className="landlord-room-tag"> · {t('landlordRoom.host')}</span>}
                 {isBotSeat(room, seat) && <span className="landlord-room-tag"> · {t('landlordRoom.bot')}</span>}
                 {game.landlord === seat && stage !== 'bidding' &&<span className="landlord-room-tag"> · {t('landlordRoom.landlord')}</span>}

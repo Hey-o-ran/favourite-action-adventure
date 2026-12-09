@@ -184,6 +184,16 @@ export function seatLabel(seat: number, mySeat: number): SeatLabel {
   return seat === (mySeat + 1) % SEATS ? 'left' : 'right';
 }
 
+/**
+ * The display name a player had when they sat down, or undefined when there is nothing worth showing: no name, the
+ * server's stand-in "Player" (a room made before names existed), or a bot, which has its own label.
+ */
+export function seatName(room: LandlordRoomView, seat: number): string | undefined {
+  if (isBotSeat(room, seat)) return undefined;
+  const name = room.playerNames?.[seat]?.trim();
+  return name && name !== "Player" ? name : undefined;
+}
+
 export const isHostSeat = (seat: number) => seat === 0;
 
 /** Your own account id in this room, or undefined if you have no seat. */
