@@ -1,0 +1,8 @@
+﻿.liars-dice-players, .liars-dice-hand, .liars-dice-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.liars-dice-players > div { padding: .4rem .6rem; background: #0003; border-radius: .5rem; }
+.liars-die { display: inline-flex; width: 44px; height: 44px; justify-content: center; align-items: center; background: #fff8e8; color: #172b24; border-radius: .35rem; font-size: 2rem; line-height: 1; }
+.liars-dice-controls { margin: 1rem 0; }
+.liars-dice-controls label { display: flex; flex-direction: column; gap: .25rem; }
+.liars-dice-controls select, .liars-dice-controls button { min-height: 44px; }
+.liars-dice-reveal { margin: .5rem 0; }
+.liars-dice-reveal strong { display: block; margin-bottom: .25rem; }
