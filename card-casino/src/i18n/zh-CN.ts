@@ -944,6 +944,8 @@ export const zhCN: Record<MessageKey, string> = {
   'landlordRoom.waitHost': '3 位玩家都到齐了。等待房主开始。',
   'landlordRoom.start': '开始游戏',
   'landlordRoom.seat.you': '你',
+  'landlordRoom.side.left': '在你左边',
+  'landlordRoom.side.right': '在你右边',
   'landlordRoom.seat.left': '你左边的玩家',
   'landlordRoom.seat.right': '你右边的玩家',
   'landlordRoom.cardCount': '{n} 张牌',

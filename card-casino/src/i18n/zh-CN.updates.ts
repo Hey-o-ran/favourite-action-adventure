@@ -3,6 +3,9 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'room-names': { date: '2026年12月9日', title: '房间里的玩家名字', points: [
+    '地主和私人二十一点房间现在会显示其他玩家的名字，而不是他们的座位位置。',
+  ] },
   'snake-modes': { date: '2026年12月8日', title: '贪吃蛇新模式', points: [
     '贪吃蛇有三种新模式。在游戏设置的“模式”里选择。',
     '传送门：进入一个传送门，会从另一个出来。毒苹果：紫色苹果会让蛇变短，而且不得分。奶酪：时不时出现一块奶酪，值 3 分。',

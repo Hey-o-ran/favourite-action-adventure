@@ -14,6 +14,9 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'room-names', date: '9 December 2026', title: 'Player names in rooms', points: [
+    'Landlord and private blackjack rooms now show the other players by name instead of by where they sit.',
+  ] },
   { id: 'snake-modes', date: '8 December 2026', title: 'Snake modes', points: [
     'Snake has three new modes. Pick one under Mode in the game settings.',
     'Portal: go into one portal and come out of the other. Poison: purple apples cut your snake and score nothing. Cheese: a piece of cheese appears now and then, worth 3 points.',
