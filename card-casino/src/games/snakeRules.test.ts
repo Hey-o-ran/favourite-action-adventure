@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   BOARD_DIMS,
+  CHEESE_EVERY,
+  CHEESE_MOVES,
+  CHEESE_POINTS,
+  MODES,
+  POISON_COUNT,
+  POISON_SHRINK,
   DEFAULT_CONFIG,
   START_LENGTH,
   configKey,
@@ -206,13 +212,18 @@ describe('helpers', () => {
     for (const speed of ['slow', 'normal', 'fast'] as const)
       for (const board of ['small', 'regular', 'big'] as const)
         for (const fruit of [1, 3, 5] as const)
-          for (const walls of ['solid', 'wrap'] as const) keys.add(configKey({ speed, board, fruit, walls }));
-    expect(keys.size).toBe(54);
+          for (const walls of ['solid', 'wrap'] as const) for (const mode of MODES) keys.add(configKey({ speed, board, fruit, walls, mode }));
+    expect(keys.size).toBe(216);
+  });
+
+  it('keeps the old key for classic, so earlier best scores still count', () => {
+    expect(configKey(DEFAULT_CONFIG)).toBe('solid-regular-normal-1');
+    expect(configKey({ ...DEFAULT_CONFIG, mode: 'portal' })).toBe('solid-regular-normal-1-portal');
   });
 
   it('replaces unknown stored settings with the defaults', () => {
     expect(sanitizeConfig(null)).toEqual(DEFAULT_CONFIG);
-    expect(sanitizeConfig({ speed: 'warp', board: 'big', fruit: 4, walls: 'wrap' })).toEqual({
+    expect(sanitizeConfig({ speed: 'warp', board: 'big', fruit: 4, walls: 'wrap', mode: 'lava' })).toEqual({
       ...DEFAULT_CONFIG,
       board: 'big',
       walls: 'wrap',
@@ -225,5 +236,163 @@ describe('helpers', () => {
     expect(swipeDir(5, 40)).toBe('down');
     expect(swipeDir(5, -40)).toBe('up');
     expect(swipeDir(10, 10)).toBeNull();
+  });
+});
+
+/** A snake that runs along row 3 from x = 4 down to x = 2, heading right, with nothing else on the board. */
+const row3 = [
+  { x: 4, y: 3 },
+  { x: 3, y: 3 },
+  { x: 2, y: 3 },
+];
+const far = { x: 15, y: 13 };
+const modeGame = (mode: 'portal' | 'poison' | 'cheese', over: Partial<SnakeState> = {}): SnakeState => ({
+  ...newGame({ ...DEFAULT_CONFIG, mode }, first),
+  snake: row3,
+  dir: 'right',
+  queue: [],
+  fruits: [far],
+  poison: [],
+  cheese: null,
+  portals: null,
+  growing: 0,
+  fruitEaten: 0,
+  ...over,
+});
+
+describe('classic mode', () => {
+  it('has no portals, poison or cheese', () => {
+    const s = newGame(DEFAULT_CONFIG, first);
+    expect(s.portals).toBeNull();
+    expect(s.poison).toEqual([]);
+    expect(s.cheese).toBeNull();
+  });
+});
+
+describe('portal mode', () => {
+  it('starts with two portals that are apart, off the snake and off its row, and away from the fruit', () => {
+    for (let i = 0; i < 30; i++) {
+      const s = newGame({ ...DEFAULT_CONFIG, mode: 'portal' });
+      const [a, b] = s.portals!;
+      expect(Math.abs(a.x - b.x) + Math.abs(a.y - b.y)).toBeGreaterThanOrEqual(4);
+      const startRow = s.snake[0].y;
+      expect(a.y).not.toBe(startRow);
+      expect(b.y).not.toBe(startRow);
+      const cells = [...s.snake, ...s.fruits, a, b].map((c) => `${c.x},${c.y}`);
+      expect(new Set(cells).size).toBe(cells.length);
+    }
+  });
+
+  it('comes out of the other portal, heading the same way', () => {
+    const s = step(modeGame('portal', { portals: [{ x: 5, y: 3 }, { x: 10, y: 8 }] }));
+    expect(s.snake[0]).toEqual({ x: 10, y: 8 });
+    expect(s.dir).toBe('right');
+    expect(s.status).toBe('playing');
+    expect(s.snake).toHaveLength(3);
+  });
+
+  it('works in both directions', () => {
+    const s = step(modeGame('portal', { portals: [{ x: 10, y: 8 }, { x: 5, y: 3 }] }));
+    expect(s.snake[0]).toEqual({ x: 10, y: 8 });
+  });
+
+  it('ends the game if the snake comes out onto its own body', () => {
+    const s = step(
+      modeGame('portal', {
+        portals: [{ x: 5, y: 3 }, { x: 3, y: 3 }],
+      }),
+    );
+    expect(s.status).toBe('over');
+  });
+
+  it('never puts new fruit on a portal', () => {
+    const portals: [{ x: number; y: number }, { x: number; y: number }] = [{ x: 0, y: 0 }, { x: 9, y: 8 }];
+    const s = step(modeGame('portal', { portals, fruits: [{ x: 5, y: 3 }] }), first);
+    expect(s.fruits).toHaveLength(1);
+    expect(s.fruits[0]).not.toEqual(portals[0]);
+    expect(s.fruits[0]).not.toEqual(portals[1]);
+  });
+});
+
+describe('poison mode', () => {
+  it('starts with the poison apples apart from the snake and the fruit', () => {
+    const s = newGame({ ...DEFAULT_CONFIG, mode: 'poison' });
+    expect(s.poison).toHaveLength(POISON_COUNT);
+    const cells = [...s.snake, ...s.fruits, ...s.poison].map((c) => `${c.x},${c.y}`);
+    expect(new Set(cells).size).toBe(cells.length);
+  });
+
+  const long = [
+    { x: 6, y: 3 },
+    { x: 5, y: 3 },
+    { x: 4, y: 3 },
+    { x: 3, y: 3 },
+    { x: 2, y: 3 },
+  ];
+
+  it('shortens the snake and gives no points', () => {
+    const s = step(modeGame('poison', { snake: long, poison: [{ x: 7, y: 3 }, { x: 12, y: 12 }] }), first);
+    expect(s.snake).toHaveLength(long.length - POISON_SHRINK);
+    expect(s.snake[0]).toEqual({ x: 7, y: 3 });
+    expect(s.score).toBe(0);
+    expect(s.status).toBe('playing');
+  });
+
+  it('puts the eaten apple back somewhere else', () => {
+    const s = step(modeGame('poison', { snake: long, poison: [{ x: 7, y: 3 }, { x: 12, y: 12 }] }), first);
+    expect(s.poison).toHaveLength(POISON_COUNT);
+    expect(s.poison.some((p) => p.x === 7 && p.y === 3)).toBe(false);
+  });
+
+  it('ends the game when the snake is too short to lose the segments', () => {
+    const short = [{ x: 4, y: 3 }, { x: 3, y: 3 }];
+    const s = step(modeGame('poison', { snake: short, poison: [{ x: 5, y: 3 }, { x: 12, y: 12 }] }));
+    expect(s.status).toBe('over');
+  });
+
+  it('still lets fruit grow the snake', () => {
+    const s = step(modeGame('poison', { poison: [{ x: 12, y: 12 }, { x: 13, y: 12 }], fruits: [{ x: 5, y: 3 }] }), first);
+    expect(s.snake).toHaveLength(4);
+    expect(s.score).toBe(1);
+  });
+});
+
+describe('cheese mode', () => {
+  it('brings the cheese out after every few fruit, and only one at a time', () => {
+    let s = modeGame('cheese', { fruits: [{ x: 5, y: 3 }], fruitEaten: CHEESE_EVERY - 1 });
+    s = step(s, first);
+    expect(s.cheese).not.toBeNull();
+    expect(s.cheese!.moves).toBe(CHEESE_MOVES);
+    const cheese = s.cheese!.cell;
+    // Eating another fruit while the cheese is out does not bring a second one.
+    s = { ...s, fruits: [{ x: s.snake[0].x + 1, y: s.snake[0].y }], fruitEaten: CHEESE_EVERY * 2 - 1 };
+    s = step(s, first);
+    expect(s.cheese!.cell).toEqual(cheese);
+  });
+
+  it('does not bring the cheese out before then', () => {
+    const s = step(modeGame('cheese', { fruits: [{ x: 5, y: 3 }], fruitEaten: 0 }), first);
+    expect(s.cheese).toBeNull();
+  });
+
+  it('is worth extra points and grows the snake by that many segments over the next moves', () => {
+    let s = modeGame('cheese', { cheese: { cell: { x: 5, y: 3 }, moves: 10 } });
+    s = step(s, first);
+    expect(s.score).toBe(CHEESE_POINTS);
+    expect(s.cheese).toBeNull();
+    expect(s.snake).toHaveLength(4);
+    s = step(s, first);
+    s = step(s, first);
+    expect(s.snake).toHaveLength(3 + CHEESE_POINTS);
+    s = step(s, first);
+    expect(s.snake).toHaveLength(3 + CHEESE_POINTS);
+  });
+
+  it('goes away when its moves run out', () => {
+    let s = modeGame('cheese', { cheese: { cell: far, moves: 2 } });
+    s = step(s, first);
+    expect(s.cheese).not.toBeNull();
+    s = step(s, first);
+    expect(s.cheese).toBeNull();
   });
 });

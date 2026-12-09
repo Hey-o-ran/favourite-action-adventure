@@ -17,6 +17,11 @@ export const UPDATES: Update[] = [
   { id: 'room-names', date: '9 December 2026', title: 'Player names in rooms', points: [
     'Landlord and private blackjack rooms now show the other players by name instead of by where they sit.',
   ] },
+  { id: 'snake-modes', date: '8 December 2026', title: 'Snake modes', points: [
+    'Snake has three new modes. Pick one under Mode in the game settings.',
+    'Portal: go into one portal and come out of the other. Poison: purple apples cut your snake and score nothing. Cheese: a piece of cheese appears now and then, worth 3 points.',
+    'Each mode keeps its own best score.',
+  ] },
   { id: 'landlord-friends', date: '6 December 2026', title: 'Play Landlord with friends', points: [
     'Open Landlord and choose Play with friends to start a room. Share the room code, and two friends can join.',
     'A room can be free, or have a stake. The coins are held until the game ends, then paid out.',
