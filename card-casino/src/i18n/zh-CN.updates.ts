@@ -3,6 +3,11 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'snake-more-modes': { date: '2026年12月9日', title: '贪吃蛇再添六种模式', points: [
+    '贪吃蛇在游戏设置的“模式”里又多了六种：双子、飞翔、阴阳、和平、雕像和仙人掌。',
+    '双子模式吃到水果时蛇头蛇尾互换。飞翔模式的水果会到处跳。阴阳模式会多出一条以相反方向模仿你的蛇。和平模式不会结束游戏。雕像模式会留下石头。仙人掌模式会长出仙人掌。',
+    '每种模式都有自己的最高分。',
+  ] },
   'snake-modes': { date: '2026年12月8日', title: '贪吃蛇新模式', points: [
     '贪吃蛇有三种新模式。在游戏设置的“模式”里选择。',
     '传送门：进入一个传送门，会从另一个出来。毒苹果：紫色苹果会让蛇变短，而且不得分。奶酪：时不时出现一块奶酪，值 3 分。',

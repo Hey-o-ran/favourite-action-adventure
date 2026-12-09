@@ -18,6 +18,12 @@ export const SNAKE_SETTINGS: SettingsSchema = {
             { value: 'portal', label: 'settings.snake.mode.portal', help: 'settings.snake.mode.portal.help' },
             { value: 'poison', label: 'settings.snake.mode.poison', help: 'settings.snake.mode.poison.help' },
             { value: 'cheese', label: 'settings.snake.mode.cheese', help: 'settings.snake.mode.cheese.help' },
+            { value: 'twin', label: 'settings.snake.mode.twin', help: 'settings.snake.mode.twin.help' },
+            { value: 'winged', label: 'settings.snake.mode.winged', help: 'settings.snake.mode.winged.help' },
+            { value: 'yinyang', label: 'settings.snake.mode.yinyang', help: 'settings.snake.mode.yinyang.help' },
+            { value: 'peaceful', label: 'settings.snake.mode.peaceful', help: 'settings.snake.mode.peaceful.help' },
+            { value: 'statue', label: 'settings.snake.mode.statue', help: 'settings.snake.mode.statue.help' },
+            { value: 'cactus', label: 'settings.snake.mode.cactus', help: 'settings.snake.mode.cactus.help' },
           ],
         },
         {

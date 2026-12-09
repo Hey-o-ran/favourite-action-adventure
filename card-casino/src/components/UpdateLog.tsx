@@ -14,6 +14,11 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'snake-more-modes', date: '9 December 2026', title: 'Six more Snake modes', points: [
+    'Snake has six more modes under Mode in the game settings: Twin, Winged, Yin Yang, Peaceful, Statue and Cactus.',
+    'Twin swaps your head and tail when you eat. Winged fruit hops around. Yin Yang adds a second snake that copies you the other way. Peaceful cannot end the game. Statue leaves stones. Cactus grows cacti.',
+    'Each mode keeps its own best score.',
+  ] },
   { id: 'snake-modes', date: '8 December 2026', title: 'Snake modes', points: [
     'Snake has three new modes. Pick one under Mode in the game settings.',
     'Portal: go into one portal and come out of the other. Poison: purple apples cut your snake and score nothing. Cheese: a piece of cheese appears now and then, worth 3 points.',
