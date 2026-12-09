@@ -78,10 +78,11 @@ describe('legalMoves and applyMove', () => {
 
 describe('isOver', () => {
   it('is won when stock and hand are empty', () => {
-    expect(isOver(stateWith({ botStock: [card(2)], botHand: [card(3)] }))).toBeNull();
-    expect(isOver(stateWith({ botStock: [card(2)], botHand: [] }))).toBeNull();
+    const stillPlaying = { playerStock: [card(5)], playerHand: [] };
+    expect(isOver(stateWith({ ...stillPlaying, botStock: [card(2)], botHand: [card(3)] }))).toBeNull();
+    expect(isOver(stateWith({ ...stillPlaying, botStock: [card(2)], botHand: [] }))).toBeNull();
     expect(isOver(stateWith({ playerStock: [], playerHand: [] }))).toBe('player');
-    expect(isOver(stateWith({ botStock: [], botHand: [] }))).toBe('bot');
+    expect(isOver(stateWith({ playerStock: [card(5)], botStock: [], botHand: [] }))).toBe('bot');
   });
 });
 
