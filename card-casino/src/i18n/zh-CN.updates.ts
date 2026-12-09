@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'weekly-challenges': { date: '2026年12月9日', title: '每周挑战', points: [
+    '每周有三个新挑战，所有人都一样：一个与游玩时间有关，两个与获胜有关。',
+    '完成后点击“领取”即可获得练习币。面板就在每日奖金下方，并会显示剩余时间。',
+  ] },
   'landlord-friends': { date: '2026年12月6日', title: '和朋友一起玩地主', points: [
     '打开地主，选择“和朋友一起玩”开一个房间。把房间码发给朋友，两位朋友就能加入。',
     '房间可以免费，也可以有赌注。金币会在游戏结束前被冻结，结束后再结算。',

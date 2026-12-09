@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'weekly-challenges', date: '9 December 2026', title: 'Weekly challenges', points: [
+    'Three new challenges every week, the same for everyone: one for play time and two for wins.',
+    'Finish one and press Claim to get practice coins. The panel is under the daily bonus and shows how long is left.',
+  ] },
   { id: 'landlord-friends', date: '6 December 2026', title: 'Play Landlord with friends', points: [
     'Open Landlord and choose Play with friends to start a room. Share the room code, and two friends can join.',
     'A room can be free, or have a stake. The coins are held until the game ends, then paid out.',

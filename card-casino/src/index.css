@@ -777,3 +777,11 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .snake-keys li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .snake-keys li button { min-width: 7em; max-width: 100%; overflow-wrap: anywhere; }
 .snake .hint { margin: 0; text-align: center; overflow-wrap: anywhere; }
+.weekly-challenges { margin: 8px 0; padding: 10px 14px; border: 1px solid #ffffff22; border-radius: 12px; background: #0004; }
+.weekly-challenges h2 { margin: 0 0 4px; font-size: 1rem; color: var(--gold); }
+.weekly-challenges ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.weekly-challenges li { border: 1px solid #ffffff22; border-radius: 10px; padding: 8px 10px; }
+.weekly-challenges li.complete { border-color: var(--gold); }
+.weekly-challenges p { margin: 4px 0; overflow-wrap: anywhere; }
+.weekly-challenges progress { width: 100%; accent-color: var(--gold); }
+.weekly-challenges .challenge-claimed { color: var(--gain); font-weight: 700; }

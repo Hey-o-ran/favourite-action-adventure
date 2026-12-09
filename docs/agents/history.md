@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-09 · Claude Code (Sonnet 5.5) · backend #97 / weekly-challenges · Added the weekly challenges panel with progress, countdown and Claim buttons, in English and Chinese.
 - 2026-12-09 · Claude Code (Haiku 5.5) · #147 / speed-game · Added Speed, a two-player card race against a bot, with English and Chinese text and rules tests; full suite passes (91 files, 1,407 tests).
 - 2026-12-08 · Claude Code (Sonnet 5.5) · owner-decisions · Recorded the owner's decisions: no Snake sound, solo Landlord keeps its own rules, and the house covers the bots' stakes.
 - 2026-12-08 · Claude Code (Sonnet 5.5) · #127 / landlord-pvp-verified · Played the Landlord room API with three test accounts on the live service (free and staked games, bots, leaving, claim-win) and recorded the result; the owner then checked the screens in three browsers and they looked good.
