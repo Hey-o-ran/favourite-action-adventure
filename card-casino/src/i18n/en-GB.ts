@@ -956,6 +956,8 @@ export const enGB = {
   'landlordRoom.waitHost': 'All 3 players are in. Waiting for the host to start.',
   'landlordRoom.start': 'Start game',
   'landlordRoom.seat.you': 'You',
+  'landlordRoom.side.left': 'on your left',
+  'landlordRoom.side.right': 'on your right',
   'landlordRoom.seat.left': 'The player on your left',
   'landlordRoom.seat.right': 'The player on your right',
   'landlordRoom.cardCount': '{n} cards',
