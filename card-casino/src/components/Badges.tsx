@@ -89,6 +89,29 @@ export function Badges({ token, userId }: { token: string; userId: string }) {
   );
 }
 
+/** The badges another player has earned, from their public profile. Only earned ones are listed, and badge ids this version does not know are skipped. */
+export function EarnedBadges({ ids }: { ids: string[] }) {
+  const { t } = useI18n();
+  const known = ids.filter((id) => BADGE_TEXT[id]);
+  return (
+    <section className="badges" aria-labelledby="badges-title">
+      <h2 id="badges-title">{t('badges.title')}</h2>
+      {known.length === 0 ? (
+        <p>{t('badges.noneYet')}</p>
+      ) : (
+        <ul className="badge-list">
+          {known.map((id) => (
+            <li key={id} className="badge earned">
+              <h3>{t(BADGE_TEXT[id].name)}</h3>
+              <p>{t(BADGE_TEXT[id].description)}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 function BadgeItem({ state: { def, progress, earned }, isNew }: { state: BadgeState; isNew: boolean }) {
   const { t } = useI18n();
   const text = BADGE_TEXT[def.id];

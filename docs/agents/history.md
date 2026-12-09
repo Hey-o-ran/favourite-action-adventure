@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-09 · Claude Code (Sonnet 5.5) · backend #105 / profile-badges · Showed earned badges on other players' profiles, with English and Chinese text and a What's new entry.
 - 2026-12-08 · Claude Code (Sonnet 5.5) · owner-decisions · Recorded the owner's decisions: no Snake sound, solo Landlord keeps its own rules, and the house covers the bots' stakes.
 - 2026-12-08 · Claude Code (Sonnet 5.5) · #127 / landlord-pvp-verified · Played the Landlord room API with three test accounts on the live service (free and staked games, bots, leaving, claim-win) and recorded the result; the owner then checked the screens in three browsers and they looked good.
 - 2026-12-06 · Claude Code (Sonnet 5.5) · #134 / landlord-pvp-bots · Let the Landlord room host start with bots in the empty seats (backend #92), with a Bot tag, new wording and a Rules update, in English and Chinese.

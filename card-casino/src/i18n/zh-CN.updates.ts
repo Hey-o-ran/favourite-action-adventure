@@ -3,6 +3,9 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'profile-badges': { date: '2026年12月9日', title: '玩家资料里的徽章', points: [
+    '打开其他玩家的资料，就能看到他们获得的徽章。',
+  ] },
   'landlord-friends': { date: '2026年12月6日', title: '和朋友一起玩地主', points: [
     '打开地主，选择“和朋友一起玩”开一个房间。把房间码发给朋友，两位朋友就能加入。',
     '房间可以免费，也可以有赌注。金币会在游戏结束前被冻结，结束后再结算。',

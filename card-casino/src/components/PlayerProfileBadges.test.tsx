@@ -45,4 +45,23 @@ describe('badges on a profile', () => {
     expect(screen.queryByRole('heading', { name: 'Badges' })).toBeNull();
     expect(getMyStats).not.toHaveBeenCalled();
   });
+
+  it('lists the badges another player has earned, and skips ids it does not know', async () => {
+    vi.mocked(getPlayerProfile).mockResolvedValue({
+      displayName: 'Ada',
+      createdAt: '2025-01-01T12:00:00Z',
+      lastSeenAt: null,
+      badges: ['first-win', 'time-1h', 'from-the-future'],
+    });
+    renderProfile('ada');
+    expect(await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 })).toBeVisible();
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2);
+    expect(getMyStats).not.toHaveBeenCalled();
+  });
+
+  it('says so when another player has no badges yet', async () => {
+    vi.mocked(getPlayerProfile).mockResolvedValue({ displayName: 'Ada', createdAt: '2025-01-01T12:00:00Z', lastSeenAt: null, badges: [] });
+    renderProfile('ada');
+    expect(await screen.findByText('No badges yet.', undefined, { timeout: 5000 })).toBeVisible();
+  });
 });

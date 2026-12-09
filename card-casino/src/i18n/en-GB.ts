@@ -494,6 +494,7 @@ export const enGB = {
   'profile.unknown': 'Unknown',
   'profile.online': 'Online now',
   'badges.title': 'Badges',
+  'badges.noneYet': 'No badges yet.',
   'badges.loading': 'Loading badges…',
   'badges.failed': 'Could not load badges.',
   'badges.progress': '{value} of {target}',

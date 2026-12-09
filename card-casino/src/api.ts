@@ -272,6 +272,8 @@ export interface PlayerProfileData {
   displayName: string;
   createdAt: string;
   lastSeenAt: string | null;
+  /** The badge ids the player has earned. Missing from an older server. */
+  badges?: string[];
 }
 
 export const getPlayerProfile = async (token: string, userId: string) =>

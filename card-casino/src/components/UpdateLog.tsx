@@ -14,6 +14,9 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'profile-badges', date: '9 December 2026', title: 'Badges on player profiles', points: [
+    "Open another player's profile to see the badges they have earned.",
+  ] },
   { id: 'landlord-friends', date: '6 December 2026', title: 'Play Landlord with friends', points: [
     'Open Landlord and choose Play with friends to start a room. Share the room code, and two friends can join.',
     'A room can be free, or have a stake. The coins are held until the game ends, then paid out.',

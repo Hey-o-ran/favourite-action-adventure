@@ -491,6 +491,7 @@ export const zhCN: Record<MessageKey, string> = {
   'profile.unknown': '未知',
   'profile.online': '当前在线',
   'badges.title': '徽章',
+  'badges.noneYet': '还没有徽章。',
   'badges.loading': '正在加载徽章…',
   'badges.failed': '无法加载徽章。',
   'badges.progress': '{value} / {target}',
