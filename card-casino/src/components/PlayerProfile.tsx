@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { ApiError, getPlayerProfile, getPublicPlayerProfile, type PlayerProfileData } from '../api';
 import { useI18n } from '../i18n';
 import { useSession } from '../session';
-import { Badges } from './Badges';
+import { Badges, EarnedBadges } from './Badges';
 
 export type ProfileTarget = { id: string; kind: 'account' | 'public' };
 export const OpenPlayerProfile = createContext<((target: ProfileTarget) => void) | null>(null);
@@ -65,6 +65,7 @@ export function PlayerProfile({ target: { id, kind }, onBack }: { target: Profil
         </dl>
       )}
       {profile && kind === 'account' && id === session.user.userId && <Badges token={session.idToken} userId={session.user.userId} />}
+      {profile && !(kind === 'account' && id === session.user.userId) && profile.badges && <EarnedBadges ids={profile.badges} />}
     </main>
   );
 }

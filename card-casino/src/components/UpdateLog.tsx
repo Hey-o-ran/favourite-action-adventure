@@ -14,6 +14,9 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'profile-badges', date: '9 December 2026', title: 'Badges on player profiles', points: [
+    "Open another player's profile to see the badges they have earned.",
+  ] },
   { id: 'snake-more-modes', date: '9 December 2026', title: 'Six more Snake modes', points: [
     'Snake has six more modes under Mode in the game settings: Twin, Winged, Yin Yang, Peaceful, Statue and Cactus.',
     'Twin swaps your head and tail when you eat. Winged fruit hops around. Yin Yang adds a second snake that copies you the other way. Peaceful cannot end the game. Statue leaves stones. Cactus grows cacti.',
