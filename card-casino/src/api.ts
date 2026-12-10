@@ -713,3 +713,13 @@ export const getFriends = async (token: string) =>
 export const changeFriend = async (token: string, userId: string, action: FriendAction) => {
   await request('POST', '/v1/me/friends', { userId, action }, token);
 };
+
+export type CosmeticKind = 'cardFace' | 'cardBack' | 'tableTheme';
+export interface Cosmetic { kind: CosmeticKind; id: string; level?: number; unlocked: boolean }
+export interface Cosmetics { current: Partial<Record<CosmeticKind, string>>; level: number; items: Cosmetic[] }
+
+export const getCosmetics = async (token: string) =>
+  (await request<Cosmetics>('GET', '/v1/me/cosmetics', undefined, token))!;
+export const chooseCosmetic = async (token: string, kind: CosmeticKind, id: string) => {
+  await request('PUT', '/v1/me/cosmetics', { kind, id }, token);
+};

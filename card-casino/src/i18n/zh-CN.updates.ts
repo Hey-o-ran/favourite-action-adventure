@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'shop': { date: '2026年12月11日', title: '商店', points: [
+    '从菜单打开“商店”，可以挑选牌面、牌背和牌桌主题。总等级越高，解锁越多。',
+    '你的选择会保存到账户，换设备也能用。',
+  ] },
   'friends': { date: '2026年12月10日', title: '好友', points: [
     '从菜单打开“好友”，可以添加玩家、处理请求和查看好友。',
     '要添加某人，请向对方要玩家编号，再发送请求。',

@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'shop', date: '11 December 2026', title: 'The shop', points: [
+    'Open Shop from the menu to pick card fronts, card backs and table themes. Higher overall levels unlock more.',
+    'Your choices are saved to your account, so they follow you to other devices.',
+  ] },
   { id: 'friends', date: '10 December 2026', title: 'Friends', points: [
     'Open Friends from the menu to add players, answer requests and see your friends.',
     'To add someone, ask them for their player ID and send them a request.',
