@@ -610,6 +610,42 @@ export const leaveLandlordRoom = async (token: string, code: string) =>
 export const claimLandlordForfeit = async (token: string, code: string) =>
   (await request<LandlordRoomView>('POST', landlordRoomPath(code) + '/claim-forfeit', undefined, token))!;
 
+/** One finished private blackjack match, from your side. Opponents are shown by display name only. */
+export interface BlackjackMatch {
+  /** When it ended, in milliseconds since 1970. */
+  endedAt: number;
+  mode: string;
+  /** Practice coins each player put in. 0 for free play. */
+  stake: number;
+  opponent: string;
+  result: 'win' | 'loss' | 'draw';
+  outcome: 'won' | 'split' | 'forfeit' | 'refunded';
+  scores: { you: number; opponent: number };
+  rounds: number;
+  /** Net practice coins: positive for a win, negative for a loss, 0 for free play and draws. */
+  coins: number;
+}
+export interface BlackjackMatchPage {
+  matches: BlackjackMatch[];
+  /** Pass this back as the cursor for the next, older page. Absent on the last page. */
+  next?: string;
+}
+/** Your record against one opponent. */
+export interface BlackjackOpponent {
+  opponent: string;
+  matches: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  /** Net practice coins won from them. */
+  coins: number;
+  lastPlayedAt: number;
+}
+export const getBlackjackMatches = async (token: string, cursor?: string) =>
+  (await request<BlackjackMatchPage>('GET', '/v1/me/blackjack/matches' + (cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''), undefined, token))!;
+export const getBlackjackOpponents = async (token: string) =>
+  (await request<{ opponents: BlackjackOpponent[] }>('GET', '/v1/me/blackjack/opponents', undefined, token))!;
+
 export type Wallet = 'practice' | 'ranked';
 
 export interface WalletStatementPage {

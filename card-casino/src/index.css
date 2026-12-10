@@ -791,3 +791,8 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .snake-mirror { fill: #a855f7; }
 .snake-mirror-head { fill: #d8b4fe; }
 .snake-wing { stroke: #fde68a; stroke-width: 0.1; stroke-linecap: round; fill: none; }
+.blackjack-history ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.blackjack-history li { border: 1px solid #ffffff22; border-radius: 10px; padding: 8px 10px; background: #0003; }
+.blackjack-history li.win { border-color: var(--gain); }
+.blackjack-history p { margin: 2px 0; overflow-wrap: anywhere; }
+.blackjack-history h3 { margin: 12px 0 4px; }
