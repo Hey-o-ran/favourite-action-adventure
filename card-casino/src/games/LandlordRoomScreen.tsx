@@ -5,6 +5,7 @@ import {
   claimLandlordForfeit,
   claimableAtOf,
   createLandlordRoom,
+  dismissInvite,
   getLandlordRoom,
   joinLandlordRoom,
   leaveLandlordRoom,
@@ -13,7 +14,9 @@ import {
   type LandlordPreview,
   type LandlordRoomView,
 } from '../api';
+import { InviteFriend } from '../components/InviteFriend';
 import { LandlordCardView } from '../components/LandlordCardView';
+import { RoomInvites } from '../components/RoomInvites';
 import { useI18n, type MessageKey } from '../i18n';
 import { useRoomPolling } from '../useRoomPolling';
 import {
@@ -263,6 +266,13 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
       <section className="table landlord-room" aria-label={t('landlordRoom.title')}>
         {message && <p role="alert" className="landlord-room-message">{t(message)}</p>}
 
+        <RoomInvites token={token} game="landlord" active={active} busy={busy} canAfford={(s) => escrowOf(s) <= balance} onUnauthorized={onUnauthorized}
+          onJoin={(invited) => void submit(async () => {
+            const joined = await joinLandlordRoom(token, invited);
+            dismissInvite(token, 'landlord', invited).catch(() => {});
+            return joined;
+          }, { coins: true })} />
+
         <div className="landlord-room-panel">
           <h3>{t('landlordRoom.create.title')}</h3>
           <p className="hint">{t('landlordRoom.needThree')}</p>
@@ -395,6 +405,7 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
           <p className="hint">
             {room.stake === 0 ? t('landlordRoom.heldFree') : t('landlordRoom.held', { stake: room.stake, escrow: room.escrow.toLocaleString() })}
           </p>
+          {room.players.length < SEATS && <InviteFriend token={token} game="landlord" code={room.code} onUnauthorized={onUnauthorized} />}
           <ul className="landlord-room-seats" aria-label={t('landlordRoom.players')}>
             {Array.from({ length: SEATS }, (_, seat) => (
               <li key={seat}>

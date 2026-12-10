@@ -828,3 +828,6 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .swatch.cardBack-gold-filigree { background: repeating-linear-gradient(45deg, transparent 0 5px, #fde68a99 5px 7px), repeating-linear-gradient(-45deg, #92600a 0 5px, #b8860b 5px 7px); }
 .swatch[class*="tableTheme-"] { width: 56px; border-color: #3a2412; background: radial-gradient(ellipse at center, var(--felt), var(--felt-dark)); }
 .swatch.tableTheme-marble { background: linear-gradient(115deg, transparent 40%, #ffffff1f 41%, transparent 44%), linear-gradient(160deg, #475569, #1f2937); }
+.invite-friend ul, .room-invites ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.invite-friend li, .room-invites li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #ffffff22; border-radius: 10px; padding: 8px 10px; background: #0003; overflow-wrap: anywhere; }
+.invite-actions { display: flex; flex-wrap: wrap; gap: 8px; }
