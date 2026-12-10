@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'friends': { date: '2026年12月10日', title: '好友', points: [
+    '从菜单打开“好友”，可以添加玩家、处理请求和查看好友。',
+    '要添加某人，请向对方要玩家编号，再发送请求。',
+  ] },
   'weekly-challenges': { date: '2026年12月9日', title: '每周挑战', points: [
     '每周有三个新挑战，所有人都一样：一个与游玩时间有关，两个与获胜有关。',
     '完成后点击“领取”即可获得练习币。面板就在每日奖金下方，并会显示剩余时间。',
