@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'leaderboard-tabs': { date: '2026年12月9日', title: '赢取榜和地主榜', points: [
+    '排行榜多了两个标签页。“赢取”按玩家在游戏中赢得的金币排名，可选本周或全部时间，练习币或排位币。',
+    '“地主”按和朋友一起玩地主赢得的金币或局数排名。只统计从现在开始的对局。',
+  ] },
   'profile-badges': { date: '2026年12月9日', title: '玩家资料里的徽章', points: [
     '打开其他玩家的资料，就能看到他们获得的徽章。',
   ] },
