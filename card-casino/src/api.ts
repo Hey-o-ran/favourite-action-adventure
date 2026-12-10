@@ -713,3 +713,16 @@ export const getFriends = async (token: string) =>
 export const changeFriend = async (token: string, userId: string, action: FriendAction) => {
   await request('POST', '/v1/me/friends', { userId, action }, token);
 };
+
+/** An invite to a friend's room, or to a rematch. `expiresAt` is in seconds since 1970. */
+export type InviteGame = 'blackjack' | 'landlord';
+export interface RoomInvite { game: InviteGame; code: string; from: string; fromName: string; stake: number; createdAt: string; expiresAt: number }
+
+export const getInvites = async (token: string) =>
+  (await request<{ invites: RoomInvite[] }>('GET', '/v1/me/invites', undefined, token))!;
+export const sendInvite = async (token: string, friendId: string, game: InviteGame, code: string) => {
+  await request('POST', '/v1/me/invites', { friendId, game, code }, token);
+};
+export const dismissInvite = async (token: string, game: InviteGame, code: string) => {
+  await request('POST', `/v1/me/invites/${game}/${encodeURIComponent(code)}/dismiss`, undefined, token);
+};

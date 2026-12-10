@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'room-invites', date: '10 December 2026', title: 'Invite friends to a room', points: [
+    'While you wait in a Landlord or private blackjack room, press Invite friend to ask a friend to join.',
+    'Invites for you appear in the same game, on the screen where you create or join a room.',
+  ] },
   { id: 'friends', date: '10 December 2026', title: 'Friends', points: [
     'Open Friends from the menu to add players, answer requests and see your friends.',
     'To add someone, ask them for their player ID and send them a request.',

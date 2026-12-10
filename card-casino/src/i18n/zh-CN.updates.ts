@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'room-invites': { date: '2026年12月10日', title: '邀请好友进房间', points: [
+    '在地主或私人二十一点房间等待时，点击“邀请好友”叫好友加入。',
+    '给你的邀请会出现在对应游戏里创建或加入房间的页面。',
+  ] },
   'friends': { date: '2026年12月10日', title: '好友', points: [
     '从菜单打开“好友”，可以添加玩家、处理请求和查看好友。',
     '要添加某人，请向对方要玩家编号，再发送请求。',
