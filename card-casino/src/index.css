@@ -785,3 +785,22 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .weekly-challenges p { margin: 4px 0; overflow-wrap: anywhere; }
 .weekly-challenges progress { width: 100%; accent-color: var(--gold); }
 .weekly-challenges .challenge-claimed { color: var(--gain); font-weight: 700; }
+.snake-portal circle { fill: none; stroke-width: 0.12; }
+.snake-portal-0 circle { stroke: #38bdf8; }
+.snake-portal-1 circle { stroke: #fb923c; stroke-dasharray: 0.25 0.12; }
+.snake-poison circle { fill: #7e22ce; }
+.snake-poison path { stroke: #f5f3ff; stroke-width: 0.14; stroke-linecap: round; fill: none; }
+.snake-cheese { fill: #facc15; stroke: #a16207; stroke-width: 0.06; stroke-linejoin: round; }
+.snake-cheese.fading { animation: snake-cheese-blink 0.5s steps(2, jump-none) infinite; }
+@keyframes snake-cheese-blink { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .snake-cheese.fading { animation: none; opacity: 0.6; } }
+.snake-stone { fill: #9ca3af; stroke: #4b5563; stroke-width: 0.06; }
+.snake-cactus { stroke: #65a30d; stroke-width: 0.16; stroke-linecap: round; fill: none; }
+.snake-mirror { fill: #a855f7; }
+.snake-mirror-head { fill: #d8b4fe; }
+.snake-wing { stroke: #fde68a; stroke-width: 0.1; stroke-linecap: round; fill: none; }
+.blackjack-history ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.blackjack-history li { border: 1px solid #ffffff22; border-radius: 10px; padding: 8px 10px; background: #0003; }
+.blackjack-history li.win { border-color: var(--gain); }
+.blackjack-history p { margin: 2px 0; overflow-wrap: anywhere; }
+.blackjack-history h3 { margin: 12px 0 4px; }

@@ -303,6 +303,8 @@ export interface PlayerProfileData {
   displayName: string;
   createdAt: string;
   lastSeenAt: string | null;
+  /** The badge ids the player has earned. Missing from an older server. */
+  badges?: string[];
 }
 
 export const getPlayerProfile = async (token: string, userId: string) =>
@@ -319,6 +321,33 @@ export interface LeaderboardResponse {
   /** How many approved players there are in all. */
   total: number;
 }
+
+/** The coins players won from games (not their balance), and the Landlord boards. Same shape for all of them. */
+export type WinningsPeriod = 'week' | 'all';
+export type WinningsWallet = 'practice' | 'ranked';
+export type LandlordBoardBy = 'coins' | 'wins';
+export interface WinningsEntry {
+  rank: number;
+  displayName: string;
+  /** Net coins won in the period (can be negative), or hands won on the Landlord wins board. */
+  won: number;
+  verified?: boolean;
+}
+export interface WinningsBoardResponse {
+  period: WinningsPeriod;
+  wallet: WinningsWallet | 'landlord';
+  /** The Monday (UTC) the week started, like 2026-12-07. Only for the weekly boards. */
+  weekOf?: string;
+  entries: WinningsEntry[];
+  /** The caller's own place, even outside the top. Absent if they have nothing on the board. */
+  you?: WinningsEntry;
+  total: number;
+}
+
+export const getWinningsBoard = async (token: string, period: WinningsPeriod = 'week', wallet: WinningsWallet = 'practice') =>
+  (await request<WinningsBoardResponse>('GET', `/v1/leaderboard/winnings?period=${period}&wallet=${wallet}`, undefined, token))!;
+export const getLandlordBoard = async (token: string, period: WinningsPeriod = 'week', by: LandlordBoardBy = 'coins') =>
+  (await request<WinningsBoardResponse>('GET', `/v1/leaderboard/landlord?period=${period}&by=${by}`, undefined, token))!;
 
 // ---- The admin's player log, and big wins
 
@@ -438,6 +467,8 @@ export interface PrivateBlackjackRoom {
   code: string;
   host: string;
   guest?: string;
+  /** The host's and the guest's display names, in that order. Missing from an older server, and rooms made before names existed say "Player". */
+  playerNames?: string[];
   mode: PrivateBlackjackMode;
   expiresAt: number;
   /** Practice coins each player put in. 0 for a free room. */
@@ -546,6 +577,8 @@ export interface LandlordRoomView {
   code: string;
   host: string;
   players: string[];
+  /** Display names in seat order, like `players`. Bots say "Bot", and a room made before names existed says "Player". Missing from an older server. */
+  playerNames?: string[];
   /** The caller's seat, or -1 if they are not in the room. */
   seat: number;
   /** Practice coins per point. 0 for a free room. */
@@ -607,6 +640,42 @@ export const leaveLandlordRoom = async (token: string, code: string) =>
 /** Ends the match in the caller's favour when the player who must act has been idle for two minutes; earlier, it fails with TOO_EARLY. */
 export const claimLandlordForfeit = async (token: string, code: string) =>
   (await request<LandlordRoomView>('POST', landlordRoomPath(code) + '/claim-forfeit', undefined, token))!;
+
+/** One finished private blackjack match, from your side. Opponents are shown by display name only. */
+export interface BlackjackMatch {
+  /** When it ended, in milliseconds since 1970. */
+  endedAt: number;
+  mode: string;
+  /** Practice coins each player put in. 0 for free play. */
+  stake: number;
+  opponent: string;
+  result: 'win' | 'loss' | 'draw';
+  outcome: 'won' | 'split' | 'forfeit' | 'refunded';
+  scores: { you: number; opponent: number };
+  rounds: number;
+  /** Net practice coins: positive for a win, negative for a loss, 0 for free play and draws. */
+  coins: number;
+}
+export interface BlackjackMatchPage {
+  matches: BlackjackMatch[];
+  /** Pass this back as the cursor for the next, older page. Absent on the last page. */
+  next?: string;
+}
+/** Your record against one opponent. */
+export interface BlackjackOpponent {
+  opponent: string;
+  matches: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  /** Net practice coins won from them. */
+  coins: number;
+  lastPlayedAt: number;
+}
+export const getBlackjackMatches = async (token: string, cursor?: string) =>
+  (await request<BlackjackMatchPage>('GET', '/v1/me/blackjack/matches' + (cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''), undefined, token))!;
+export const getBlackjackOpponents = async (token: string) =>
+  (await request<{ opponents: BlackjackOpponent[] }>('GET', '/v1/me/blackjack/opponents', undefined, token))!;
 
 export type Wallet = 'practice' | 'ranked';
 

@@ -89,6 +89,47 @@ describe('Snake', () => {
     expect(screen.queryByText(/Game over/)).not.toBeInTheDocument();
   });
 
+  it('draws the extras of each mode on the board, and nothing extra in classic', () => {
+    const { container } = render(<Snake />);
+    const count = (sel: string) => container.querySelectorAll(sel).length;
+    expect(count('.snake-portal, .snake-poison, .snake-cheese')).toBe(0);
+    openSettings();
+    expect(screen.getByRole('radio', { name: /Classic/ })).toBeChecked();
+    fireEvent.click(screen.getByRole('radio', { name: /Portal/ }));
+    expect(count('.snake-portal')).toBe(2);
+    fireEvent.click(screen.getByRole('radio', { name: /Poison/ }));
+    expect(count('.snake-portal')).toBe(0);
+    expect(count('.snake-poison')).toBe(2);
+    fireEvent.click(screen.getByRole('radio', { name: /Cheese/ }));
+    expect(count('.snake-poison')).toBe(0);
+    fireEvent.click(screen.getByRole('radio', { name: /Yin Yang/ }));
+    expect(count('.snake-mirror-head')).toBe(1);
+    expect(count('.snake-mirror')).toBe(2);
+    fireEvent.click(screen.getByRole('radio', { name: /Winged/ }));
+    expect(count('.snake-wing')).toBe(1);
+    fireEvent.click(screen.getByRole('radio', { name: /Classic/ }));
+    expect(count('.snake-portal, .snake-poison, .snake-cheese, .snake-mirror, .snake-wing')).toBe(0);
+  });
+
+  it('shows the wrapped border in Peaceful whatever the wall setting', () => {
+    const { container } = render(<Snake />);
+    openSettings();
+    expect(container.querySelector('.snake-board.solid')).not.toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: /Peaceful/ }));
+    expect(container.querySelector('.snake-board.wrap')).not.toBeNull();
+  });
+
+  it('keeps a separate best score for each mode, and the classic best as it was saved before the modes', () => {
+    window.localStorage.setItem('snake.best', JSON.stringify({ 'solid-regular-normal-1': 7, 'solid-regular-normal-1-portal': 4 }));
+    render(<Snake />);
+    expect(screen.getByText('Best: 7')).toBeInTheDocument();
+    openSettings();
+    fireEvent.click(screen.getByRole('radio', { name: /Portal/ }));
+    expect(screen.getByText('Best: 4')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /Poison/ }));
+    expect(screen.getByText('Best: 0')).toBeInTheDocument();
+  });
+
   it('keeps a separate best score for each mix of settings', () => {
     window.localStorage.setItem('snake.best', JSON.stringify({ 'solid-regular-normal-1': 7 }));
     render(<Snake />);

@@ -5,6 +5,7 @@ import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
 import { LandlordModes } from './games/LandlordRoomScreen';
 import { Klondike } from './games/Klondike';
+import { LiarsDiceGame } from './games/LiarsDiceGame';
 import { Mahjong } from './games/Mahjong';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
@@ -25,6 +26,7 @@ import { UpdateLog } from './components/UpdateLog';
 import { DisplayName } from './components/DisplayName';
 import { AdminPanel } from './components/AdminPanel';
 import { AdminGate } from './components/AdminGate';
+import { BlackjackHistory } from './components/BlackjackHistory';
 import { WalletBalance, WalletStatement } from './components/WalletStatement';
 import { OpenPlayerProfile, PlayerName, PlayerProfile, type ProfileTarget } from './components/PlayerProfile';
 import { Leaderboard } from './components/Leaderboard';
@@ -247,6 +249,21 @@ const GAMES: GameEntry[] = [
     Component: Slots,
   },
   {
+    id: 'liars-dice',
+    name: "Liar's Dice",
+    blurb: 'Bid on hidden dice and challenge the bots.',
+    category: 'Non-card games',
+    origin: UNCLEAR_ORIGIN,
+    originNote: 'A bluffing game played with hidden dice in many places around the world.',
+    players: '3+ players',
+    type: 'Dice and bluffing',
+    skill: 'Mix of both',
+    difficulty: 'Medium',
+    popularity: 16,
+    length: 10,
+    Component: LiarsDiceGame,
+  },
+  {
     id: 'mahjong',
     name: 'Mahjong Solitaire',
     blurb: 'Match free tiles and clear the board.',
@@ -335,16 +352,16 @@ export function App() {
   };
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<SortOrder>('default');
-  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement'>('game');
+  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
-  // Mahjong has no server stats entry yet; do not send unsupported playtime reports.
-  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'mahjong' && activeId !== 'speed');
+  // Liar's Dice, Mahjong and Speed have no server stats entry yet; do not send unsupported playtime reports.
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'liars-dice' && activeId !== 'mahjong' && activeId !== 'speed');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
   /** Clicking the button for the page you're already on takes you back to the games. */
-  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement') => setView((v) => (v === target ? 'game' : target));
+  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history') => setView((v) => (v === target ? 'game' : target));
   /** The games with their names, blurbs and history in the chosen language. The facts stay as they are: filters match on them. */
   const games = GAMES.map((g) => ({
     ...g,
@@ -355,7 +372,7 @@ export function App() {
   const active = games.find((g) => g.id === activeId)!;
 
   /** Everything that used to sit along the top of the screen. The page you're on turns into "Back to game". */
-  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance' | 'statement', label: string): MenuItem => ({
+  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history', label: string): MenuItem => ({
     id: target,
     label: view === target ? t('menu.back') : label,
     current: view === target,
@@ -370,6 +387,7 @@ export function App() {
     page('display-name', t('nameChange.title')),
     page('appearance', t('appearance.title')),
     page('statement', t('wallet.title')),
+    page('blackjack-history', t('blackjackHistory.title')),
     ...(session.user.isAdmin ? [page('admin', t('menu.admin'))] : []),
     ...LANGUAGES.map(
       ({ id, label }, i): MenuItem => ({
@@ -416,6 +434,7 @@ export function App() {
       <CardAppearance visible={view === 'appearance'} />
       {view === 'leaderboard' && <Leaderboard />}
       {view === 'statement' && <WalletStatement token={session.idToken} />}
+      {view === 'blackjack-history' && <BlackjackHistory />}
       {view === 'admin' && session.user.isAdmin && (adminUnlocked ? <AdminPanel /> : <AdminGate onUnlock={() => setAdminUnlocked(true)} onCancel={() => setView('game')} />)}
 
       {/* The game view stays mounted (just hidden) while rules show, so an unfinished hand isn't lost. */}
