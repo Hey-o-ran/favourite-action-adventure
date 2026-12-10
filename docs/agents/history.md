@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-10 · Claude Code (Sonnet 5.5) · #158 / friends · Added the Friends screen (add by player ID, accept, decline, remove) in English and Chinese, with tests.
 - 2026-12-09 · Claude Code (Sonnet 5.5) · backend #97 / weekly-challenges · Added the weekly challenges panel with progress, countdown and Claim buttons, in English and Chinese.
 - 2026-12-09 · Claude Code (Sonnet 5.5) · backend #64, #102 / leaderboards · Added the Winnings and Landlord tabs to the leaderboard, with English and Chinese text and a What's new entry.
 - 2026-12-09 · Claude Code (Sonnet 5.5) · #146 / snake-modes-2 · Added six more Snake modes (Twin, Winged, Yin Yang, Peaceful, Statue, Cactus) with English and Chinese text, rules and a What's new entry.

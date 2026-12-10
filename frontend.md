@@ -129,3 +129,6 @@ The first change is scoped to game navigation CSS, not individual game tables. S
 - [ ] If the backend puts the idle deadline on the room response (`claimableAt`, now only in the `TOO_EARLY` error), start the claim countdown without needing one failed claim first (battle-bricks-backliners #52).
 - [ ] Once the password reset routes (battle-bricks-backliners PR #71) are deployed, reset a real account's password in English and Chinese: the email arrives, a wrong and an expired code show their messages, and the new password logs in (battle-bricks-backliners #72).
 - [ ] Once battle-bricks-backliners PR #74 is deployed, claim the daily bonus on the live site in English and Chinese: the balance goes up, the streak shows, and the admin log lists the claim (battle-bricks-backliners #75).
+
+- [ ] Friends: adding someone needs their long player ID, because only that works with the friends API. Add friend by name or from the leaderboard needs a backend change first.
+- [ ] Friends: there is no way to cancel a request you sent; the API does not support it yet.

@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'friends', date: '10 December 2026', title: 'Friends', points: [
+    'Open Friends from the menu to add players, answer requests and see your friends.',
+    'To add someone, ask them for their player ID and send them a request.',
+  ] },
   { id: 'weekly-challenges', date: '9 December 2026', title: 'Weekly challenges', points: [
     'Three new challenges every week, the same for everyone: one for play time and two for wins.',
     'Finish one and press Claim to get practice coins. The panel is under the daily bonus and shows how long is left.',

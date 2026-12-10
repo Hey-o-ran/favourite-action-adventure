@@ -703,3 +703,13 @@ export const getPlayerUpdate = async (token: string) =>
   (await request<{ update: PlayerUpdate | null }>('GET', '/v1/me/update', undefined, token))!;
 export const dismissPlayerUpdate = async (token: string, version: string) =>
   request<void>('POST', `/v1/me/update/${encodeURIComponent(version)}/dismiss`, undefined, token);
+
+export type FriendState = 'incoming' | 'outgoing' | 'accepted';
+export type FriendAction = 'send' | 'accept' | 'decline' | 'remove';
+export interface FriendConnection { userId: string; state: FriendState }
+
+export const getFriends = async (token: string) =>
+  (await request<{ connections: FriendConnection[] }>('GET', '/v1/me/friends', undefined, token))!;
+export const changeFriend = async (token: string, userId: string, action: FriendAction) => {
+  await request('POST', '/v1/me/friends', { userId, action }, token);
+};
