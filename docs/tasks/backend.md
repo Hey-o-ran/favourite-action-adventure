@@ -9,7 +9,7 @@ Format: `- [ ] <task>, found while working on #<issue>`
 - [x] API: change username. An endpoint to change a display name, with a uniqueness check, length and character rules, and a limit on how often it can change (cost or cooldown still to decide). Owner idea, no issue yet; see `FEATURE-CHECKLIST.md`, "Account and profile". Built in battle-bricks-backliners #46 (PR #47, in review); the frontend half is #83.
 - [ ] Decide the final price of a name change: 1000 practice coins is a placeholder (`NAME_CHANGE_COST` in the backend's `src/names.ts`). Owner decision, found while working on battle-bricks-backliners #46.
 - [ ] API: last-seen tracking (at most one write per player every 5 minutes) and a signed-in public profile route for active players, found while grilling the player profile design. Backend issue battle-bricks-backliners #56; frontend half is favourite-action-adventure #95.
-- [ ] Landlord room view: include the players' display names (`playerNames`, same order as `players`) so the table can name the two opponents without extra requests (battle-bricks-backliners #91, frontend favourite-action-adventure #127).
+- [x] Landlord and blackjack room views include the players' display names (`playerNames`, same order as `players`; battle-bricks-backliners #91 / PR #98). The frontend shows them.
 - [ ] Landlord PvP: match history (battle-bricks-backliners #85). Server bots for empty seats (#84) are done; the owner confirmed on 2026-12-08 that the house covers the bots' stakes.
 - [ ] Private blackjack: expose authenticated room routes after backend PR #26, add rate limits and DynamoDB integration tests, and connect authoritative match state (battle-bricks-backliners #28, #31).
 

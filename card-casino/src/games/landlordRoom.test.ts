@@ -24,6 +24,7 @@ import {
   roomStage,
   saveRoom,
   seatLabel,
+  seatName,
   serverCardId,
 } from './landlordRoom';
 
@@ -263,5 +264,18 @@ describe('remembering the room', () => {
   it('ignores a saved value that is not a room code', () => {
     window.localStorage.setItem('card-casino.landlord.room.u1', 'not a code');
     expect(loadSavedRoom('u1')).toBeNull();
+  });
+});
+
+describe('seatName', () => {
+  it('gives the name a player sat down with', () => {
+    expect(seatName(room({ playerNames: ['Ada', 'Bo', 'Cy'] }), 1)).toBe('Bo');
+  });
+
+  it('gives nothing for a missing, blank or stand-in name, or for a bot', () => {
+    expect(seatName(room(), 0)).toBeUndefined();
+    expect(seatName(room({ playerNames: ['  ', 'Player', 'Bot'], players: ['u0', 'u1', 'bot:1'] }), 0)).toBeUndefined();
+    expect(seatName(room({ playerNames: ['  ', 'Player', 'Bot'], players: ['u0', 'u1', 'bot:1'] }), 1)).toBeUndefined();
+    expect(seatName(room({ playerNames: ['  ', 'Player', 'Bot'], players: ['u0', 'u1', 'bot:1'] }), 2)).toBeUndefined();
   });
 });

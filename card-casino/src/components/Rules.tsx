@@ -417,7 +417,7 @@ export function Rules({ games, gameId, onSelect, filters, onFiltersChange, sort,
     snake: (
       <Section title={title('snake')} diagram={<SnakeDiagram />}>
         <h3>{t('rules.how')}</h3>
-        <Items prefix="rules.snake.how" count={5} />
+        <Items prefix="rules.snake.how" count={7} />
         <h3>{t('rules.tips')}</h3>
         <Items prefix="rules.snake.tip" count={3} />
       </Section>

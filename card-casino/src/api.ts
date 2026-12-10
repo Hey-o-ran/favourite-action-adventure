@@ -272,6 +272,8 @@ export interface PlayerProfileData {
   displayName: string;
   createdAt: string;
   lastSeenAt: string | null;
+  /** The badge ids the player has earned. Missing from an older server. */
+  badges?: string[];
 }
 
 export const getPlayerProfile = async (token: string, userId: string) =>
@@ -434,6 +436,8 @@ export interface PrivateBlackjackRoom {
   code: string;
   host: string;
   guest?: string;
+  /** The host's and the guest's display names, in that order. Missing from an older server, and rooms made before names existed say "Player". */
+  playerNames?: string[];
   mode: PrivateBlackjackMode;
   expiresAt: number;
   /** Practice coins each player put in. 0 for a free room. */
@@ -542,6 +546,8 @@ export interface LandlordRoomView {
   code: string;
   host: string;
   players: string[];
+  /** Display names in seat order, like `players`. Bots say "Bot", and a room made before names existed says "Player". Missing from an older server. */
+  playerNames?: string[];
   /** The caller's seat, or -1 if they are not in the room. */
   seat: number;
   /** Practice coins per point. 0 for a free room. */

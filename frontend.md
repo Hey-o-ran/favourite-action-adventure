@@ -4,6 +4,8 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 ## Current work
 
+- [ ] Issue #129: Check Liar dice in the signed-in app at 320 px and 390 px in both languages, including the reveal and bot turns.
+- [ ] Issue #129: When the backend accepts the liars-dice stats ID, remove the temporary playtime exclusion and verify reporting against the deployed API.
 - [ ] Issue #119: Once the backend accepts the mahjong game ID for statistics, remove the temporary playtime exclusion and verify reporting against the live API.
 
 - [ ] Issue #109: Check the header balance toggle and bank statement at 320 px and 390 px in English and Chinese in a real browser, then smoke-test against the deployed API (no browser was available).
@@ -42,7 +44,9 @@ Game features come first for now. Each new game must be popular and well known, 
 - [x] Snake (arcade, real-time): ported into `card-casino/` as a free game with no money involved (issue #118). `snake.html` at the repo root is still untracked; the owner can delete it now that the port exists.
 - [ ] Snake (#118): check swipe, the on-screen arrows (they only show on touch devices) and the keybind buttons on a real phone. A headless Chrome harness at 320 px and 390 px in English and Chinese showed no overflow, but headless Chrome has no touch pointer, so the arrows were not visible.
 - [x] Snake follow-up: an "Arcade games" category in the game filters, with Snake moved into it (issue #122, stacked on PR #120). Roulette and Slots stay in "Non-card games".
-- [ ] Snake follow-up still open: extra Google-style modes (Portal, Poison, Cheese and so on; the owner picks which). The owner decided on 2026-12-08 that Snake gets no sound. The stats recorder is already hooked up.
+- [x] Snake modes Portal, Poison and Cheese (issue #143). The owner chose all three on 2026-12-08; no sound, by the owner's decision.
+- [x] Six more Snake modes: Twin, Winged, Yin Yang, Peaceful, Statue and Cactus (issue #146, stacked on #143).
+- [ ] Snake modes (#143, #146): the rules and numbers are my own simple versions, not Google's (Google publishes none and fan sources disagree): poison takes 2 cells, cheese shows after every 4 fruit for 40 moves for 3 points, portals stay put, winged fruit hops every 3 moves, Peaceful is won at 100 fruit, a Yin Yang snake mirrors you and stays put at an edge. Tune them in `snakeRules.ts`. Key, Dimension and Sokoban are not built: their rules are too vague, so the owner needs to say how they should work.
 - [ ] Snake (#118): the shared settings panel says "Changes apply from the next match." For Snake that reads oddly ("game" would fit); make that note generic or let a schema override it.
 - [ ] Snake (#118): its popularity rank is 3, placed between Landlord and Klondike, and the ranks of games at 3 or lower moved down by one. This is an estimate, so the owner may want to review it.
 - [ ] Liar's Dice: dice, bluffing and hidden rolls, with bots for solo play. The site has no dice or bluffing game yet.

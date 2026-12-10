@@ -219,6 +219,37 @@ describe('the waiting room', () => {
   });
 });
 
+describe('player names', () => {
+  const names = ['Ada', 'Bo', 'Cy'];
+
+  it('lists the players by name in the waiting room, with where they sit', async () => {
+    open(room({ ...three, seat: 1, host: 'u0', playerNames: names }));
+    await screen.findByText('All 3 players are in. Waiting for the host to start.');
+    const seats = within(screen.getByRole('list', { name: 'Players' })).getAllByRole('listitem');
+    expect(seats[0]).toHaveTextContent('Ada · on your right · Host');
+    expect(seats[1]).toHaveTextContent('You');
+    expect(seats[2]).toHaveTextContent('Cy · on your left');
+  });
+
+  it('shows the names at the table and in who the game is waiting for', async () => {
+    open(room({ ...three, awaiting: 'u1', claimableAt: 1, playerNames: names, game: game({ phase: 'playing', hand: ['3S'], landlord: 0, bottom: [], turn: 1 }) }));
+    await screen.findByRole('group', { name: 'Your hand' });
+    expect(screen.getByText('Bo')).toBeInTheDocument();
+    expect(screen.getByText('Cy')).toBeInTheDocument();
+    expect(screen.getByText('Waiting for Bo.')).toBeInTheDocument();
+    expect(screen.queryByText('The player on your left')).not.toBeInTheDocument();
+  });
+
+  it('falls back to where a player sits when the server has no name, and for a bot', async () => {
+    open(room({ players: ['u0', 'u1', 'bot:1'], playerNames: ['Ada', 'Player', 'Bot'], awaiting: 'u0', game: game({ turn: 0, hand: ['3S'], landlord: 0, bottom: [] }) }));
+    await screen.findByRole('group', { name: 'Your hand' });
+    expect(screen.getByText('The player on your left')).toBeInTheDocument();
+    expect(screen.getByText('The player on your right')).toBeInTheDocument();
+    expect(screen.queryByText('Player')).not.toBeInTheDocument();
+    expect(screen.getAllByText(/· Bot/)).toHaveLength(1);
+  });
+});
+
 describe('bidding', () => {
   const bidding = (over: Partial<api.LandlordGameView> = {}, roomOver: Partial<api.LandlordRoomView> = {}) =>
     room({ ...three, awaiting: 'u0', claimableAt: 1, game: game({ phase: 'bidding', hand: ['3S', '4S', '5S'], turn: 0, ...over }), ...roomOver });
