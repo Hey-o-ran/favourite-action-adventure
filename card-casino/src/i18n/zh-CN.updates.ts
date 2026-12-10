@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'weekly-challenges': { date: '2026年12月9日', title: '每周挑战', points: [
+    '每周有三个新挑战，所有人都一样：一个与游玩时间有关，两个与获胜有关。',
+    '完成后点击“领取”即可获得练习币。面板就在每日奖金下方，并会显示剩余时间。',
+  ] },
   'leaderboard-tabs': { date: '2026年12月9日', title: '赢取榜和地主榜', points: [
     '排行榜多了两个标签页。“赢取”按玩家在游戏中赢得的金币排名，可选本周或全部时间，练习币或排位币。',
     '“地主”按和朋友一起玩地主赢得的金币或局数排名。只统计从现在开始的对局。',

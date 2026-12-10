@@ -234,6 +234,37 @@ export interface DailyBonusStatus {
   nextClaimAt: string;
 }
 export const getDailyBonus = async (token: string) => (await request<DailyBonusStatus>('GET', '/v1/me/daily-bonus', undefined, token))!;
+/** One of this week's challenges. The server picks them and counts the progress. */
+export interface Challenge {
+  id: string;
+  /** English only. The screen words each challenge itself from the fields below, so both languages read well. */
+  title: string;
+  measure: 'seconds' | 'wins';
+  /** Only this game counts. Any game when absent. */
+  game?: string;
+  target: number;
+  /** Practice coins, paid once. */
+  reward: number;
+  progress: number;
+  complete: boolean;
+  claimed: boolean;
+}
+export interface ChallengesResponse {
+  /** The Monday (UTC) the week started. */
+  week: string;
+  /** When the week ends, as an ISO time. */
+  endsAt: string;
+  challenges: Challenge[];
+}
+export const getChallenges = async (token: string) => (await request<ChallengesResponse>('GET', '/v1/me/challenges', undefined, token))!;
+export const claimChallenge = async (token: string, id: string) =>
+  (await request<{ challenge: Challenge; amount: number; balance: number; version: number }>(
+    'POST',
+    `/v1/me/challenges/${encodeURIComponent(id)}/claim`,
+    undefined,
+    token,
+  ))!;
+
 export const claimDailyBonus = async (token: string) =>
   (await request<DailyBonusStatus & { amount: number; balance: number; version: number }>('POST', '/v1/me/daily-bonus/claim', undefined, token))!;
 export const getRankedBalance = async (token: string) =>

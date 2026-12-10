@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'weekly-challenges', date: '9 December 2026', title: 'Weekly challenges', points: [
+    'Three new challenges every week, the same for everyone: one for play time and two for wins.',
+    'Finish one and press Claim to get practice coins. The panel is under the daily bonus and shows how long is left.',
+  ] },
   { id: 'leaderboard-tabs', date: '9 December 2026', title: 'Winnings and Landlord boards', points: [
     'The leaderboard has two new tabs. Winnings ranks players by the coins they have won from games, this week or all time, for practice or ranked coins.',
     'The Landlord tab ranks players by coins or hands won in Landlord with friends. Only games played from now on count.',
