@@ -3,6 +3,9 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'menu-page': { date: '2026年12月11日', title: '更宽敞的菜单', points: [
+    '“菜单”按钮现在会打开一整页，小屏幕上也能放下所有选项。点“关闭”返回。',
+  ] },
   'friends': { date: '2026年12月10日', title: '好友', points: [
     '从菜单打开“好友”，可以添加玩家、处理请求和查看好友。',
     '要添加某人，请向对方要玩家编号，再发送请求。',

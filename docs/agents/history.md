@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-11 · Claude Code (Sonnet 5.5) · menu-page · The header Menu now opens a full-screen page instead of a dropdown (owner request).
 - 2026-12-10 · Claude Code (Haiku 5.5) · #160 / test-env · Fixed npm test on Node 26 by giving jsdom tests an in-memory localStorage when Node's own is undefined (new src/test-setup.ts, vite.config.ts setupFiles); the full suite passes without the NODE_OPTIONS workaround apart from two timing flakes that pass alone.
 - 2026-12-10 · Claude Code (Sonnet 5.5) · #158 / friends · Added the Friends screen (add by player ID, accept, decline, remove) in English and Chinese, with tests.
 - 2026-12-09 · Claude Code (Sonnet 5.5) · backend #97 / weekly-challenges · Added the weekly challenges panel with progress, countdown and Claim buttons, in English and Chinese.

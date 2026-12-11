@@ -222,6 +222,7 @@ export const zhCN: Record<MessageKey, string> = {
   'header.coins': '{amount} 枚金币',
 
   // Menu
+  'menu.close': '关闭',
   'menu.menu': '菜单',
   'menu.whatsNew': '最新动态',
   'friends.title': '好友',
