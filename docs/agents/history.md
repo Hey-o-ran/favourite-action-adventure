@@ -11,6 +11,8 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-11 · Claude Code (Haiku 5.5) · #164 / speed-stakes · Speed now has a three-second countdown, a one-second lock after a wrong tap, and practice stakes (taken at Start, paid 1 to 1 on a win); the Speed text is updated in English and Chinese. Full suite passes (1,495 tests).
+- 2026-12-11 · Claude Code (Haiku 5.5) · CI / badges-flake · Waited for the stats request in the PlayerProfileBadges test and capped Vitest forks at three to stop timing flakes under load. Merged in #167; full suite passes (1,492 tests).
 - 2026-12-11 · Claude Code (Haiku 5.5) · CI / snake-flake · Relaxed the Snake wall-crash test so random fruit landing on the row cannot break it; full suite passes (1,492 tests).
 - 2026-12-11 · Claude Code (Haiku 5.5) · CI / badges-flake · Waited for the stats request in the PlayerProfileBadges test and capped Vitest forks at three to stop timing flakes under load. Not yet tested.
 - 2026-12-11 · Claude Code (Sonnet 5.5) · menu-page · The header Menu now opens a full-screen page instead of a dropdown (owner request).

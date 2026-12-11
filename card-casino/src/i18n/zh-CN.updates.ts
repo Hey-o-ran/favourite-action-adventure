@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'speed-stakes': { date: '2026年12月11日', title: '有赌注的快速纸牌', points: [
+    '快速纸牌现在有三秒倒计时。先选择赌注：赢了拿回赌注并再得同样多；输了赌注归电脑。',
+    '点错一次会把你的手牌锁定一秒，所以不能连点刷屏。',
+  ] },
   'menu-page': { date: '2026年12月11日', title: '更宽敞的菜单', points: [
     '“菜单”按钮现在会打开一整页，小屏幕上也能放下所有选项。点“关闭”返回。',
   ] },
