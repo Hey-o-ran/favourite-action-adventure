@@ -416,7 +416,7 @@ export function App() {
         <div className="header-actions">
           <PlayerName userId={session.user.userId} name={session.user.displayName} />
           <WalletBalance practice={balance} token={session.idToken} />
-          <HeaderMenu items={menuItems} menuLabel={t('menu.menu')} />
+          <HeaderMenu items={menuItems} menuLabel={t('menu.menu')} closeLabel={t('menu.close')} />
         </div>
       </header>
 

@@ -289,21 +289,11 @@ button.primary {
 .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .menu { position: relative; }
-.menu-list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 220px;
-  padding: 8px;
-  background: var(--felt-dark);
-  border: 1px solid #ffffff33;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px #000a;
-}
+.menu-page { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; background: radial-gradient(circle at top, #0f7a4d, #06291b 70%); }
+.menu-page-inner { max-width: 640px; margin: 0 auto; padding: 16px; }
+.menu-page-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.menu-page-top h2 { margin: 8px 0; }
+.menu-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
 .menu-list button { width: 100%; text-align: left; }
 .menu-list button.unavailable { opacity: 0.55; cursor: not-allowed; }
 .menu-list button.unavailable:hover { background: #ffffff14; }
@@ -665,7 +655,7 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .admin-table tr.chosen td { background: #ffffff12; }
 
 /* Menu: language choice */
-.menu-heading { padding: 8px 12px 2px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-top: 1px solid #ffffff22; margin-top: 4px; }
+.menu-heading { grid-column: 1 / -1; padding: 8px 0 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-top: 1px solid #ffffff22; margin-top: 4px; }
 .menu-list button.checked::after { content: ' ✓'; }
 .abuse-bar.removed { background: linear-gradient(135deg, #b91c1c, #ef4444); }
 

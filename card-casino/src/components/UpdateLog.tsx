@@ -18,6 +18,9 @@ export const UPDATES: Update[] = [
     'Open Shop from the menu to pick card fronts, card backs and table themes. Higher overall levels unlock more.',
     'Your choices are saved to your account, so they follow you to other devices.',
   ] },
+  { id: 'menu-page', date: '11 December 2026', title: 'A roomier menu', points: [
+    'The Menu button now opens a full page, so every choice fits on small screens. Press Close to go back.',
+  ] },
   { id: 'friends', date: '10 December 2026', title: 'Friends', points: [
     'Open Friends from the menu to add players, answer requests and see your friends.',
     'To add someone, ask them for their player ID and send them a request.',

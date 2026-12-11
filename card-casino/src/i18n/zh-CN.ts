@@ -245,6 +245,7 @@ export const zhCN: Record<MessageKey, string> = {
   'shop.item.red-velvet': '红丝绒',
   'shop.item.arcazo-night': '阿卡佐之夜',
   'shop.item.marble': '深色大理石',
+  'menu.close': '关闭',
   'menu.menu': '菜单',
   'menu.whatsNew': '最新动态',
   'friends.title': '好友',

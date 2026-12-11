@@ -248,6 +248,7 @@ export const enGB = {
   'shop.item.red-velvet': 'Red velvet',
   'shop.item.arcazo-night': 'Arcazo night',
   'shop.item.marble': 'Dark marble',
+  'menu.close': 'Close',
   'menu.menu': 'Menu',
   'menu.whatsNew': "What's new",
   'friends.title': 'Friends',
