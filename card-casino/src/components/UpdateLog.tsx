@@ -18,6 +18,10 @@ export const UPDATES: Update[] = [
     'Open Shop from the menu to pick card fronts, card backs and table themes. Higher overall levels unlock more.',
     'Your choices are saved to your account, so they follow you to other devices.',
   ] },
+  { id: 'speed-stakes', date: '11 December 2026', title: 'Speed with stakes', points: [
+    'Speed now starts with a three-second countdown. Choose a stake first: win and you get it back plus the same again; lose and it goes to the bot.',
+    'A wrong tap locks your cards for one second, so there is no spamming.',
+  ] },
   { id: 'menu-page', date: '11 December 2026', title: 'A roomier menu', points: [
     'The Menu button now opens a full page, so every choice fits on small screens. Press Close to go back.',
   ] },
