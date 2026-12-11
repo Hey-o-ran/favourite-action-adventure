@@ -3,9 +3,20 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
-  'room-invites': { date: '2026年12月10日', title: '邀请好友进房间', points: [
+  'room-invites': { date: '2026年12月11日', title: '邀请好友进房间', points: [
     '在地主或私人二十一点房间等待时，点击“邀请好友”叫好友加入。',
     '给你的邀请会出现在对应游戏里创建或加入房间的页面。',
+  ] },
+  'shop': { date: '2026年12月11日', title: '商店', points: [
+    '从菜单打开“商店”，可以挑选牌面、牌背和牌桌主题。总等级越高，解锁越多。',
+    '你的选择会保存到账户，换设备也能用。',
+  ] },
+  'speed-stakes': { date: '2026年12月11日', title: '有赌注的快速纸牌', points: [
+    '快速纸牌现在有三秒倒计时。先选择赌注：赢了拿回赌注并再得同样多；输了赌注归电脑。',
+    '点错一次会把你的手牌锁定一秒，所以不能连点刷屏。',
+  ] },
+  'menu-page': { date: '2026年12月11日', title: '更宽敞的菜单', points: [
+    '“菜单”按钮现在会打开一整页，小屏幕上也能放下所有选项。点“关闭”返回。',
   ] },
   'friends': { date: '2026年12月10日', title: '好友', points: [
     '从菜单打开“好友”，可以添加玩家、处理请求和查看好友。',

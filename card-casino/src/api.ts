@@ -726,3 +726,13 @@ export const sendInvite = async (token: string, friendId: string, game: InviteGa
 export const dismissInvite = async (token: string, game: InviteGame, code: string) => {
   await request('POST', `/v1/me/invites/${game}/${encodeURIComponent(code)}/dismiss`, undefined, token);
 };
+
+export type CosmeticKind = 'cardFace' | 'cardBack' | 'tableTheme';
+export interface Cosmetic { kind: CosmeticKind; id: string; level?: number; unlocked: boolean }
+export interface Cosmetics { current: Partial<Record<CosmeticKind, string>>; level: number; items: Cosmetic[] }
+
+export const getCosmetics = async (token: string) =>
+  (await request<Cosmetics>('GET', '/v1/me/cosmetics', undefined, token))!;
+export const chooseCosmetic = async (token: string, kind: CosmeticKind, id: string) => {
+  await request('PUT', '/v1/me/cosmetics', { kind, id }, token);
+};

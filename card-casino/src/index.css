@@ -289,21 +289,11 @@ button.primary {
 .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .menu { position: relative; }
-.menu-list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 220px;
-  padding: 8px;
-  background: var(--felt-dark);
-  border: 1px solid #ffffff33;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px #000a;
-}
+.menu-page { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; background: radial-gradient(circle at top, #0f7a4d, #06291b 70%); }
+.menu-page-inner { max-width: 640px; margin: 0 auto; padding: 16px; }
+.menu-page-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.menu-page-top h2 { margin: 8px 0; }
+.menu-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
 .menu-list button { width: 100%; text-align: left; }
 .menu-list button.unavailable { opacity: 0.55; cursor: not-allowed; }
 .menu-list button.unavailable:hover { background: #ffffff14; }
@@ -665,7 +655,7 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .admin-table tr.chosen td { background: #ffffff12; }
 
 /* Menu: language choice */
-.menu-heading { padding: 8px 12px 2px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-top: 1px solid #ffffff22; margin-top: 4px; }
+.menu-heading { grid-column: 1 / -1; padding: 8px 0 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-top: 1px solid #ffffff22; margin-top: 4px; }
 .menu-list button.checked::after { content: ' ✓'; }
 .abuse-bar.removed { background: linear-gradient(135deg, #b91c1c, #ef4444); }
 
@@ -814,3 +804,29 @@ button.all-in:disabled { background: #ffffff14; border-color: #ffffff33; font-we
 .invite-friend ul, .room-invites ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
 .invite-friend li, .room-invites li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #ffffff22; border-radius: 10px; padding: 8px 10px; background: #0003; overflow-wrap: anywhere; }
 .invite-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Shop items. Card fronts and backs unlock by level; table themes recolour every felt table. */
+:root[data-card-face="midnight"] .card:not(.back) { background: #1e293b; color: #e2e8f0; }
+:root[data-card-face="midnight"] .card.red:not(.back) { color: #fda4af; }
+:root[data-card-face="gilded"] .card:not(.back) { background: linear-gradient(135deg, #fffbeb, #fde68a); box-shadow: inset 0 0 0 2px #b45309, 0 2px 6px #0007; }
+:root[data-card-back="arcazo"] .card.back { background: repeating-linear-gradient(135deg, #0b1445 0 6px, #1e2a78 6px 12px); }
+:root[data-card-back="gold-filigree"] .card.back { background: repeating-linear-gradient(45deg, transparent 0 5px, #fde68a99 5px 7px), repeating-linear-gradient(-45deg, #92600a 0 5px, #b8860b 5px 7px); }
+:root[data-table-theme="blue-felt"] .table, .swatch.tableTheme-blue-felt { --felt: #1d4f91; --felt-dark: #0f2a52; }
+:root[data-table-theme="red-velvet"] .table, .swatch.tableTheme-red-velvet { --felt: #8b1e2d; --felt-dark: #4a0d17; }
+:root[data-table-theme="arcazo-night"] .table, .swatch.tableTheme-arcazo-night { --felt: #1e2a78; --felt-dark: #070b2b; }
+:root[data-table-theme="marble"] .table { background: linear-gradient(115deg, transparent 40%, #ffffff1f 41%, transparent 44%, transparent 68%, #ffffff14 69%, transparent 71%), linear-gradient(160deg, #475569, #1f2937); }
+.shop ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.shop li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border: 1px solid #ffffff22; border-radius: 10px; padding: 8px 10px; background: #0003; }
+.shop-name { flex: 1 1 7rem; }
+.swatch { display: grid; place-items: center; width: 36px; height: 50px; flex: none; border-radius: 6px; border: 2px solid #fff; font-weight: 700; }
+.swatch.cardFace-classic { background: #fff; color: #111; }
+.swatch.cardFace-ivory { background: #fff2d2; color: #111; }
+.swatch.cardFace-midnight { background: #1e293b; color: #e2e8f0; }
+.swatch.cardFace-gilded { background: linear-gradient(135deg, #fffbeb, #fde68a); color: #111; border-color: #b45309; }
+.swatch.cardBack-blue { background: repeating-linear-gradient(45deg, #1e3a8a 0 6px, #1d4ed8 6px 12px); }
+.swatch.cardBack-red { background: repeating-linear-gradient(45deg, #7f1d1d 0 6px, #b91c1c 6px 12px); }
+.swatch.cardBack-green { background: repeating-linear-gradient(45deg, #14532d 0 6px, #15803d 6px 12px); }
+.swatch.cardBack-arcazo { background: repeating-linear-gradient(135deg, #0b1445 0 6px, #1e2a78 6px 12px); }
+.swatch.cardBack-gold-filigree { background: repeating-linear-gradient(45deg, transparent 0 5px, #fde68a99 5px 7px), repeating-linear-gradient(-45deg, #92600a 0 5px, #b8860b 5px 7px); }
+.swatch[class*="tableTheme-"] { width: 56px; border-color: #3a2412; background: radial-gradient(ellipse at center, var(--felt), var(--felt-dark)); }
+.swatch.tableTheme-marble { background: linear-gradient(115deg, transparent 40%, #ffffff1f 41%, transparent 44%), linear-gradient(160deg, #475569, #1f2937); }

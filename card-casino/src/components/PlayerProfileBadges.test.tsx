@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getMyStats, getPlayerProfile } from '../api';
 import { SessionContext, type Session } from '../session';
@@ -35,7 +35,8 @@ describe('badges on a profile', () => {
     vi.mocked(getMyStats).mockResolvedValue({ wins: 0, draws: 0, losses: 0, seconds: 0, games: [], streaks: { current: 0, longest: 0 } });
     renderProfile('me');
     expect(await screen.findByRole('heading', { name: 'Badges' }, { timeout: 5000 })).toBeVisible();
-    expect(getMyStats).toHaveBeenCalledWith('token');
+    // The stats request can start after the heading is shown, so wait for it rather than checking straight away.
+    await waitFor(() => expect(getMyStats).toHaveBeenCalledWith('token'));
   });
 
   it('does not show your badges on someone else\'s profile', async () => {
