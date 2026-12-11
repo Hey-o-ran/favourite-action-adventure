@@ -14,6 +14,9 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'menu-page', date: '11 December 2026', title: 'A roomier menu', points: [
+    'The Menu button now opens a full page, so every choice fits on small screens. Press Close to go back.',
+  ] },
   { id: 'friends', date: '10 December 2026', title: 'Friends', points: [
     'Open Friends from the menu to add players, answer requests and see your friends.',
     'To add someone, ask them for their player ID and send them a request.',

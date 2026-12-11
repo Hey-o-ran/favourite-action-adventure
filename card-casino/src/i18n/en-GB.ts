@@ -225,6 +225,7 @@ export const enGB = {
   'header.coins': '{amount} coins',
 
   // Menu
+  'menu.close': 'Close',
   'menu.menu': 'Menu',
   'menu.whatsNew': "What's new",
   'friends.title': 'Friends',

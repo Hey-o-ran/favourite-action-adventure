@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export interface MenuItem {
   id: string;
@@ -14,22 +15,23 @@ export interface MenuItem {
   heading?: string;
 }
 
-/** A Menu button that drops a list of the header actions down, lined up with the right edge of the screen. */
-export function HeaderMenu({ items, menuLabel = 'Menu' }: { items: MenuItem[]; menuLabel?: string }) {
+/**
+ * A Menu button that opens a page of the header actions over the whole screen. The app stays mounted underneath,
+ * so an unfinished hand isn't lost.
+ */
+export function HeaderMenu({ items, menuLabel = 'Menu', closeLabel = 'Close' }: { items: MenuItem[]; menuLabel?: string; closeLabel?: string }) {
   const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     // Start on the first item, so the keyboard works straight away.
-    root.current?.querySelector<HTMLElement>('[role^="menuitem"]')?.focus();
-
-    const onPointerDown = (e: MouseEvent) => {
-      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    return () => document.removeEventListener('mousedown', onPointerDown);
+    page.current?.querySelector<HTMLElement>('[role^="menuitem"]')?.focus();
+    // Only the menu page scrolls while it is open.
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = overflow; };
   }, [open]);
 
   const close = (refocus: boolean) => {
@@ -44,45 +46,64 @@ export function HeaderMenu({ items, menuLabel = 'Menu' }: { items: MenuItem[]; m
       close(true);
       return;
     }
+    // Tab stays on the menu page instead of reaching the controls hidden behind it.
+    if (e.key === 'Tab') {
+      const buttons = [...(page.current?.querySelectorAll<HTMLElement>('button') ?? [])];
+      const edge = buttons[e.shiftKey ? 0 : buttons.length - 1];
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        buttons[e.shiftKey ? buttons.length - 1 : 0]?.focus();
+      }
+      return;
+    }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
-    const list = [...(root.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? [])];
+    const list = [...(page.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? [])];
     const at = list.indexOf(document.activeElement as HTMLElement);
     const next = e.key === 'ArrowDown' ? (at + 1) % list.length : (at - 1 + list.length) % list.length;
     list[next]?.focus();
   };
 
   return (
-    <div className="menu" ref={root} onKeyDown={onKeyDown}>
-      <button ref={button} className="menu-button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+    <div className="menu" onKeyDown={onKeyDown}>
+      <button ref={button} className="menu-button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
         <span aria-hidden="true">☰</span> {menuLabel}
       </button>
-      {open && (
-        <div className="menu-list" role="menu" aria-label={menuLabel}>
-          {items.map((item) => (
-            <Fragment key={item.id}>
-              {item.heading && (
-                <div className="menu-heading" role="presentation">
-                  {item.heading}
-                </div>
-              )}
-              <button
-                role={item.checked === undefined ? 'menuitem' : 'menuitemradio'}
-                aria-checked={item.checked}
-                aria-current={item.current ? 'page' : undefined}
-                aria-disabled={item.disabled ? true : undefined}
-                className={[item.checked && 'checked', item.disabled && 'unavailable'].filter(Boolean).join(' ') || undefined}
-                onClick={() => {
-                  if (item.disabled) return;
-                  close(false);
-                  item.onSelect();
-                }}
-              >
-                {item.label}
-              </button>
-            </Fragment>
-          ))}
-        </div>
+      {open && createPortal(
+        <div className="menu-page" role="dialog" aria-modal="true" aria-label={menuLabel} ref={page}>
+          <div className="menu-page-inner">
+            <div className="menu-page-top">
+              <h2>{menuLabel}</h2>
+              <button onClick={() => close(true)}><span aria-hidden="true">✕</span> {closeLabel}</button>
+            </div>
+            <div className="menu-list" role="menu" aria-label={menuLabel}>
+              {items.map((item) => (
+                <Fragment key={item.id}>
+                  {item.heading && (
+                    <div className="menu-heading" role="presentation">
+                      {item.heading}
+                    </div>
+                  )}
+                  <button
+                    role={item.checked === undefined ? 'menuitem' : 'menuitemradio'}
+                    aria-checked={item.checked}
+                    aria-current={item.current ? 'page' : undefined}
+                    aria-disabled={item.disabled ? true : undefined}
+                    className={[item.checked && 'checked', item.disabled && 'unavailable'].filter(Boolean).join(' ') || undefined}
+                    onClick={() => {
+                      if (item.disabled) return;
+                      close(false);
+                      item.onSelect();
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                </Fragment>
+              ))}
+            </div>
+          </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

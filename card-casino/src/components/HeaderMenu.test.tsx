@@ -69,25 +69,25 @@ describe('header menu', () => {
     expect(screen.getByRole('menu')).toBeInTheDocument();
   });
 
-  it('closes when the button is pressed again', async () => {
+  it('opens as a page of its own with a button to close it', async () => {
     const user = userEvent.setup();
     render(<HeaderMenu items={items()} />);
     await user.click(menuButton());
-    await user.click(menuButton());
-    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Menu' })).toHaveAttribute('aria-modal', 'true');
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(menuButton()).toHaveFocus();
   });
 
-  it('closes when you press anywhere else', async () => {
+  it('keeps Tab on the menu page', async () => {
     const user = userEvent.setup();
-    render(
-      <>
-        <p>Somewhere else</p>
-        <HeaderMenu items={items()} />
-      </>,
-    );
+    render(<HeaderMenu items={items()} />);
     await user.click(menuButton());
-    await user.click(screen.getByText('Somewhere else'));
-    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    screen.getByRole('menuitem', { name: 'Third' }).focus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(screen.getByRole('menuitem', { name: 'Third' })).toHaveFocus();
   });
 
   it('stays open when you press inside it, between items', async () => {
