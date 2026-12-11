@@ -49,6 +49,10 @@ export function useCosmetics(token?: string, onUnauthorized?: () => void): Cosme
   const [saveFailed, setSaveFailed] = useState(false);
   /** Counts choices per kind, so a slow reply never overwrites a newer choice. */
   const edits = useRef<Record<CosmeticKind, number>>({ cardFace: 0, cardBack: 0, tableTheme: 0 });
+  /** The saves of each kind, one after another, so the last choice is the one the account keeps. */
+  const saves = useRef<Record<CosmeticKind, Promise<void>>>({ cardFace: Promise.resolve(), cardBack: Promise.resolve(), tableTheme: Promise.resolve() });
+  /** Kinds whose latest choice is only on this device. */
+  const unsaved = useRef(new Set<CosmeticKind>());
   const unauthorized = useRef(onUnauthorized);
   unauthorized.current = onUnauthorized;
 
@@ -56,13 +60,14 @@ export function useCosmetics(token?: string, onUnauthorized?: () => void): Cosme
     if (!token) return;
     const before = { ...edits.current };
     setLoadFailed(false);
-    getCosmetics(token).then((reply) => {
+    // Ask only after pending saves, or the reply could still hold the old choice.
+    Promise.all(Object.values(saves.current)).then(() => getCosmetics(token)).then((reply) => {
       if (!Array.isArray(reply?.items)) { setLoadFailed(true); return; }
       setCatalogue(reply);
       setChoices((old) => {
         const next = { ...old };
         for (const kind of KINDS) {
-          if (edits.current[kind] !== before[kind]) continue;
+          if (edits.current[kind] !== before[kind] || unsaved.current.has(kind)) continue;
           const stored = reply.current?.[kind];
           const usable = (id: string) => reply.items.some((item: Cosmetic) => item.kind === kind && item.id === id && item.unlocked);
           if (known(kind, stored)) next[kind] = stored;
@@ -94,14 +99,25 @@ export function useCosmetics(token?: string, onUnauthorized?: () => void): Cosme
     setChoices((old) => { previous = old[kind]; return { ...old, [kind]: id }; });
     setSaveFailed(false);
     if (!token) return;
-    chooseCosmetic(token, kind, id).catch((error) => {
-      if (error instanceof ApiError && error.status === 401) { unauthorized.current?.(); return; }
-      if (error instanceof ApiError && error.code === 'COSMETIC_LOCKED') {
-        if (edits.current[kind] === edit) setChoices((old) => ({ ...old, [kind]: previous }));
-        reload();
-        return;
+    unsaved.current.add(kind);
+    saves.current[kind] = saves.current[kind].then(async () => {
+      // A newer choice is waiting behind this one, so there is no need to write this one.
+      if (edits.current[kind] !== edit) return;
+      try {
+        await chooseCosmetic(token, kind, id);
+        if (edits.current[kind] === edit) unsaved.current.delete(kind);
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) { unauthorized.current?.(); return; }
+        if (error instanceof ApiError && error.code === 'COSMETIC_LOCKED') {
+          if (edits.current[kind] === edit) {
+            unsaved.current.delete(kind);
+            setChoices((old) => ({ ...old, [kind]: previous }));
+          }
+          reload();
+          return;
+        }
+        setSaveFailed(true);
       }
-      setSaveFailed(true);
     });
   }, [token, reload]);
 
