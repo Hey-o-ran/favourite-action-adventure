@@ -31,7 +31,8 @@ describe('Snake', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
     tick(TICK_MS.normal * 25);
-    expect(screen.getByText(/Game over! You scored 0\./)).toBeInTheDocument();
+    // Random fruit can land on the snake's row and be eaten, so the score is not always 0.
+    expect(screen.getByText(/Game over! You scored \d+\./)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Play again' })).toBeInTheDocument();
   });
 
