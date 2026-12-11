@@ -1,5 +1,7 @@
 import { useState, type ComponentType } from 'react';
 import { CardAppearance } from './components/CardAppearance';
+import { Shop } from './components/Shop';
+import { useCosmetics } from './cosmetics';
 import { useWallet } from './wallet';
 import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
@@ -323,6 +325,7 @@ export function App() {
       endSession();
     }
   };
+  const cosmetics = useCosmetics(session.idToken, endSession);
   const [activeId, setActiveId] = useState(GAMES[0].id);
   const storageKey = `card-casino.games.${session.user.userId}`;
   const readGames = (kind: string): string[] => {
@@ -353,7 +356,7 @@ export function App() {
   };
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [sort, setSort] = useState<SortOrder>('default');
-  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history' | 'friends'>('game');
+  const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history' | 'friends' | 'shop'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
   // Liar's Dice, Mahjong and Speed have no server stats entry yet; do not send unsupported playtime reports.
@@ -362,7 +365,7 @@ export function App() {
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);
   /** Clicking the button for the page you're already on takes you back to the games. */
-  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history' | 'friends') => setView((v) => (v === target ? 'game' : target));
+  const toggleView = (target: 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history' | 'friends' | 'shop') => setView((v) => (v === target ? 'game' : target));
   /** The games with their names, blurbs and history in the chosen language. The facts stay as they are: filters match on them. */
   const games = GAMES.map((g) => ({
     ...g,
@@ -373,7 +376,7 @@ export function App() {
   const active = games.find((g) => g.id === activeId)!;
 
   /** Everything that used to sit along the top of the screen. The page you're on turns into "Back to game". */
-  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history' | 'friends', label: string): MenuItem => ({
+  const page = (target: 'updates' | 'leaderboard' | 'rules' | 'admin' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history' | 'friends' | 'shop', label: string): MenuItem => ({
     id: target,
     label: view === target ? t('menu.back') : label,
     current: view === target,
@@ -383,8 +386,7 @@ export function App() {
     page('updates', t('menu.whatsNew')),
     page('friends', t('friends.title')),
     page('leaderboard', t('menu.leaderboard')),
-    // A placeholder for now: the shop isn't built yet.
-    { id: 'shop', label: t('menu.shop'), disabled: true, onSelect: () => {} },
+    page('shop', t('menu.shop')),
     page('rules', t('menu.rules')),
     page('display-name', t('nameChange.title')),
     page('appearance', t('appearance.title')),
@@ -433,7 +435,8 @@ export function App() {
       )}
       {view === 'updates' && <UpdateLog />}
       {view === 'display-name' && <DisplayName />}
-      <CardAppearance visible={view === 'appearance'} />
+      <CardAppearance visible={view === 'appearance'} cosmetics={cosmetics} />
+      {view === 'shop' && <Shop cosmetics={cosmetics} />}
       {view === 'leaderboard' && <Leaderboard />}
       {view === 'statement' && <WalletStatement token={session.idToken} />}
       {view === 'blackjack-history' && <BlackjackHistory />}

@@ -3,6 +3,10 @@
  * needs the same number of points as the English update (a test checks this).
  */
 export const ZH_UPDATES: Record<string, { date: string; title: string; points: string[] }> = {
+  'shop': { date: '2026年12月11日', title: '商店', points: [
+    '从菜单打开“商店”，可以挑选牌面、牌背和牌桌主题。总等级越高，解锁越多。',
+    '你的选择会保存到账户，换设备也能用。',
+  ] },
   'speed-stakes': { date: '2026年12月11日', title: '有赌注的快速纸牌', points: [
     '快速纸牌现在有三秒倒计时。先选择赌注：赢了拿回赌注并再得同样多；输了赌注归电脑。',
     '点错一次会把你的手牌锁定一秒，所以不能连点刷屏。',
