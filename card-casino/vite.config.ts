@@ -9,5 +9,7 @@ export default defineConfig({
     setupFiles: ['./src/test-setup.ts'],
     // Screens with many clicks can take a few seconds when the whole suite runs at once.
     testTimeout: 15_000,
+    // Fewer test workers at once, so the timing-sensitive tests are not starved on a busy machine or CI runner.
+    poolOptions: { forks: { maxForks: 3, minForks: 1 } },
   },
 });
