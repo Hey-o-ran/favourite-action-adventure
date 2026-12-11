@@ -14,6 +14,10 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'speed-stakes', date: '11 December 2026', title: 'Speed with stakes', points: [
+    'Speed now starts with a three-second countdown. Choose a stake first: win and you get it back plus the same again; lose and it goes to the bot.',
+    'A wrong tap locks your cards for one second, so there is no spamming.',
+  ] },
   { id: 'menu-page', date: '11 December 2026', title: 'A roomier menu', points: [
     'The Menu button now opens a full page, so every choice fits on small screens. Press Close to go back.',
   ] },

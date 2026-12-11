@@ -34,11 +34,13 @@ export function Speed() {
   const heldStake = useRef(0);
   const winner = isOver(state);
 
-  // A stake that is still held when the player leaves the game is lost.
+  // A stake that is still held when the player leaves the game is lost. The ref keeps this to unmount only.
+  const settleRef = useRef(settle);
+  settleRef.current = settle;
   useEffect(() => () => {
-    if (heldStake.current > 0) settle(0);
+    if (heldStake.current > 0) settleRef.current(0);
     heldStake.current = 0;
-  }, [settle]);
+  }, []);
 
   // Settle the stake once, when the game ends.
   useEffect(() => {

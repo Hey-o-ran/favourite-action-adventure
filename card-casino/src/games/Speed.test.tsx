@@ -1,12 +1,30 @@
 // @vitest-environment jsdom
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { afterEach, expect, it } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
-import { WalletContext, WalletProvider, useWallet } from '../wallet';
+import { WalletContext, useWallet, type WalletValue } from '../wallet';
 import { Speed } from './Speed';
 
 afterEach(cleanup);
+
+/** A practice wallet without the server session, with the same wager and settle rules. */
+function TestWallet({ children }: { children: ReactNode }) {
+  const [balance, setBalance] = useState(1000);
+  const current = useRef(1000);
+  const wager = useCallback((amount: number) => {
+    if (!Number.isInteger(amount) || amount <= 0 || amount > current.current) return false;
+    current.current -= amount;
+    setBalance(current.current);
+    return true;
+  }, []);
+  const settle = useCallback((returned: number) => {
+    current.current += Math.max(0, Math.floor(returned));
+    setBalance(current.current);
+  }, []);
+  return <WalletContext.Provider value={{ balance, wager, settle } as WalletValue}>{children}</WalletContext.Provider>;
+}
 
 function Balance() {
   const { balance } = useWallet();
@@ -14,7 +32,7 @@ function Balance() {
 }
 
 function renderSpeed() {
-  return render(<WalletProvider><Balance /><Speed /></WalletProvider>);
+  return render(<TestWallet><Balance /><Speed /></TestWallet>);
 }
 
 const playCards = () => screen.queryAllByRole('button', { name: /^Play / });
@@ -60,7 +78,7 @@ it('locks your cards for one second after a wrong tap', async () => {
 });
 
 it('does not start a game with a stake bigger than the balance', () => {
-  const wallet = { balance: 10, wager: () => false, settle: () => {} } as WalletValue;
+  const wallet = { balance: 10, wager: () => false, settle: () => {} } as unknown as WalletValue;
   render(<WalletContext.Provider value={wallet}><Speed /></WalletContext.Provider>);
   expect(screen.getByRole('button', { name: 'Start' })).toBeDisabled();
 });
