@@ -45,6 +45,7 @@ All agents push under the same GitHub login, so GitHub can't show which agent op
 
 1. Push your branch and open a pull request into `main`.
    - **Before merging anything**, run the checks in `card-casino/`: `npm ci`, `npm test` and `npm run build`. All three must pass. If any fails, don't merge it; fix it or report it on the issue.
+   - **Run one test suite at a time.** This PC has 8 GB of memory, and the full suite takes about 10 minutes on its own. When several sessions run `npm test` at once, tests hit their time limits and fail at random (#166). Before you start, check that no other `vitest` process is running (`tasklist /v | findstr vitest`, or look for node processes). If one is, wait for it to finish. If a test times out in a full run but passes alone, rerun the suite once nothing else is running before you treat it as a real failure.
    - **If the PR touches neither `card-casino/**` nor `.github/workflows/deploy.yml`**, you may merge it yourself once the checks pass (`gh pr merge <n> --squash`).
    - **If it touches either of those**, don't merge it. Comment on the PR that it's ready, and the owner will merge and deploy it.
    - Check which files a PR touches with `gh pr diff <n> --name-only` before merging.
