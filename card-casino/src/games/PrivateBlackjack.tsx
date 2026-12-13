@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  ApiError, claimableAtOf, claimPrivateBlackjackForfeit, createPrivateBlackjackRoom, getPrivateBlackjackRoom, joinPrivateBlackjackRoom,
+  ApiError, claimableAtOf, claimPrivateBlackjackForfeit, createPrivateBlackjackRoom, dismissInvite, getPrivateBlackjackRoom, joinPrivateBlackjackRoom,
   leavePrivateBlackjackRoom, MAX_BLACKJACK_STAKE, MIN_BLACKJACK_STAKE, playPrivateBlackjack, previewPrivateBlackjackRoom,
   type PrivateBlackjackAction, type PrivateBlackjackHand, type PrivateBlackjackMode, type PrivateBlackjackPreview, type PrivateBlackjackRoom,
 } from '../api';
 import { CardView } from '../components/CardView';
+import { InviteFriend } from '../components/InviteFriend';
+import { RoomInvites } from '../components/RoomInvites';
 import { useI18n, type MessageKey } from '../i18n';
 
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -268,6 +270,12 @@ function PrivateBlackjack({ userId, token, active, onUnauthorized, balance, flus
   return <section className="table private-blackjack" aria-label={t('privateBlackjack.title')}>
     {message && <p role="status">{t(message)}</p>}
     {!code ? <>
+      <RoomInvites token={token} game="blackjack" active={active} busy={busy} canAfford={amount => amount <= balance} onUnauthorized={onUnauthorized}
+        onJoin={invited => void submit(async () => {
+          const joined = await joinPrivateBlackjackRoom(token, invited);
+          dismissInvite(token, 'blackjack', invited).catch(() => {});
+          return joined;
+        }, { coins: true })} />
       <label>
         {t('privateBlackjack.mode')}
         <select value={mode} disabled={busy} onChange={event => setMode(event.target.value as PrivateBlackjackMode)}>
@@ -321,6 +329,8 @@ function PrivateBlackjack({ userId, token, active, onUnauthorized, balance, flus
     </> : <>
       <p>{t('privateBlackjack.invite')} <code>{code}</code></p>
       {roomStake > 0 && <p>{t('privateBlackjack.stakeLine', { stake: roomStake, pot: roomStake * 2 })}</p>}
+      {room && isHost && !room.guest && !room.complete && !room.settlement &&
+        <InviteFriend token={token} game="blackjack" code={code} onUnauthorized={onUnauthorized} />}
       {confirmingLeave ? <div className="private-blackjack-warning" role="alert">
         <p>{t(roomStake > 0 ? 'privateBlackjack.leaveWarning' : 'privateBlackjack.leaveWarningFree')}</p>
         <div className="actions">
