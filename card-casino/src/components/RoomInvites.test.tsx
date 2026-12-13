@@ -50,6 +50,11 @@ describe('room invites', () => {
     expect(screen.queryByText(/Ann/)).not.toBeInTheDocument();
   });
 
+  it('says how many coins joining will hold, when that is more than the stake', async () => {
+    render(<RoomInvites token="token" game="landlord" active busy={false} canAfford={() => true} holdFor={(stake) => stake * 24} onJoin={vi.fn()} onUnauthorized={vi.fn()} />);
+    expect(await screen.findByText(/Stake 50 per point. 1,200 coins are held if you join/)).toBeInTheDocument();
+  });
+
   it('does not offer to join a room the balance cannot cover', async () => {
     lobby(false);
     expect(await screen.findByRole('button', { name: "Join Ann's room" })).toBeDisabled();

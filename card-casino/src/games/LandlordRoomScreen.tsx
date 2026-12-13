@@ -266,7 +266,7 @@ function LandlordRoomScreen({ userId, token, active, onUnauthorized, balance, fl
       <section className="table landlord-room" aria-label={t('landlordRoom.title')}>
         {message && <p role="alert" className="landlord-room-message">{t(message)}</p>}
 
-        <RoomInvites token={token} game="landlord" active={active} busy={busy} canAfford={(s) => escrowOf(s) <= balance} onUnauthorized={onUnauthorized}
+        <RoomInvites holdFor={escrowOf} token={token} game="landlord" active={active} busy={busy} canAfford={(s) => escrowOf(s) <= balance} onUnauthorized={onUnauthorized}
           onJoin={(invited) => void submit(async () => {
             const joined = await joinLandlordRoom(token, invited);
             dismissInvite(token, 'landlord', invited).catch(() => {});

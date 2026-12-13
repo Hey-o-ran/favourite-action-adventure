@@ -291,6 +291,7 @@ export const enGB = {
   'invite.title': 'Invites for you',
   'invite.from': 'From {name}',
   'invite.stake': '{stake} coins',
+  'invite.held': 'Stake {stake} per point. {escrow} coins are held if you join',
   'invite.free': 'Free',
   'invite.notEnough': 'Not enough coins',
   'invite.join': 'Join',

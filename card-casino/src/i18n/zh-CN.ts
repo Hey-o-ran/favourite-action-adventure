@@ -288,6 +288,7 @@ export const zhCN: Record<MessageKey, string> = {
   'invite.title': '收到的邀请',
   'invite.from': '来自 {name}',
   'invite.stake': '{stake} 金币',
+  'invite.held': '每分赌注 {stake}。加入后会冻结 {escrow} 个金币',
   'invite.free': '免费',
   'invite.notEnough': '金币不足',
   'invite.join': '加入',

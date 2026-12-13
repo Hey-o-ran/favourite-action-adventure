@@ -13,12 +13,14 @@ type Props = {
   busy: boolean;
   /** Whether the practice balance covers a room with this stake. */
   canAfford: (stake: number) => boolean;
+  /** For games that hold more than the stake on joining (Landlord): the coins that will be held. */
+  holdFor?: (stake: number) => number;
   onJoin: (code: string) => void;
   onUnauthorized: () => void;
 };
 
 /** Invites to rooms of this game, shown in its lobby with Join and Decline. */
-export function RoomInvites({ token, game, active, busy, canAfford, onJoin, onUnauthorized }: Props) {
+export function RoomInvites({ token, game, active, busy, canAfford, holdFor, onJoin, onUnauthorized }: Props) {
   const { t } = useI18n();
   const [invites, setInvites] = useState<RoomInvite[]>([]);
 
@@ -60,7 +62,7 @@ export function RoomInvites({ token, game, active, busy, canAfford, onJoin, onUn
             <span>
               {t('invite.from', { name: fromName })}
               {' · '}
-              {stake > 0 ? t('invite.stake', { stake }) : t('invite.free')}
+              {stake <= 0 ? t('invite.free') : holdFor ? t('invite.held', { stake, escrow: holdFor(stake) }) : t('invite.stake', { stake })}
               {!canAfford(stake) && <> {' · '}{t('invite.notEnough')}</>}
             </span>
             <span className="invite-actions">
