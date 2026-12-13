@@ -10,6 +10,7 @@ export const ZH_UPDATES: Record<string, { date: string; title: string; points: s
   'room-invites': { date: '2026年12月13日', title: '邀请好友进房间', points: [
     '在地主或私人二十一点房间等待时，点击“邀请好友”叫好友加入。',
     '给你的邀请会出现在对应游戏里创建或加入房间的页面。',
+    '有邀请等你时，屏幕顶部会出现提示条，无论你在应用的哪个位置。',
   ] },
   'shop': { date: '2026年12月11日', title: '商店', points: [
     '从菜单打开“商店”，可以挑选牌面、牌背和牌桌主题。总等级越高，解锁越多。',

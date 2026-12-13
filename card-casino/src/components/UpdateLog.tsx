@@ -21,6 +21,7 @@ export const UPDATES: Update[] = [
   { id: 'room-invites', date: '13 December 2026', title: 'Invite friends to a room', points: [
     'While you wait in a Landlord or private blackjack room, press Invite friend to ask a friend to join.',
     'Invites for you appear in the same game, on the screen where you create or join a room.',
+    'A bar at the top of the screen tells you when an invite is waiting, wherever you are in the app.',
   ] },
   { id: 'shop', date: '11 December 2026', title: 'The shop', points: [
     'Open Shop from the menu to pick card fronts, card backs and table themes. Higher overall levels unlock more.',

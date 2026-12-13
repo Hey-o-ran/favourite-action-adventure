@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-13 · Claude Code (Sonnet 5.5) · invite-badge · A bar at the top of the screen now shows waiting room invites, using `pendingInvites` from the existing notices poll (no new requests); friend-request count (`pendingFriendRequests`) is returned too but not shown yet.
 - 2026-12-11 · Claude Code (Sonnet 5.5) · #149 / invites · Added Invite friend in Landlord and blackjack waiting rooms and an invites list with Join and Decline; the pending-invite badge (`/v1/me/notices`) is not done.
 - 2026-12-11 · Claude Code (Haiku 5.5) · frontend / mode-pressed · Blackjack mode buttons now show a pressed state (same rule as the Landlord room); marked the npm test and mode-button items done in frontend.md.
 - 2026-12-11 · Claude Code (Opus 5.5) · #166 / flaky-tests · Full suite passes alone (1,495 tests, ~10½ min); the timeouts came from several sessions testing at once on an 8 GB PC. Added a one-suite-at-a-time rule to AGENTS.md and opened #171 to speed up test setup.

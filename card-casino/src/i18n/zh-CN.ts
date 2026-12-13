@@ -501,6 +501,9 @@ export const zhCN: Record<MessageKey, string> = {
   'time.hours': '{n} 小时',
 
   // Announcements at the top of the screen
+  'announce.inviteTitle': '房间邀请',
+  'announce.inviteOne': '有一位好友邀请你加入房间。打开二十一点或地主即可加入或拒绝。',
+  'announce.inviteMany': '有 {count} 位好友邀请你加入房间。打开二十一点或地主即可加入或拒绝。',
   'announce.coinsSent': '收到金币',
   'announce.coinsRemoved': '金币被扣除',
   'announce.sentText': '{name} 向你发送了 {amount} 枚金币',

@@ -85,6 +85,19 @@ afterEach(() => {
 });
 
 describe('coin messages', () => {
+  it('shows a bar while room invites are waiting, and hides it when they are gone', async () => {
+    vi.mocked(api.listNotices).mockResolvedValue({ notices: [], pendingInvites: 2 });
+    render(tree());
+    await screen.findByTestId('balance');
+    expect(await screen.findByText(/2 friends have invited you to rooms/i)).toBeInTheDocument();
+    vi.mocked(api.listNotices).mockResolvedValue({ notices: [], pendingInvites: 1 });
+    await poll();
+    expect(screen.getByText(/A friend has invited you to a room/i)).toBeInTheDocument();
+    vi.mocked(api.listNotices).mockResolvedValue({ notices: [], pendingInvites: 0 });
+    await poll();
+    expect(screen.queryByText(/invited you/i)).not.toBeInTheDocument();
+  });
+
   it('tells the player coins were sent, and by whom', async () => {
     await start([notice()]);
     expect(screen.getByText(/250 coins have been sent to you by Head of Illunnonati/i)).toBeInTheDocument();

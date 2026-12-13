@@ -504,6 +504,9 @@ export const enGB = {
   'time.hours': '{n}h',
 
   // Announcements at the top of the screen
+  'announce.inviteTitle': 'ROOM INVITE',
+  'announce.inviteOne': 'A friend has invited you to a room. Open blackjack or Landlord to join or decline.',
+  'announce.inviteMany': '{count} friends have invited you to rooms. Open blackjack or Landlord to join or decline.',
   'announce.coinsSent': 'COINS SENT',
   'announce.coinsRemoved': 'COINS REMOVED',
   'announce.sentText': '{amount} coins have been sent to you by {name}',
