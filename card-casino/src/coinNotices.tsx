@@ -8,10 +8,12 @@ export interface CoinNoticesValue {
   /** Messages the player has not dismissed yet, oldest first. */
   notices: CoinNotice[];
   dismiss: (noticeId: string) => void;
+  /** Room invites from friends that are still waiting, from the same poll. */
+  pendingInvites: number;
 }
 
 // Without a provider (in tests, or before login) there are simply no messages.
-const IDLE: CoinNoticesValue = { notices: [], dismiss: () => {} };
+const IDLE: CoinNoticesValue = { notices: [], dismiss: () => {}, pendingInvites: 0 };
 const CoinNoticesContext = createContext<CoinNoticesValue>(IDLE);
 
 export const useCoinNotices = () => useContext(CoinNoticesContext);
@@ -33,14 +35,17 @@ export function CoinNoticesProvider({ children }: { children: ReactNode }) {
   refreshRef.current = wallet.refresh;
 
   const [notices, setNotices] = useState<CoinNotice[]>([]);
+  const [pendingInvites, setPendingInvites] = useState(0);
   /** Messages the balance has already been refreshed for, and ones dismissed here (the server may still list them for a moment). */
   const refreshedRef = useRef(new Set<string>());
   const dismissedRef = useRef(new Set<string>());
 
   const poll = useCallback(async () => {
     try {
-      const list = (await listNotices(tokenRef.current)).notices.filter((n) => !dismissedRef.current.has(n.noticeId));
+      const reply = await listNotices(tokenRef.current);
+      const list = reply.notices.filter((n) => !dismissedRef.current.has(n.noticeId));
       setNotices(list);
+      setPendingInvites(reply.pendingInvites ?? 0);
       const fresh = list.filter((n) => !refreshedRef.current.has(n.noticeId));
       if (fresh.length > 0) {
         for (const n of fresh) refreshedRef.current.add(n.noticeId);
@@ -74,6 +79,6 @@ export function CoinNoticesProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const value = useMemo<CoinNoticesValue>(() => ({ notices, dismiss }), [notices, dismiss]);
+  const value = useMemo<CoinNoticesValue>(() => ({ notices, dismiss, pendingInvites }), [notices, dismiss, pendingInvites]);
   return <CoinNoticesContext.Provider value={value}>{children}</CoinNoticesContext.Provider>;
 }
