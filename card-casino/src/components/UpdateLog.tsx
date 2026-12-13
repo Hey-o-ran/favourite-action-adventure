@@ -14,6 +14,9 @@ interface Update {
  * and add the same `id` with its Chinese text to `i18n/zh-CN.updates.ts` (a test checks that every one has it).
  */
 export const UPDATES: Update[] = [
+  { id: 'friend-request-bar', date: '13 December 2026', title: 'Friend requests at the top', points: [
+    'A bar at the top of the screen tells you when someone has sent you a friend request. Open Friends from the menu to answer.',
+  ] },
   { id: 'mahjong-four', date: '13 December 2026', title: 'Mahjong for four', points: [
     'Play a full game of Mahjong against three bots: draw a tile, discard one, and take tiles the others throw away.',
     'Make four sets and a pair to win. It is free to play, and the Rules page explains the tiles.',
