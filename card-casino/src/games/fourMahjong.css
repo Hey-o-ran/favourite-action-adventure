@@ -1,0 +1,33 @@
+.mj h3 { margin: 12px 0 4px; font-size: 1rem; }
+.mj h3 small { color: var(--gold); font-weight: 400; }
+.mj-counts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0; }
+.mj-bots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.mj-seat { min-width: 0; padding: 8px 10px; background: #0003; border: 2px solid #ffffff22; border-radius: 10px; }
+.mj-seat.turn { border-color: var(--gold); }
+.mj-seat h3 { margin: 0; }
+.mj-held, .mj-secret { margin: 2px 0; font-size: .85rem; color: var(--muted); }
+.mj-row { display: flex; flex-wrap: wrap; gap: 2px; min-height: 32px; margin: 4px 0; padding: 0; list-style: none; }
+.mj-small { position: relative; width: 23px; height: 31px; font-size: 14px; }
+.mj-last { outline: 2px solid var(--gold); outline-offset: 1px; border-radius: 4px; }
+.mj-hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mj-status { min-height: 3.4em; margin-top: 12px; overflow-wrap: anywhere; }
+.mj-status p { margin: 0 0 4px; }
+.mj-prompt { font-weight: 700; }
+.mj-hand { display: flex; flex-wrap: wrap; gap: 5px 3px; padding-top: 8px; }
+.mj-tile { width: 38px; height: 52px; padding: 0; border: 0; background: none; font-size: 20px; }
+.mj-tile:hover:not(:disabled) { background: none; transform: translateY(-2px); }
+.mj-tile:disabled { opacity: 1; }
+.mj-tile[aria-pressed='true'] { transform: translateY(-8px); }
+.mj-tile[aria-pressed='true'] .mj-face { box-shadow: 0 0 0 3px var(--gold); }
+.mj-drawn { margin-left: 10px; }
+.mj-face { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; background: #fff8e8; border: 1px solid #897c64; border-bottom-width: 3px; border-radius: 4px; line-height: 1; }
+.mj-face small { font-size: .6em; line-height: 1.1; }
+.mj-characters { color: #a3171b; }
+.mj-dots { color: #14488f; }
+.mj-bamboo { color: #17663a; }
+.mj-east, .mj-south, .mj-west, .mj-north { color: #1c1c1c; }
+.mj-red { color: #c01818; }
+.mj-green { color: #0f7a3c; }
+.mj-white { color: #14488f; }
+.mj-example { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; }
+.mj-melds { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
