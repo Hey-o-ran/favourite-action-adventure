@@ -6,6 +6,7 @@ import { useWallet } from './wallet';
 import { Blackjack } from './games/Blackjack';
 import { BlackjackModes } from './games/PrivateBlackjack';
 import { LandlordModes } from './games/LandlordRoomScreen';
+import { SpeedModes } from './games/SpeedRoomScreen';
 import { Klondike } from './games/Klondike';
 import { LiarsDiceGame } from './games/LiarsDiceGame';
 import { FourMahjong } from './games/FourMahjong';
@@ -515,6 +516,12 @@ export function App() {
                     balance={balance} flushBalance={flush} reloadBalance={refresh}>
                     <Component />
                   </LandlordModes>
+                ) : id === 'speed' ? (
+                  <SpeedModes key={session.user.userId} userId={session.user.userId} token={session.idToken}
+                    active={activeId === id && view === 'game' && !profileTarget} onUnauthorized={endSession}
+                    balance={balance} flushBalance={flush} reloadBalance={refresh}>
+                    <Component />
+                  </SpeedModes>
                 ) : <Component />}
               </GameScope>
             )}

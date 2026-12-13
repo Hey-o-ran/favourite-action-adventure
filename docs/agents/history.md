@@ -11,6 +11,7 @@ A running log of what each AI agent has done in this repo, so the next agent can
 
 ## Entries
 
+- 2026-12-13 · Claude Code (Haiku 5.5) · #175 (frontend) / #133 (backend) · Added Speed rooms for two players with practice-coin stakes, using the Blackjack and Landlord room pattern: server-checked races, winner takes the pot, friend invites; full frontend suite (1,516 tests) and backend unit and feature suites pass.
 - 2026-12-13 · Claude Code (Opus 5.5) · #177 / mahjong-four · Added four-player Mahjong against three bots (draw, discard, chow, pung, kong, win), free to play, in English and Chinese with a Rules page.
 - 2026-12-13 · Claude Code (Sonnet 5.5) · invite-badge · A bar at the top of the screen now shows waiting room invites, using `pendingInvites` from the existing notices poll (no new requests); friend-request count (`pendingFriendRequests`) is returned too but not shown yet.
 - 2026-12-11 · Claude Code (Sonnet 5.5) · #149 / invites · Added Invite friend in Landlord and blackjack waiting rooms and an invites list with Join and Decline; the pending-invite badge (`/v1/me/notices`) is not done.

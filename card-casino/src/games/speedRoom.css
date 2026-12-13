@@ -1,0 +1,17 @@
+/* Speed rooms: the lobby, waiting room and race table for two players. The race cards come from speed.css. */
+.speed-room { display: grid; gap: 12px; max-width: 100%; }
+.speed-room-modes { justify-content: center; }
+.speed-room-panel { display: grid; gap: 8px; padding: 14px 16px; background: #0004; border: 1px solid #ffffff22; border-radius: 12px; min-width: 0; }
+.speed-room-panel h3 { margin: 0; }
+.speed-room-panel .actions, .speed-room .actions { flex-wrap: wrap; }
+.speed-room-code-input { display: grid; gap: 4px; }
+.speed-room-code-input input { font: inherit; padding: 8px; max-width: 100%; min-width: 0; }
+.speed-room-code { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1rem; letter-spacing: 0.04em; overflow-wrap: anywhere; word-break: break-all; padding: 8px 10px; background: #0006; border-radius: 8px; }
+.speed-room-message { margin: 0; color: var(--loss); overflow-wrap: anywhere; }
+.speed-room-preview { margin: 0; overflow-wrap: anywhere; }
+.speed-room-warning { padding: 12px 14px; border: 1px solid var(--loss); border-radius: 12px; background: #0004; }
+.speed-room-warning p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.speed-room-modes button[aria-pressed='true'], .speed-room .actions button[aria-pressed='true'] { background: var(--gold); color: #1a1a1a; border-color: transparent; font-weight: 700; }
+.speed-room .hint, .speed-room .result { overflow-wrap: anywhere; }
+.speed-room-over { display: grid; gap: 8px; }
+.speed-card.face-down { cursor: default; }
