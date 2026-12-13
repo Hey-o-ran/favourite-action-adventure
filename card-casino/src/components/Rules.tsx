@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { GameNav, type NavGame } from './GameNav';
 import type { Filters, SortOrder } from '../gameFilters';
 import { handText, useI18n, type MessageKey } from '../i18n';
+import { WinningTiles } from '../games/FourMahjong';
 import { HAND_SIZE, WIN_PAYOUT } from '../games/crazyEightsRules';
 import { BIG_BLIND, BUY_IN, MAX_RAISES, SMALL_BLIND, betSize } from '../games/holdemRules';
 import { HIT_RATE, RETURN_TO_PLAYER, THREE_OF_A_KIND, TWO_CHERRIES } from '../games/slotsRules';
@@ -420,6 +421,15 @@ export function Rules({ games, gameId, onSelect, filters, onFiltersChange, sort,
         <Items prefix="rules.snake.how" count={7} />
         <h3>{t('rules.tips')}</h3>
         <Items prefix="rules.snake.tip" count={3} />
+      </Section>
+    ),
+
+    'mahjong-four': (
+      <Section title={title('mahjong-four')} diagram={<WinningTiles label={t('mahjongFour.example')} />}>
+        <h3>{t('rules.how')}</h3>
+        <Items prefix="rules.mahjong-four.how" count={8} />
+        <h3>{t('rules.tips')}</h3>
+        <Items prefix="rules.mahjong-four.tip" count={3} />
       </Section>
     ),
 

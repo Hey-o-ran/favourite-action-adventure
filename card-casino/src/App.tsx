@@ -8,6 +8,7 @@ import { BlackjackModes } from './games/PrivateBlackjack';
 import { LandlordModes } from './games/LandlordRoomScreen';
 import { Klondike } from './games/Klondike';
 import { LiarsDiceGame } from './games/LiarsDiceGame';
+import { FourMahjong } from './games/FourMahjong';
 import { Mahjong } from './games/Mahjong';
 import { VideoPoker } from './games/VideoPoker';
 import { HigherLower } from './games/HigherLower';
@@ -267,6 +268,21 @@ const GAMES: GameEntry[] = [
     Component: LiarsDiceGame,
   },
   {
+    id: 'mahjong-four',
+    name: 'Mahjong',
+    blurb: 'Draw, discard and match tiles. Be the first of four players to make four sets and a pair.',
+    category: 'Non-card games',
+    origin: 'China',
+    originNote: 'It grew out of Chinese card and tile games and took its present form in China in the 1800s.',
+    players: '3+ players',
+    type: 'Make sets and runs',
+    skill: 'Mostly skill',
+    difficulty: 'Hard',
+    popularity: 5,
+    length: 10,
+    Component: FourMahjong,
+  },
+  {
     id: 'mahjong',
     name: 'Mahjong Solitaire',
     blurb: 'Match free tiles and clear the board.',
@@ -359,8 +375,8 @@ export function App() {
   const [view, setView] = useState<'game' | 'rules' | 'updates' | 'admin' | 'leaderboard' | 'display-name' | 'appearance' | 'statement' | 'blackjack-history' | 'friends' | 'shop'>('game');
   // Time spent playing, for the stats: only counted while a game is showing, not the rules or the leaderboard.
   const [profileTarget, setProfileTarget] = useState<ProfileTarget | null>(null);
-  // Liar's Dice, Mahjong and Speed have no server stats entry yet; do not send unsupported playtime reports.
-  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'liars-dice' && activeId !== 'mahjong' && activeId !== 'speed');
+  // Liar's Dice, both Mahjong games and Speed have no server stats entry yet; do not send unsupported playtime reports.
+  usePlaytime(activeId, view === 'game' && !profileTarget && activeId !== 'liars-dice' && activeId !== 'mahjong' && activeId !== 'mahjong-four' && activeId !== 'speed');
   const showRules = view !== 'game';
   /** Set once the admin password has been entered. It lasts until the page is reloaded or you log out. */
   const [adminUnlocked, setAdminUnlocked] = useState(false);

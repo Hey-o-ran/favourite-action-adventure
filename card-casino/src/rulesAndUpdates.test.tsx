@@ -110,7 +110,7 @@ describe("What's new in Chinese", () => {
   });
 
   it('puts the newest first, in both languages', () => {
-    expect(UPDATES[0].id).toBe('room-invites');
+    expect(UPDATES[0].id).toBe('mahjong-four');
   });
 });
 
@@ -131,4 +131,13 @@ it('shows the Shengji rules in both languages', () => {
   const zh = renderRules('shengji', 'zh-CN');
   expect(zh.container.textContent).not.toMatch(ENGLISH_WORD);
   expect(zh.container.textContent).not.toContain('????');
+});
+
+it('shows the four-player Mahjong rules in both languages', () => {
+  const en = renderRules('mahjong-four');
+  expect(en.container.textContent).toContain('four sets and a pair');
+  en.unmount();
+  const zh = renderRules('mahjong-four', 'zh-CN');
+  expect(zh.container.textContent).toContain('四副面子');
+  expect(zh.container.textContent).not.toMatch(ENGLISH_WORD);
 });

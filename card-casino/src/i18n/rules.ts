@@ -42,6 +42,19 @@ export const rulesEn = {
   'diagram.klondike.foundations': 'Foundations: A → K by suit',
   'diagram.klondike.tableau': 'Tableau: stack alternating colours, descending (red 8 on black 9)',
 
+  // ---- Mahjong (four players)
+  'rules.mahjong-four.how.1': 'Four players sit at the table: you and three bots. Everyone starts with **13 tiles**, and the dealer goes first. The next player is the dealer in the next hand.',
+  'rules.mahjong-four.how.2': 'There are three suits numbered 1 to 9 (**characters 萬, dots ● and bamboo 竹**), four **winds** (東 East, 南 South, 西 West, 北 North) and three **dragons** (中 red, 發 green, ▢ white). There are four of each tile, so 136 in all.',
+  'rules.mahjong-four.how.3': 'On your turn, **draw** a tile, then **discard** one. You win with **four sets and a pair**.',
+  'rules.mahjong-four.how.4': 'A set is a **chow** (three in a row in one suit, like 4-5-6), a **pung** (three the same) or a **kong** (four the same). Winds and dragons cannot make a chow.',
+  'rules.mahjong-four.how.5': 'When someone discards a tile you need, you can take it. Anyone can take it for a **pung**, a **kong** or to **win**. Only the next player can take it for a **chow**. The set goes face up on the table, and then you discard.',
+  'rules.mahjong-four.how.6': 'If several players want the tile, a win comes first, then a pung or kong, then a chow. If two players can win, it goes to the one whose turn comes sooner.',
+  'rules.mahjong-four.how.7': 'A kong counts as one set, so you draw an extra tile after making one. You can also make a kong on your turn with four in your hand, or by adding the fourth tile to your pung.',
+  'rules.mahjong-four.how.8': 'If the tiles run out, nobody wins the hand. This version has no flowers, points or special hands, and no coins are used.',
+  'rules.mahjong-four.tip.1': 'Keep tiles that are next to each other, like 4-5. They can be finished by a 3 or a 6.',
+  'rules.mahjong-four.tip.2': 'Discard single winds and dragons early. They only help if you get more of the same.',
+  'rules.mahjong-four.tip.3': 'You do not have to take every tile. Pass if it would break up something better.',
+
   // ---- Snake
   'rules.snake.how.1': 'Steer the snake with the arrow keys or **W, A, S, D**, or swipe on the board. You can change the keys with **Change keys**.',
   'rules.snake.how.2': 'Eat fruit to score **1 point** and grow one cell longer. Snake is free to play, so there are no coins.',
