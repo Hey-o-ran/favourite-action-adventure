@@ -4,6 +4,11 @@ This is a working list of frontend ideas, not a commitment to implement every it
 
 ## Current work
 
+- [ ] Issue #175: Speed rooms (play with a friend). Check the lobby, waiting room and race table at 320 px and 390 px in English and Chinese in a real browser, and smoke-test a host and guest on the deployed API once backend #133 is live (no browser was available to the agent that built them).
+- [ ] Speed rooms: a polling race refreshes the table every second, which is one read per player per second while a race is on. Measure the cost on the live API before adding more players or longer games.
+- [ ] Speed rooms: no game-history entry or stats yet, so finished rooms do not appear in the match list or the leaderboard. Needs a decision from the owner on whether rooms count.
+- [ ] Speed rooms: no rematch button yet (Blackjack and Landlord have one).
+
 - [ ] Issue #129: Check Liar dice in the signed-in app at 320 px and 390 px in both languages, including the reveal and bot turns.
 - [ ] Issue #129: When the backend accepts the liars-dice stats ID, remove the temporary playtime exclusion and verify reporting against the deployed API.
 - [ ] Issue #119: Once the backend accepts the mahjong game ID for statistics, remove the temporary playtime exclusion and verify reporting against the live API.

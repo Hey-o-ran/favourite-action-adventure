@@ -641,6 +641,65 @@ export const leaveLandlordRoom = async (token: string, code: string) =>
 export const claimLandlordForfeit = async (token: string, code: string) =>
   (await request<LandlordRoomView>('POST', landlordRoomPath(code) + '/claim-forfeit', undefined, token))!;
 
+/**
+ * Speed rooms: two players race to empty their stock, with practice-coin stakes held by the server. Joining deals the
+ * match. Every move is checked by the server, so a move that lost the race fails with ILLEGAL_MOVE.
+ */
+export interface SpeedCard { id: number; rank: number; suit: number }
+export interface SpeedMatchView {
+  version: number;
+  /** Your cards left in the stock, your hand (face up to you), and what the other player has. */
+  yourStock: number;
+  yourHand: SpeedCard[];
+  theirStock: number;
+  theirHand: number;
+  piles: SpeedCard[][];
+  /** Cards no one has seen yet. */
+  spare: number;
+}
+export interface SpeedRoomView {
+  code: string;
+  host: string;
+  guest?: string;
+  /** Display names in seat order: the host's, then the guest's once one joins. */
+  playerNames: string[];
+  /** Practice coins each player put in. 0 for a free room. */
+  stake: number;
+  expiresAt: number;
+  settlement?: { outcome: 'won' | 'forfeit' | 'refunded'; winner?: string };
+  /** The caller's seat: 0 for the host, 1 for the guest. */
+  seat: 0 | 1;
+  started: boolean;
+  match?: SpeedMatchView;
+}
+export interface SpeedPreview { code: string; stake: number; expiresAt: number; joined: boolean }
+
+const speedRoomsPath = '/v1/speed/rooms';
+const speedRoomPath = (code: string) => speedRoomsPath + '/' + encodeURIComponent(code);
+
+/** A free room sends no stake. A staked room holds the host's stake straight away. */
+export const createSpeedRoom = async (token: string, stake = 0) =>
+  (await request<SpeedRoomView>('POST', speedRoomsPath, stake > 0 ? { stake } : {}, token))!;
+
+/** Looks at an invite without joining or paying. Fails with 404 for a room that cannot be joined. */
+export const previewSpeedRoom = async (token: string, code: string) =>
+  (await request<SpeedPreview>('GET', speedRoomPath(code) + '/preview', undefined, token))!;
+
+/** Joins as the guest: the stake is held and the race starts. */
+export const joinSpeedRoom = async (token: string, code: string) =>
+  (await request<SpeedRoomView>('POST', speedRoomPath(code) + '/join', undefined, token))!;
+
+export const getSpeedRoom = async (token: string, code: string) =>
+  (await request<SpeedRoomView>('GET', speedRoomPath(code), undefined, token))!;
+
+/** Fails with ILLEGAL_MOVE if the card no longer fits that pile (the other player got there first). */
+export const playSpeedCard = async (token: string, code: string, cardId: number, pileIndex: number) =>
+  (await request<SpeedRoomView>('POST', speedRoomPath(code) + '/actions', { cardId, pileIndex }, token))!;
+
+/** Before anyone has played, a guest gets the stake back and a host closes the room. After play starts, leaving forfeits. */
+export const leaveSpeedRoom = async (token: string, code: string) =>
+  (await request<SpeedRoomView>('POST', speedRoomPath(code) + '/leave', undefined, token))!;
+
 /** One finished private blackjack match, from your side. Opponents are shown by display name only. */
 export interface BlackjackMatch {
   /** When it ended, in milliseconds since 1970. */
@@ -725,7 +784,7 @@ export const chooseCosmetic = async (token: string, kind: CosmeticKind, id: stri
 };
 
 /** An invite to a friend's room, or to a rematch. `expiresAt` is in seconds since 1970. */
-export type InviteGame = 'blackjack' | 'landlord';
+export type InviteGame = 'blackjack' | 'landlord' | 'speed';
 export interface RoomInvite { game: InviteGame; code: string; from: string; fromName: string; stake: number; createdAt: string; expiresAt: number }
 
 export const getInvites = async (token: string) =>
