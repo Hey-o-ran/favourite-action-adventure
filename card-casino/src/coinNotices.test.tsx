@@ -85,6 +85,19 @@ afterEach(() => {
 });
 
 describe('coin messages', () => {
+  it('shows a bar while friend requests are waiting, and hides it when they are answered', async () => {
+    vi.mocked(api.listNotices).mockResolvedValue({ notices: [], pendingFriendRequests: 2 });
+    render(tree());
+    await screen.findByTestId('balance');
+    expect(await screen.findByText(/2 players want to be your friends/i)).toBeInTheDocument();
+    vi.mocked(api.listNotices).mockResolvedValue({ notices: [], pendingFriendRequests: 1 });
+    await poll();
+    expect(screen.getByText(/A player wants to be your friend/i)).toBeInTheDocument();
+    vi.mocked(api.listNotices).mockResolvedValue({ notices: [], pendingFriendRequests: 0 });
+    await poll();
+    expect(screen.queryByText(/wants? to be your friend/i)).not.toBeInTheDocument();
+  });
+
   it('shows a bar while room invites are waiting, and hides it when they are gone', async () => {
     vi.mocked(api.listNotices).mockResolvedValue({ notices: [], pendingInvites: 2 });
     render(tree());

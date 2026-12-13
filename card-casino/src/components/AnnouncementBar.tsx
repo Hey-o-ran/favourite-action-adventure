@@ -20,13 +20,13 @@ function outcomeText(event: AbuseEvent, outcome: EventOutcome | undefined, t: Tr
 /** The announcements at the very top of the screen: events that are on, plus any protection you are carrying. */
 export function AnnouncementBar() {
   const { events, outcomes, protectedNext, lastSaved, dismissSaved } = useAbuseEvents();
-  const { notices, dismiss: dismissNotice, pendingInvites } = useCoinNotices();
+  const { notices, dismiss: dismissNotice, pendingInvites, pendingFriendRequests } = useCoinNotices();
   const { wins, dismiss: dismissWin } = useWinAnnouncements();
   const { t, tx, lang } = useI18n();
   const [dismissed, setDismissed] = useState<ReadonlySet<string>>(new Set());
 
   const shown = events.filter((e) => isLive(e) && !dismissed.has(e.eventId));
-  if (shown.length === 0 && !protectedNext && lastSaved === null && notices.length === 0 && wins.length === 0 && pendingInvites === 0) return null;
+  if (shown.length === 0 && !protectedNext && lastSaved === null && notices.length === 0 && wins.length === 0 && pendingInvites === 0 && pendingFriendRequests === 0) return null;
 
   return (
     <div className="abuse-bars">
@@ -51,6 +51,13 @@ export function AnnouncementBar() {
         <div className="abuse-bar saved" role="status">
           <span className="abuse-title">{t('announce.inviteTitle')}</span>
           <span className="abuse-message">{t(pendingInvites === 1 ? 'announce.inviteOne' : 'announce.inviteMany', { count: pendingInvites })}</span>
+        </div>
+      )}
+
+      {pendingFriendRequests > 0 && (
+        <div className="abuse-bar saved" role="status">
+          <span className="abuse-title">{t('announce.friendTitle')}</span>
+          <span className="abuse-message">{t(pendingFriendRequests === 1 ? 'announce.friendOne' : 'announce.friendMany', { count: pendingFriendRequests })}</span>
         </div>
       )}
 
