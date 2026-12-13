@@ -30,3 +30,4 @@
 .mj-green { color: #0f7a3c; }
 .mj-white { color: #14488f; }
 .mj-example { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; }
+.mj-melds { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }

@@ -133,13 +133,13 @@ export function FourMahjong({ deal = newTable }: { deal?: (dealer: Seat) => Tabl
     ? t('mahjongFour.chow', { tiles: [0, 1, 2].map((i) => ((claim.low + i) % 9) + 1).join('-') })
     : t(`mahjongFour.${claim.kind}` as MessageKey);
 
-  const meldRows = (melds: readonly Meld[], seat: Seat) => melds.map((meld, i) => {
+  const meldRows = (melds: readonly Meld[], seat: Seat) => melds.length > 0 && <div className="mj-melds">{melds.map((meld, i) => {
     // Nobody else can see which tiles are in a hidden kong until the hand is over.
     const secret = meld.concealed && seat !== YOU && phase !== 'over';
     return secret
       ? <p key={i} className="mj-secret">{t('mahjongFour.hiddenKong')}</p>
       : <TileRow key={i} faces={meld.faces} label={t(`mahjongFour.meld.${meld.kind}` as MessageKey)} />;
-  });
+  })}</div>;
 
   return (
     <section className="table mj">
