@@ -26,6 +26,15 @@ This repo is worked on by several AI agents at once (Claude Code and Codex sessi
 - **Narrow widths for UI changes.** Check the screen at phone width, including long translated labels, before you open the PR.
 - **Saved data needs a plan.** If your change alters data that is already stored, describe the migration in the PR and flag it for the owner.
 
+## Announcing new features
+
+Every new feature a player can see (a game, mode or screen) is announced in two places. Fixes and internal changes are not.
+
+1. **Update log, in the feature's own PR.** Add an entry at the top of `UPDATES` in `card-casino/src/components/UpdateLog.tsx` and the same `id` in `card-casino/src/i18n/zh-CN.updates.ts`.
+2. **Update banner at the top of the screen.** `PlayerUpdateBanner` already shows it; its text comes from `release.json` in `battle-bricks-backliners`. The banner needs a new `version` and a short `message` in both English and Chinese (500 characters at most). Frontend agents don't edit that repo: open a backend issue there with the proposed message, and link it in the feature PR.
+
+The banner appears only after the backend is deployed. Ask the owner to deploy it after the feature is live, so players aren't told about something they can't open yet.
+
 ## Reporting progress
 
 - **Say your task at the start.** Tell the user which issue you're working on and which role you're in (for example "Backend, issue #12, Opus").
